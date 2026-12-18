@@ -1,0 +1,19 @@
+name: Editorial publishing gate
+on:
+  schedule:
+    - cron: '30 13 * * 2,5'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate source-backed briefs
+        run: node scripts/validate-content.mjs
+      - name: Editorial gate
+        run: echo 'Briefs are validated only. Human editorial approval is required before publishing articles and paired Web Stories.'

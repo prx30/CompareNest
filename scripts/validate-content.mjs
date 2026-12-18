@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+const dir='content/queue';
+if(!fs.existsSync(dir)){console.log('No queued briefs; validation passed.');process.exit(0)}
+const files=fs.readdirSync(dir).filter(f=>f.endsWith('.json'));const slugs=new Set();const errors=[];
+for(const f of files){try{const d=JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));for(const k of ['title','slug','description','category','updated','sources','products','comparison_criteria'])if(!d[k])errors.push(f+': missing '+k);if(slugs.has(d.slug))errors.push(f+': duplicate slug');slugs.add(d.slug);if(!Array.isArray(d.sources)||d.sources.length<2)errors.push(f+': needs two sources');for(const s of d.sources||[])if(!s.url||!s.publisher||!s.checked_at||!s.supports)errors.push(f+': incomplete source');for(const p of d.products||[])if(!p.name||!p.model||!Array.isArray(p.source_urls)||!p.source_urls.length||!p.verified_facts)errors.push(f+': missing product evidence');if(d.affiliate_urls?.some(u=>!/^https:\/\//.test(u)))errors.push(f+': invalid affiliate URL')}catch(e){errors.push(f+': invalid JSON')}}
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log('Validated '+files.length+' briefs.');
