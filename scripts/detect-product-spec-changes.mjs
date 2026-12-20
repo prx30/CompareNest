@@ -154,7 +154,7 @@ export function extractAppleSupportBatteryFields(html, productName) {
       if (ancOn) fields['property:battery life (anc on)'] = 'Up to ' + ancOn[1] + ' hours';
       if (ancOff) fields['property:battery life (anc off)'] = 'Up to ' + ancOff[1] + ' hours';
       if (charge) fields['property:battery charge time'] = charge[1] + ' hours';
-      if (Object.keys(fields).length) return fields;
+      // Keep scanning matching product rows: Apple may split ANC-on and ANC-off details across rows.
     }
   }
   return fields;
