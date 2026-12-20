@@ -86,6 +86,59 @@ function htmlText(value) {
 }
 
 // Only explicitly labelled technical/specification tables are parsed.
+function directDivChildren(innerHtml) {
+  const tokens = [...innerHtml.matchAll(/<\/?div\b[^>]*>/gi)];
+  const children = [];
+  let depth = 0;
+  let start = -1;
+  for (const token of tokens) {
+    const closing = /^<\//.test(token[0]);
+    if (!closing) {
+      if (depth === 0) start = token.index + token[0].length;
+      depth++;
+    } else {
+      depth--;
+      if (depth === 0 && start >= 0) {
+        children.push(innerHtml.slice(start, token.index));
+        start = -1;
+      }
+    }
+  }
+  return children;
+}
+
+// Sennheiser renders its technical specifications as labelled div.table-row
+// structures rather than semantic HTML tables or Product JSON-LD properties.
+export function extractSennheiserSpecificationFields(html) {
+  const fields = {};
+  const section = html.match(/<section\b[^>]*class=["'][^"']*specifications-section[^"']*["'][^>]*>([\s\S]*?)<\/section>/i);
+  if (!section) return fields;
+  const markup = section[1];
+  const rowTokens = [...markup.matchAll(/<div\b([^>]*)>/gi)]
+    .filter(match => /\btable-row\b/i.test(match[1]));
+  for (let index = 0; index < rowTokens.length; index++) {
+    const start = rowTokens[index].index;
+    const openEnd = start + rowTokens[index][0].length;
+    const tokens = [...markup.slice(openEnd).matchAll(/<\/?div\b[^>]*>/gi)];
+    let depth = 1;
+    let closeIndex = -1;
+    for (const token of tokens) {
+      if (/^<\//.test(token[0])) depth--;
+      else depth++;
+      if (depth === 0) { closeIndex = openEnd + token.index; break; }
+    }
+    if (closeIndex < 0) continue;
+    const rowHtml = markup.slice(openEnd, closeIndex);
+    const cells = directDivChildren(rowHtml).map(htmlText).filter(Boolean);
+    if (cells.length < 2) continue;
+    const label = cells[0].replace(/:$/, '').trim();
+    const value = cells.slice(1).join(' / ').trim();
+    if (!label || !value || label.length > 100) continue;
+    fields['property:' + label.toLowerCase()] = value;
+  }
+  return fields;
+}
+
 export function extractSpecificationTableFields(html) {
   const fields = {};
   for (const table of html.matchAll(/<table\b([^>]*)>([\s\S]*?)<\/table>/gi)) {
@@ -523,6 +576,9 @@ export async function fetchSnapshot(product) {
         const tableFields = extractSpecificationTableFields(html);
         for (const [key, value] of Object.entries(tableFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(tableFields).length) adapters.push('manufacturer-specification-table');
+        const sennheiserFields = extractSennheiserSpecificationFields(html);
+        for (const [key, value] of Object.entries(sennheiserFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(sennheiserFields).length) adapters.push('sennheiser-specification-divs');
         const appleFields = extractAppleSupportBatteryFields(html, [product.brand, product.name].filter(Boolean).join(' '));
         for (const [key, value] of Object.entries(appleFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(appleFields).length) adapters.push('apple-support-battery-table');
