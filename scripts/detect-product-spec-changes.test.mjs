@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -189,6 +189,15 @@ test('extracts values only from explicitly labelled manufacturer specification t
   assert.equal(fields['property:battery life'], 'Up to 30 hours');
   assert.equal(fields['property:marketing headline'], undefined);
   assert.deepEqual(extractSpecificationTableFields('<table><tr><td>Weight</td><td>200 g</td></tr></table>'), {});
+});
+
+test('extracts Beats ANC-on and ANC-off playback values from the matching Apple Support row', () => {
+  const html = '<table><tr><th>Beats device</th><th>Charging and playback time</th></tr><tr><td>Beats Studio Pro headphones</td><td>provide up to 24 hours of playback after a 2-hour charge, and up to 40 hours when you turn off Active Noise Cancellation (ANC) and Transparency mode.</td></tr><tr><td>Beats Solo 4</td><td>provide up to 50 hours of playback.</td></tr></table>';
+  const fields = extractAppleSupportBatteryFields(html, 'Beats Studio Pro');
+  assert.equal(fields['property:battery life (anc on)'], 'Up to 24 hours');
+  assert.equal(fields['property:battery life (anc off)'], 'Up to 40 hours');
+  assert.equal(fields['property:battery charge time'], '2 hours');
+  assert.deepEqual(extractAppleSupportBatteryFields(html, 'Unknown Headphones'), {});
 });
 
 test('extracts explicit specifications from ProductGroup JSON-LD descriptions', () => {
