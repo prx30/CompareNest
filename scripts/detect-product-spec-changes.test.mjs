@@ -96,6 +96,13 @@ test('extracts tables headed by battery-life specification labels', () => {
   assert.equal(fields['property:smartwatch mode'], 'Up to 13 days');
 });
 
+test('extracts ingredients from an explicitly labelled manufacturer ingredient container', () => {
+  const html = '<div class="richtext keyIngredients-details__content"><p style="text-transform: uppercase;">Aqua / Water / Eau, Glycerin, Cetearyl Alcohol, Ceramide NP, Ceramide AP, Sodium Hyaluronate, Cholesterol, Tocopherol</p></div>';
+  const fields = extractManufacturerSectionFields(html);
+  assert.match(fields['property:ingredients'], /Ceramide NP/);
+  assert.equal(fields['property:ingredients'].split(',').length, 8);
+});
+
 test('keeps nested ingredient subsections within their labelled parent section', () => {
   const html = '<h2>Key Ingredients</h2><h3>Ceramides</h3><p>Helps restore the skin barrier.</p><h3>Ingredients</h3><p>Aqua / Water, Glycerin, Cetearyl Alcohol, Ceramide NP, Ceramide AP, Sodium Hyaluronate, Cholesterol, Tocopherol</p><h2>How to Use</h2><p>Massage gently.</p>';
   const fields = extractManufacturerSectionFields(html);
