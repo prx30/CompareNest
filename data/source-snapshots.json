@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "note": "Official-source structured product snapshots. Initial and later baseline entries require at least one matched saved specification; identity-only extracts are not baselined. Existing entries are never overwritten. All detected changes require human review; catalogue values and verification statuses are never auto-updated.",
+  "products": {
+    "bose-qc-ultra-2": {
+      "id": "bose-qc-ultra-2",
+      "name": "QuietComfort Ultra Headphones (2nd Gen)",
+      "category": "Headphones",
+      "catalogueFile": "data/headphones.json",
+      "sourceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+      "checkedAt": "2026-12-20T08:22:18.710Z",
+      "adapter": "manufacturer-specification-table",
+      "fields": {
+        "property:headphone fit": "Around Ear Circumaural",
+        "property:headband": "On Head Adjustable",
+        "property:cushions": "Removable Cushion",
+        "property:microphones": "Built-in Microphone",
+        "property:noise cancelling": "Yes",
+        "property:noise control type": "Adjustable Noise Cancelling, Active Noise Cancelling, Echo Reduction",
+        "property:audio cable included": "Yes",
+        "property:entire product system": "2.185\" H x 6.122\" W x 8.406\" D (1.061 lb)",
+        "property:headphone": "1.772\" H x 6.299\" W x 8.071\" D (0.583 lb)",
+        "property:product material": "Plastic, Aluminum, Leather (Protein)",
+        "property:ear cushion material": "Protein Leather",
+        "property:rechargeable": "Yes",
+        "property:battery life": "30 hours",
+        "property:battery charge time": "3 hours",
+        "property:charging accessory included": "Yes",
+        "property:charging interface(s)": "USB C PORT",
+        "property:wireless connectivity": "Bluetooth, A2DP Bluetooth Audio Streaming, HFP Bluetooth, AVRCP Bluetooth, Bluetooth Low Energy",
+        "property:bluetooth version": "5.4",
+        "property:bluetooth range": "30ft",
+        "property:bose app": "Bose App"
+      }
+    }
+  }
+}
