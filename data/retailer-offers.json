@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "market": "US",
+  "currency": "USD",
+  "updatedAt": null,
+  "offers": [],
+  "policy": {
+    "publishOnlyApprovedMatches": true,
+    "expireOffersAfterHours": 24,
+    "neverInventPriceOrAvailability": true,
+    "neverExposeProviderCredentials": true,
+    "requireProviderDisplayRights": true
+  }
+}
