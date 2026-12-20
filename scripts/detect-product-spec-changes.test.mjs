@@ -83,6 +83,12 @@ test('does not conflate conditional battery-life specifications', () => {
   assert.deepEqual(result.differences, []);
 });
 
+test('extracts tables headed by battery-life specification labels', () => {
+  const html = '<h2>Battery Life Information</h2><table id="e1"><tr><th>Mode</th><th>Battery Life</th></tr><tr><td>Smartwatch mode</td><td>Up to 13 days</td></tr></table>';
+  const fields = extractSpecificationTableFields(html);
+  assert.equal(fields['property:smartwatch mode'], 'Up to 13 days');
+});
+
 test('extracts values only from explicitly labelled manufacturer specification tables', () => {
   const html = '<table class="technical-specifications"><tr><th>Specification</th><th>Value</th></tr><tr><td>Bluetooth</td><td>5.4</td></tr><tr><td>Battery life</td><td>Up to 30 hours</td></tr></table><table><tr><td>Marketing headline</td><td>Best ever</td></tr></table>';
   const fields = extractSpecificationTableFields(html);
