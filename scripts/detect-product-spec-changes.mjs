@@ -90,7 +90,11 @@ export function extractSpecificationTableFields(html) {
     const rows = [...table[2].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
     const firstCells = rows[0]?.[1]?.match(/<(?:th|td)\b[^>]*>[\s\S]*?<\/(?:th|td)>/gi) || [];
     const headerText = firstCells.map(htmlText).join(' ').toLowerCase();
-    const marked = /(?:class|id|aria-label)=["'][^"']*(?:specification|specs|technical|product-details)[^"']*["']/i.test(attrs);
+    const prefix = html.slice(Math.max(0, table.index - 1200), table.index);
+    const headings = [...prefix.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
+    const sectionHeading = headings.length ? htmlText(headings[headings.length - 1][2]).toLowerCase() : '';
+    const marked = /(?:class|id|aria-label)=["'][^"']*(?:specification|specs|technical|product-details)[^"']*["']/i.test(attrs)
+      || /specification|technical details|battery life information/.test(sectionHeading);
     const headed = (/specification|technical details/.test(headerText) && /value|details|description/.test(headerText)) || (/mode/.test(headerText) && /battery life/.test(headerText));
     if (!marked && !headed) continue;
     for (const row of rows) {
