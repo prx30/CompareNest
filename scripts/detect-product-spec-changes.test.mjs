@@ -74,6 +74,16 @@ test('uses conservative aliases for electronics, home, beauty and fitness catego
   }
 });
 
+test('matches equivalent manufacturer labels for Bluetooth, noise cancellation and charging', () => {
+  const result = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { Bluetooth: '5.3', 'Noise cancellation': 'Yes', Charging: 'USB-C' } },
+    { 'property:bluetooth core version': '5.3', 'property:noise cancelling': 'Yes', 'property:charging interface': 'USB-C' }
+  );
+  assert.equal(result.matched, 3);
+  assert.deepEqual(result.differences, []);
+  assert.deepEqual(result.unmatched, []);
+});
+
 test('does not conflate conditional battery-life specifications', () => {
   const result = compareCatalogueSpecs(
     { category: 'Headphones', specs: { 'Battery life (ANC on)': '30 hours' } },
