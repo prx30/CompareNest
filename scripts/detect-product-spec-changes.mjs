@@ -303,10 +303,11 @@ function normalizeValue(value) {
 // deliberately remain distinct to avoid false matches.
 export const CATEGORY_SPEC_ALIASES = {
   electronics: {
-    bluetooth: ['bluetooth version', 'bluetooth specification'],
+    bluetooth: ['bluetooth version', 'bluetooth specification', 'bluetooth core version'],
+    noisecancellation: ['noise cancelling'],
     weight: ['product weight', 'item weight', 'net weight'],
     dimensions: ['product dimensions', 'item dimensions'],
-    charging: ['charging port', 'charge port', 'connector type'],
+    charging: ['charging port', 'charge port', 'connector type', 'charging interface'],
     batterycapacity: ['battery capacity'],
     batterylife: ['battery life', 'runtime', 'run time']
   },
