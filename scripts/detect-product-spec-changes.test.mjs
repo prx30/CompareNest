@@ -33,6 +33,15 @@ test('discovers products from multiple category catalogues and editorial queue f
   assert.deepEqual(products.map(p => p.category), ['Headphones', 'Beauty', 'kitchen']);
 });
 
+test('infers category adapters from nested catalogue folders when records omit category', () => {
+  const products = collectCatalogueProducts([
+    { file: 'data/beauty/skincare/serums.json', document: { products: [{ id: 'serum-1', name: 'Serum' }] } },
+    { file: 'data/home-kitchen/blenders.json', document: { products: [{ id: 'blender-1', name: 'Blender' }] } },
+    { file: 'data/fitness/wearables/watch.json', document: { products: [{ id: 'watch-1', name: 'Watch' }] } }
+  ]);
+  assert.deepEqual(products.map(product => product.category), ['Beauty', 'Home & Kitchen', 'Fitness']);
+});
+
 test('rejects duplicate product ids across categories', () => {
   assert.throws(() => collectCatalogueProducts([
     { file: 'data/a.json', document: { products: [{ id: 'same' }] } },
