@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "categories": {
+    "Beauty": {
+      "dataFile": "data/beauty.json",
+      "subcategories": {
+        "body-lotions": {
+          "label": "Body Lotions",
+          "keywords": [
+            "body lotion",
+            "body cream",
+            "body butter",
+            "body moisturizer"
+          ]
+        },
+        "exfoliating-toner-pads": {
+          "label": "Exfoliating Toner Pads",
+          "keywords": [
+            "toner pad",
+            "exfoliating pad",
+            "pore pad"
+          ]
+        },
+        "face-masks": {
+          "label": "Face Masks",
+          "keywords": [
+            "face mask",
+            "sheet mask",
+            "hydrogel mask",
+            "sleeping mask"
+          ]
+        },
+        "hair-stylers": {
+          "label": "Hair Stylers",
+          "keywords": [
+            "hair styler",
+            "multi-styler",
+            "airwrap",
+            "hair dryer",
+            "curling iron",
+            "straightener"
+          ]
+        }
+      }
+    },
+    "Home & Kitchen": {
+      "dataFile": "data/home-kitchen.json",
+      "subcategories": {
+        "insulated-tumblers": {
+          "label": "Insulated Tumblers",
+          "keywords": [
+            "tumbler",
+            "handled cup"
+          ]
+        },
+        "water-bottles": {
+          "label": "Water Bottles",
+          "keywords": [
+            "water bottle",
+            "hydration bottle",
+            "sports bottle"
+          ]
+        },
+        "travel-coffee-mugs": {
+          "label": "Travel Coffee Mugs",
+          "keywords": [
+            "travel mug",
+            "coffee mug",
+            "commuter mug"
+          ]
+        }
+      }
+    },
+    "Fitness": {
+      "dataFile": "data/fitness.json",
+      "subcategories": {
+        "screenless-trackers": {
+          "label": "Screenless Fitness Trackers",
+          "keywords": [
+            "screenless",
+            "fitness tracker",
+            "recovery tracker",
+            "fitness band"
+          ]
+        },
+        "gps-smartwatches": {
+          "label": "GPS Smartwatches",
+          "keywords": [
+            "smartwatch",
+            "gps watch",
+            "running watch",
+            "sports watch"
+          ]
+        }
+      }
+    },
+    "Headphones": {
+      "dataFile": "data/headphones.json",
+      "subcategories": {
+        "wireless-headphones": {
+          "label": "Wireless Headphones",
+          "keywords": [
+            "headphone",
+            "headphones",
+            "earbud",
+            "earbuds",
+            "headset"
+          ]
+        }
+      }
+    }
+  },
+  "classificationPolicy": "Preserve explicit assignments. Classify only on one deterministic keyword match; unknown or ambiguous product types require review."
+}
