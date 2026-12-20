@@ -1,0 +1,30 @@
+name: Manufacturer adapter smoke test
+on:
+  push:
+    paths:
+      - 'scripts/detect-product-spec-changes.mjs'
+      - 'scripts/smoke-test-manufacturer-sources.mjs'
+      - '.github/workflows/manufacturer-adapter-smoke.yml'
+  schedule:
+    - cron: '45 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Probe official manufacturer sources
+        run: node scripts/smoke-test-manufacturer-sources.mjs
+      - name: Upload source coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufacturer-source-smoke-test
+          path: reports/manufacturer-source-smoke-test.md
+          if-no-files-found: error
