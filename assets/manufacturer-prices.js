@@ -23,7 +23,7 @@
       .catch(() => ({ products: [] }));
     return dataPromise;
   }
-  async function render() {
+  async function renderCards() {
     const cards = [...document.querySelectorAll('.cn-card, .headphone-card')];
     if (!cards.length) return;
     const data = await loadData();
@@ -65,6 +65,11 @@
       }
       card.append(section);
     }
+  }
+  let renderQueue = Promise.resolve();
+  function render() {
+    renderQueue = renderQueue.then(renderCards).catch(() => {});
+    return renderQueue;
   }
   const style = document.createElement('style');
   style.textContent = '.cn-manufacturer-price{margin-top:10px;padding:12px;border:1px solid #dfe7ed;border-radius:8px;background:#fff;color:#30485d;font-size:.74rem;line-height:1.5}.cn-manufacturer-price>strong{display:block;color:#173b55;margin-bottom:5px}.cn-manufacturer-price>p{margin:0 0 5px;color:#607487}.cn-manufacturer-price>small{display:block;color:#71808e;font-size:.66rem}.cn-manufacturer-price-value{display:block;font-size:1.05rem;color:#173b55}.cn-manufacturer-price>a{display:inline-block;margin-top:7px;color:#1769aa;font-weight:750;text-decoration:none}';
