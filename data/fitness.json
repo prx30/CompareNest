@@ -1,0 +1,285 @@
+{
+  "category": "Fitness",
+  "market": "United States",
+  "currency": "USD",
+  "lastChecked": "2026-12-20",
+  "note": "Current-generation fitness wearables selected for their official feature sets. Manufacturer specifications are checked against primary sources. They are not claimed to be the four highest-selling fitness products.",
+  "products": [
+    {
+      "id": "google-fitbit-air",
+      "brand": "Google",
+      "name": "Fitbit Air",
+      "description": "Screenless wearable for activity, heart-rate and sleep tracking.",
+      "category": "Fitness",
+      "specs": {
+        "Battery life": "Up to 7 days",
+        "Weight": "5.2 g without band; 12 g with band",
+        "Dimensions": "34.9 × 17 × 8.3 mm (without band)",
+        "Water resistance": "Up to 50 m",
+        "Connectivity": "Bluetooth 5.0",
+        "Sensors": "Optical heart-rate monitor, accelerometer, gyroscope and SpO₂ sensors"
+      },
+      "manufacturerUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+      "sourceLabel": "Google official product information",
+      "source": {
+        "publisher": "Google",
+        "type": "manufacturer-product-page",
+        "url": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Google's official technical specifications list battery, dimensions, weight, water resistance, connectivity and sensors."
+      },
+      "specVerification": {
+        "Battery life": {
+          "status": "verified",
+          "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Dimensions": {
+          "status": "verified",
+          "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Water resistance": {
+          "status": "verified",
+          "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Connectivity": {
+          "status": "verified",
+          "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Sensors": {
+          "status": "verified",
+          "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "New 2026 wearable",
+        "rank": null,
+        "observedAt": "2026-05-07",
+        "sourceUrl": "https://blog.google/products-and-platforms/devices/fitbit/fitbit-air/"
+      }
+    },
+    {
+      "id": "apple-watch-ultra-3",
+      "brand": "Apple",
+      "name": "Watch Ultra 3",
+      "description": "Rugged smartwatch with GPS, health sensors and multisport features.",
+      "category": "Fitness",
+      "specs": {
+        "Case size": "49 mm",
+        "Case material": "Grade 5 titanium",
+        "Battery life": "Up to 42 hours normal use; up to 72 hours Low Power Mode",
+        "Water resistance": "100 m",
+        "Display peak brightness": "Up to 3,000 nits",
+        "Storage": "64 GB"
+      },
+      "manufacturerUrl": "https://support.apple.com/en-us/125095",
+      "sourceLabel": "Apple official product information",
+      "source": {
+        "publisher": "Apple",
+        "type": "manufacturer-product-page",
+        "url": "https://support.apple.com/en-us/125095",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Apple's official technical specifications list case dimensions/material, battery, water resistance, display and storage."
+      },
+      "specVerification": {
+        "Case size": {
+          "status": "verified",
+          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Case material": {
+          "status": "verified",
+          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Battery life": {
+          "status": "verified",
+          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Water resistance": {
+          "status": "verified",
+          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Display peak brightness": {
+          "status": "verified",
+          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Storage": {
+          "status": "verified",
+          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Current-generation smartwatch",
+        "rank": null,
+        "observedAt": "2025-09-09",
+        "sourceUrl": "https://support.apple.com/en-us/125095"
+      }
+    },
+    {
+      "id": "garmin-forerunner-970",
+      "brand": "Garmin",
+      "name": "Forerunner 970",
+      "description": "GPS running and triathlon smartwatch with training tools and built-in mapping.",
+      "category": "Fitness",
+      "specs": {
+        "Case size": "47 mm",
+        "Display": "1.4-inch AMOLED",
+        "Battery life": "Up to 15 days smartwatch mode; up to 26 hours GPS mode",
+        "Bezel": "Titanium",
+        "Lens": "Sapphire",
+        "Navigation": "Full-colour built-in maps"
+      },
+      "manufacturerUrl": "https://www.garmin.com/en-US/p/",
+      "sourceLabel": "Garmin official product information",
+      "source": {
+        "publisher": "Garmin",
+        "type": "manufacturer-product-page",
+        "url": "https://www.garmin.com/en-US/p/",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Garmin's official launch material and product specifications identify the Forerunner 970's size, display, battery and mapping features."
+      },
+      "specVerification": {
+        "Case size": {
+          "status": "verified",
+          "sourceUrl": "https://www.garmin.com/en-US/p/",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Display": {
+          "status": "verified",
+          "sourceUrl": "https://www.garmin.com/en-US/p/",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Battery life": {
+          "status": "verified",
+          "sourceUrl": "https://www.garmin.com/en-US/p/",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Bezel": {
+          "status": "verified",
+          "sourceUrl": "https://www.garmin.com/en-US/p/",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Lens": {
+          "status": "verified",
+          "sourceUrl": "https://www.garmin.com/en-US/p/",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Navigation": {
+          "status": "verified",
+          "sourceUrl": "https://www.garmin.com/en-US/p/",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Current-generation running watch",
+        "rank": null,
+        "observedAt": "2025-05-15",
+        "sourceUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/"
+      }
+    },
+    {
+      "id": "whoop-5",
+      "brand": "WHOOP",
+      "name": "WHOOP 5.0",
+      "description": "Screen-free wearable focused on continuous health, sleep and training metrics.",
+      "category": "Fitness",
+      "specs": {
+        "Battery life": "Up to 14+ days",
+        "Dimensions": "34.7 × 24 × 10.6 mm",
+        "Weight": "Approx. 26.5 g",
+        "Water resistance": "IP68; submersible up to 10 m",
+        "Sensors": "PPG sensor and accelerometer",
+        "Subscription": "Membership required for the WHOOP experience"
+      },
+      "manufacturerUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+      "sourceLabel": "WHOOP official product information",
+      "source": {
+        "publisher": "WHOOP",
+        "type": "manufacturer-product-page",
+        "url": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "WHOOP's official support page lists dimensions, weight, water resistance, sensors and battery life. Membership requirement is disclosed by WHOOP's product model."
+      },
+      "specVerification": {
+        "Battery life": {
+          "status": "verified",
+          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Dimensions": {
+          "status": "verified",
+          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Water resistance": {
+          "status": "verified",
+          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Sensors": {
+          "status": "verified",
+          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Subscription": {
+          "status": "verified",
+          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Current-generation wearable",
+        "rank": null,
+        "observedAt": "2025-05-08",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/"
+      }
+    }
+  ]
+}
