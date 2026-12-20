@@ -11,13 +11,13 @@ Initial scope is Amazon US product search only:
 
 ## Required Cloudflare setup
 
-1. Create a separate Worker named `comparenest-api`; do not replace the existing static `comparenest` site Worker.
-2. Deploy `scripts/openwebninja-worker.mjs` as the Worker entry point.
-3. In Cloudflare Dashboard → Workers & Pages → `comparenest-api` → Settings → Variables and Secrets, add a secret:
+The separate Worker `comparenest-api` has already been created and deployed. It does not replace the existing static `comparenest` site Worker.
+
+1. In Cloudflare Dashboard → Workers & Pages → `comparenest-api` → Settings → Variables and Secrets, add a secret:
    - Name: `OPENWEBNINJA_API_KEY`
    - Value: paste the newly rotated OpenWeb Ninja key directly into Cloudflare.
-4. Save and redeploy if Cloudflare requests it.
-5. Check `https://comparenest-api.pickbetter.workers.dev/health`; it should return `{"ok":true,"provider":"OpenWeb Ninja","configured":true}`.
+2. Save and redeploy if Cloudflare requests it.
+3. Check `https://comparenest-api.pickbetter.workers.dev/health`; it should return `{"ok":true,"provider":"OpenWeb Ninja","configured":true}`.
 
 Never put the key in GitHub, HTML, browser JavaScript, screenshots, or chat. If a key is exposed, rotate it.
 
