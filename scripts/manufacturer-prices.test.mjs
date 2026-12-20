@@ -23,6 +23,7 @@ test('registry policy blocks publishing without explicit display rights', () => 
   assert.match(script, /item\.displayRights === true/);
   assert.match(script, /item\.rightsReview === 'approved'/);
   assert.match(script, /item\.status === 'approved'/);
+  assert.match(script, /item\.price !== null/);
 });
 
 test('renderer requires a dated, unexpired price and exact product record', () => {
