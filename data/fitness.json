@@ -158,38 +158,42 @@
         "Bezel and lens": "Titanium bezel and sapphire lens",
         "Navigation": "Full-colour built-in maps"
       },
-      "manufacturerUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+      "manufacturerUrl": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
       "sourceLabel": "Garmin official product information",
       "source": {
         "publisher": "Garmin",
         "type": "manufacturer-product-page",
-        "url": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+        "url": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "Garmin's official US launch information lists 47 mm case size, battery life, titanium/sapphire materials and full-colour built-in mapping."
+        "note": "Garmin's official US launch information lists 47 mm case size, battery life, titanium/sapphire materials and full-colour built-in mapping.",
+        "fallbackUrls": [
+          "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-DEC2B782-96E8-4287-8C8A-5907CC9D3B35.html",
+          "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/"
+        ]
       },
       "specVerification": {
         "Case size": {
           "status": "verified",
-          "sourceUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+          "sourceUrl": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
           "checkedAt": "2026-12-20",
           "note": "Checked against Garmin's official Forerunner 970 launch information."
         },
         "Battery life": {
           "status": "verified",
-          "sourceUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+          "sourceUrl": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
           "checkedAt": "2026-12-20",
           "note": "Checked against Garmin's official Forerunner 970 launch information."
         },
         "Bezel and lens": {
           "status": "verified",
-          "sourceUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+          "sourceUrl": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
           "checkedAt": "2026-12-20",
           "note": "Checked against Garmin's official Forerunner 970 launch information."
         },
         "Navigation": {
           "status": "verified",
-          "sourceUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+          "sourceUrl": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
           "checkedAt": "2026-12-20",
           "note": "Checked against Garmin's official Forerunner 970 launch information."
         }
