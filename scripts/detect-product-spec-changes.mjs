@@ -308,7 +308,7 @@ function sourceUrlFor(product) {
   return product.source?.url || product.manufacturerUrl || product.sourceUrl || product.source_urls?.[0] || null;
 }
 
-async function fetchSnapshot(product) {
+export async function fetchSnapshot(product) {
   const url = sourceUrlFor(product);
   const base = { id: product.id, name: product.name || product.id, category: product.category, catalogueFile: product.catalogueFile, sourceUrl: url };
   if (!url || !String(url).startsWith('https://')) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
