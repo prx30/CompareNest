@@ -33,7 +33,8 @@
     const initialQuery = params.get('q');
     if (initialQuery) input.value = initialQuery;
     function renderProducts(payload, checkedAt) {
-      const products = Array.isArray(payload?.data?.products) ? payload.data.products :
+      const products = Array.isArray(payload?.data?.data?.products) ? payload.data.data.products :
+        Array.isArray(payload?.data?.products) ? payload.data.products :
         Array.isArray(payload?.products) ? payload.products : [];
       results.replaceChildren();
       if (!products.length) { status.textContent = 'No products were returned for this search. Try a more specific model or different wording.'; return; }
@@ -67,7 +68,7 @@
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'Search failed (' + response.status + ').');
         renderProducts(payload, payload.checkedAt || new Date().toISOString());
-        if (typeof window.gtag === 'function') window.gtag('event', 'amazon_search', { search_term: clean, result_count: payload.data?.products?.length || 0 });
+        if (typeof window.gtag === 'function') window.gtag('event', 'amazon_search', { search_term: clean, result_count: payload.data?.data?.products?.length || payload.data?.products?.length || 0 });
       } catch (error) {
         status.textContent = error.message || 'Search is temporarily unavailable. Please try again later.';
       } finally { panel.removeAttribute('aria-busy'); }
