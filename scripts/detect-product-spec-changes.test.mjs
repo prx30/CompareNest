@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields, extractGarminForerunner970Fields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields, extractGarminForerunner970Fields, extractWhoop50PressReleaseFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -503,4 +503,11 @@ test('extracts Garmin Forerunner 970 battery life from its official owner manual
   const html = '<h1>Forerunner 970 Watch</h1><h2>Battery Life Information</h2><p>GPS Only GNSS mode Up to 26 hr.</p><p>Smartwatch mode with activity tracking, phone notifications, and wrist-based heart rate Up to 15 d.</p>';
   const fields = extractGarminForerunner970Fields(html, { id: 'garmin-forerunner-970' });
   assert.equal(fields['property:battery life'], 'Up to 15 days smartwatch mode; up to 26 hours GPS mode');
+});
+
+test('extracts WHOOP 5.0 battery claim from its official press release', () => {
+  const html = '<h1>WHOOP Unveils WHOOP® 5.0 and WHOOP® MG</h1><p>These devices offer 14-day battery life in a sleeker form.</p>';
+  const fields = extractWhoop50PressReleaseFields(html, { id: 'whoop-5' });
+  assert.equal(fields['property:battery life'], '14-day battery life');
+  assert.deepEqual(extractWhoop50PressReleaseFields('<h1>Other device</h1><p>14-day battery life</p>', { id: 'whoop-5' }), {});
 });
