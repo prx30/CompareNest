@@ -21,13 +21,13 @@
       },
       "price": null,
       "customerRating": null,
-      "manufacturerUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+      "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
       "sourceLabel": "Sony official specifications",
       "imageUrl": "https://t-mobile.scene7.com/is/image/Tmusprod/610214688767-frontimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off",
       "source": {
         "publisher": "Sony",
         "type": "manufacturer-product-or-support-page",
-        "url": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+        "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
         "note": "6 of 7 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
@@ -35,43 +35,43 @@
       "specVerification": {
         "Battery life (ANC on)": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony's official specification page lists max 30 hours with noise cancelling on."
         },
         "Battery life (ANC off)": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony's official specification page lists max 40 hours with noise cancelling off."
         },
         "Weight": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists approx. 254 g."
         },
         "Bluetooth": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists Bluetooth Specification Version 5.3."
         },
         "Multipoint": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists multipoint connection as supported."
         },
         "Wired connection": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists a stereo mini jack input."
         },
         "Noise cancellation": {
           "status": "not-verified",
-          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
