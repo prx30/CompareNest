@@ -88,15 +88,18 @@
         "Care": "Dishwasher-safe lid; hand-wash cup",
         "Material": "Stainless steel"
       },
-      "manufacturerUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+      "manufacturerUrl": "https://owalalife.com/products/freesip",
       "sourceLabel": "Owala official product information",
       "source": {
         "publisher": "Owala",
         "type": "manufacturer-product-page",
-        "url": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+        "url": "https://owalalife.com/products/freesip",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "Owala lists 24 oz size, dimensions, triple-layer insulation, leak-proof lid and care instructions."
+        "note": "Owala lists 24 oz size, dimensions, triple-layer insulation, leak-proof lid and care instructions.",
+        "fallbackUrls": [
+          "https://checkout.owalalife.com/products/freesip"
+        ]
       },
       "specVerification": {
         "Capacity": {
@@ -157,15 +160,18 @@
         "Care": "Dishwasher-safe lid; hand-wash cup",
         "Features": "Cup-holder friendly"
       },
-      "manufacturerUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+      "manufacturerUrl": "https://owalalife.com/products/smoothsip-slider",
       "sourceLabel": "Owala official product information",
       "source": {
         "publisher": "Owala",
         "type": "manufacturer-product-page",
-        "url": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+        "url": "https://owalalife.com/products/smoothsip-slider",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "Owala lists 20 oz size, dimensions, steel construction, lid and care information."
+        "note": "Owala lists 20 oz size, dimensions, steel construction, lid and care information.",
+        "fallbackUrls": [
+          "https://checkout.owalalife.com/products/smoothsip-slider"
+        ]
       },
       "specVerification": {
         "Capacity": {
