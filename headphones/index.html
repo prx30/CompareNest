@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browse verified manufacturer specifications for popular wireless headphones and compare up to four models side by side.">
+<meta name="description" content="Browse manufacturer-sourced headphone specifications with transparent, per-spec verification labels and compare up to four models side by side.">
 <link rel="canonical" href="https://comparenest.pickbetter.workers.dev/headphones/">
 <link rel="stylesheet" href="/assets/site.css">
 <title>Wireless Headphones Catalogue | CompareNest</title>
@@ -19,7 +19,7 @@
 <div class="catalogue-tools"><input class="catalogue-search" id="catalogue-search" type="search" placeholder="Search brand or model…" aria-label="Search headphones"><span id="catalogue-count" class="catalogue-status">Loading catalogue…</span></div>
 <div class="selected-bar"><strong id="selected-count">0 selected</strong><span class="selected-list" id="selected-list">Choose products below to compare them.</span><a class="catalogue-btn is-disabled" id="compare-selected" href="/compare/" aria-disabled="true">Select 2 products to compare →</a></div>
 <div class="catalogue-grid" id="catalogue-grid" aria-live="polite"></div>
-<div class="catalogue-note"><strong>Data and transparency:</strong> Manufacturer source links are provided for each product. Editorial re-check is required before treating individual specifications as verified. Our automated weekly check tests whether source pages respond; it does not confirm that specifications remain correct. Prices, stock status, customer ratings and independent test scores are not connected. Last editorial review recorded: 20 December 2026.</div>
+<div class="catalogue-note"><strong>Data and transparency:</strong> Each specification is checked separately against the linked manufacturer source. A product is labelled fully verified only when every listed specification has been checked; otherwise, the card shows the verified count and leaves unchecked details clearly unverified. Automated weekly checks only test whether source pages respond. Prices, stock status, customer ratings and independent test scores are not connected. Last editorial review recorded: 20 December 2026.</div>
 </main>
 <footer class="site-footer"><a class="brand" href="/">Compare<span>Nest</span><i>.</i></a><p>Compare smarter. Choose confidently.</p><div class="footer-links"><a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a></div><small>© 2026 CompareNest. Product information sourced from manufacturers; no affiliate links are currently included.</small></footer>
 <script>
@@ -33,7 +33,7 @@
    const visual=document.createElement('div');visual.className='headphone-card-image';const productImage=document.createElement('img');productImage.src=product.imageUrl;productImage.alt=product.brand+' '+product.name+' headphones';productImage.loading='lazy';visual.append(productImage);card.append(visual);
    const top=document.createElement('div');top.className='headphone-card-top';const info=document.createElement('div');const brand=document.createElement('div');brand.className='brand-label';brand.textContent=product.brand.toUpperCase();const title=document.createElement('h2');title.textContent=product.name;info.append(brand,title);top.append(info);card.append(top);
    const desc=document.createElement('p');desc.textContent=product.description;card.append(desc);
-   const provenance=document.createElement('p');provenance.className='source-status';provenance.textContent='Manufacturer source linked · editorial re-check required';card.append(provenance);
+   const provenance=document.createElement('p');provenance.className='source-status';const verifiedCount=Object.values(product.specVerification||{}).filter(item=>item.status==='verified').length;const totalSpecs=Object.keys(product.specs||{}).length;provenance.textContent=verifiedCount===totalSpecs?'✓ All '+totalSpecs+' listed specifications verified against manufacturer source':verifiedCount+' of '+totalSpecs+' specifications verified · remaining details unverified';card.append(provenance);
    const pills=document.createElement('div');pills.className='spec-pills';Object.entries(product.specs).slice(0,3).forEach(([key,value])=>{const pill=document.createElement('span');pill.textContent=key+': '+value;pills.append(pill);});card.append(pills);
    const actions=document.createElement('div');actions.className='card-actions';const source=document.createElement('a');source.href=product.manufacturerUrl;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Manufacturer specs ↗';const label=document.createElement('label');const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.value=product.id;checkbox.setAttribute('aria-label','Select '+product.name+' to compare');checkbox.addEventListener('change',()=>{if(checkbox.checked){if(selected.size>=4){checkbox.checked=false;return;}selected.add(product.id);}else selected.delete(product.id);updateSelection();});label.append(checkbox,document.createTextNode(' Compare'));actions.append(source,label);card.append(actions);grid.append(card);
   });
