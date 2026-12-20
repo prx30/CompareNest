@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -21,4 +21,21 @@ test('supports @graph and ignores malformed or non-product JSON-LD', () => {
 
 test('does not guess from ordinary page text', () => {
   assert.deepEqual(extractStructuredProductFields('<h1>Product name</h1><p>Bluetooth 5.4</p>'), {});
+});
+
+test('discovers products from multiple category catalogues and editorial queue files', () => {
+  const products = collectCatalogueProducts([
+    { file: 'data/headphones.json', document: { category: 'Headphones', products: [{ id: 'h1', name: 'Headphone' }] } },
+    { file: 'data/beauty/skin.json', document: { category: 'Beauty', products: [{ id: 'b1', name: 'Skin product' }] } },
+    { file: 'content/queue/kitchen.json', document: { products: [{ id: 'k1', name: 'Kitchen product' }] } }
+  ]);
+  assert.deepEqual(products.map(p => p.id), ['h1', 'b1', 'k1']);
+  assert.deepEqual(products.map(p => p.category), ['Headphones', 'Beauty', 'kitchen']);
+});
+
+test('rejects duplicate product ids across categories', () => {
+  assert.throws(() => collectCatalogueProducts([
+    { file: 'data/a.json', document: { products: [{ id: 'same' }] } },
+    { file: 'data/b.json', document: { products: [{ id: 'same' }] } }
+  ]), /Duplicate product id/);
 });
