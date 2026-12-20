@@ -28,15 +28,14 @@ jobs:
           else
             node scripts/detect-product-spec-changes.mjs
           fi
-      - name: Persist explicitly initialized baseline
-        if: inputs.initialize_baseline == true
+      - name: Persist baseline updates
         run: |
           if [ -f data/source-snapshots.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/source-snapshots.json
             if ! git diff --cached --quiet; then
-              git commit -m "Initialize missing product specification baselines"
+              git commit -m "Update product specification monitoring baseline"
               git push
             fi
           fi
