@@ -122,7 +122,6 @@
       "description": "Hydrogel face mask featuring collagen, galactomyces and hyaluronic acid.",
       "category": "Beauty",
       "specs": {
-        "Sheet weight": "34 g per mask",
         "Format": "Hydrogel mask",
         "Main ingredients": "Low-molecular-weight collagen peptide, galactomyces, oligo hyaluronic acid and niacinamide",
         "Wear time": "Overnight or 3–4 hours during daytime"
@@ -135,15 +134,9 @@
         "url": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "Biodance lists the mask format, key ingredients and wear instructions on its official product page; the 34 g size is listed by an authorized retailer, so that field is cross-source checked."
+        "note": "Biodance lists the mask format, key ingredients and wear instructions on its official product page."
       },
       "specVerification": {
-        "Sheet weight": {
-          "status": "verified",
-          "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
-          "checkedAt": "2026-12-20",
-          "note": "Checked against the linked official manufacturer product information."
-        },
         "Format": {
           "status": "verified",
           "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
@@ -160,7 +153,7 @@
           "status": "verified",
           "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
           "checkedAt": "2026-12-20",
-          "note": "Checked against the linked official manufacturer product information."
+          "note": "Biodance lists overnight or 3–4 hour daytime use on its official product page."
         }
       },
       "popularity": {
