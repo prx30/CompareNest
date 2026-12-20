@@ -63,6 +63,16 @@ function inspect(value, file, trail = 'root') {
       }
     }
 
+    if (value.subcategory || value.subcategorySlug) {
+      if (!value.subcategory || !value.subcategorySlug) errors.push(file + ' ' + trail + ': subcategory and subcategorySlug must be supplied together (' + label + ').');
+    }
+    if (value.imagePermission) {
+      const allowedImageStatuses = new Set(['approved', 'pending-review', 'not-permitted']);
+      if (!allowedImageStatuses.has(value.imagePermission.status)) errors.push(file + ' ' + trail + ': invalid image permission status (' + label + ').');
+      if (value.imagePermission.status === 'approved' && (!value.imagePermission.evidenceUrl || !/^https:\/\//.test(value.imagePermission.evidenceUrl) || !value.imagePermission.license || !value.imagePermission.checkedAt)) {
+        errors.push(file + ' ' + trail + ': approved image reuse requires HTTPS evidenceUrl, exact license terms, and checkedAt (' + label + ').');
+      }
+    }
     if (value.price != null && !value.priceSource && !value.retailerOffer?.source) errors.push(file + ' ' + trail + ': price has no source metadata (' + label + ').');
     if (value.customerRating != null && !value.ratingSource && !value.customerRatingSource) errors.push(file + ' ' + trail + ': rating has no source metadata (' + label + ').');
     if (evidence && value.source?.verificationStatus) {
