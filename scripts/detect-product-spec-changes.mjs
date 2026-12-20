@@ -120,6 +120,16 @@ export function extractManufacturerSectionFields(html) {
     if (label && value) fields['property:' + label.toLowerCase()] = value;
   }
 
+  const ingredientContainers = /<div\b([^>]*\bclass=["'][^"']*(?:keyIngredients-details__content|ingredients?-list)[^"']*["'][^>]*)>([\s\S]*?)<\/div>/gi;
+  for (const container of html.matchAll(ingredientContainers)) {
+    const candidates = [...container[2].matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map(match => htmlText(match[1])).filter(value => value.split(',').length >= 5 && value.length >= 60);
+    if (candidates.length) {
+      const ingredientList = candidates.sort((a, b) => b.length - a.length)[0];
+      fields['property:ingredients'] ||= ingredientList;
+    }
+  }
+
   const headings = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
   for (let index = 0; index < headings.length; index++) {
     const heading = htmlText(headings[index][2]).toLowerCase();
