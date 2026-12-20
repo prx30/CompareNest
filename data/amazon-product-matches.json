@@ -1,6 +1,0 @@
-{
-  "schemaVersion": 1,
-  "market": "US",
-  "instructions": "Add a product only after a human has checked that the ASIN is the exact model/variant. Set approved=true after identity review. Set displayRightsConfirmed=true only after the provider's current terms explicitly permit public display of returned prices on CompareNest.",
-  "products": {}
-}
