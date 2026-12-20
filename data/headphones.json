@@ -21,13 +21,13 @@
       },
       "price": null,
       "customerRating": null,
-      "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+      "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
       "sourceLabel": "Sony official specifications",
       "imageUrl": "https://t-mobile.scene7.com/is/image/Tmusprod/610214688767-frontimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off",
       "source": {
         "publisher": "Sony",
         "type": "manufacturer-product-or-support-page",
-        "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+        "url": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
         "note": "6 of 7 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
@@ -35,43 +35,43 @@
       "specVerification": {
         "Battery life (ANC on)": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony's official specification page lists max 30 hours with noise cancelling on."
         },
         "Battery life (ANC off)": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony's official specification page lists max 40 hours with noise cancelling off."
         },
         "Weight": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists approx. 254 g."
         },
         "Bluetooth": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists Bluetooth Specification Version 5.3."
         },
         "Multipoint": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists multipoint connection as supported."
         },
         "Wired connection": {
           "status": "verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists a stereo mini jack input."
         },
         "Noise cancellation": {
           "status": "not-verified",
-          "sourceUrl": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
@@ -215,13 +215,13 @@
       },
       "price": null,
       "customerRating": null,
-      "manufacturerUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "manufacturerUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
       "sourceLabel": "Beats official specifications",
       "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000",
       "source": {
         "publisher": "Beats",
         "type": "manufacturer-product-or-support-page",
-        "url": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+        "url": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
         "note": "5 of 6 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
@@ -229,37 +229,37 @@
       "specVerification": {
         "Battery life (ANC on)": {
           "status": "verified",
-          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
           "checkedAt": "2026-12-20",
           "note": "Beats lists up to 24 hours with ANC or Transparency enabled."
         },
         "Battery life (ANC off)": {
           "status": "verified",
-          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
           "checkedAt": "2026-12-20",
           "note": "Beats lists up to 40 hours with ANC off."
         },
         "Weight": {
           "status": "verified",
-          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
           "checkedAt": "2026-12-20",
           "note": "Beats lists 260 g."
         },
         "Noise cancellation": {
           "status": "verified",
-          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
           "checkedAt": "2026-12-20",
           "note": "Beats describes Studio Pro as featuring Active Noise Cancelling."
         },
         "Wired connection": {
           "status": "verified",
-          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
           "checkedAt": "2026-12-20",
           "note": "Beats lists a 3.5 mm analog input and USB-C audio."
         },
         "Bluetooth": {
           "status": "not-verified",
-          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
