@@ -22,7 +22,7 @@ jobs:
         run: node --test scripts/manufacturer-prices.test.mjs
       - name: Test Canopy Amazon price connector
         run: node --test scripts/canopy-price-sync.test.mjs
-      - name: Test OpenWeb Ninja secure proxy
+      - name: Test OpenWeb Ninja weekly price refresh
         run: node --test scripts/openwebninja-worker.test.mjs
       - name: Test OpenWeb Ninja price normalization
         run: node --test scripts/openwebninja-price.test.mjs
