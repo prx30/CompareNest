@@ -3,7 +3,7 @@
   "market": "United States",
   "currency": "USD",
   "lastChecked": "2026-12-20",
-  "note": "Manufacturer-published specifications only. Prices, stock, customer ratings and independent test scores are not included unless separately sourced.",
+  "note": "Manufacturer-published specifications. Each specification is individually marked verified only when checked against its official manufacturer source. Prices, stock, customer ratings and independent test scores are not included unless separately sourced.",
   "products": [
     {
       "id": "sony-wh1000xm6",
@@ -21,16 +21,54 @@
       },
       "price": null,
       "customerRating": null,
-      "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+      "manufacturerUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
       "sourceLabel": "Sony official specifications",
       "imageUrl": "https://t-mobile.scene7.com/is/image/Tmusprod/610214688767-frontimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off",
       "source": {
         "publisher": "Sony",
         "type": "manufacturer-product-or-support-page",
-        "url": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
-        "verificationStatus": "source-linked-review-required",
+        "url": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+        "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+        "note": "6 of 7 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
+      },
+      "specVerification": {
+        "Battery life (ANC on)": {
+          "status": "verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Sony's official specification page lists max 30 hours with noise cancelling on."
+        },
+        "Battery life (ANC off)": {
+          "status": "verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Sony's official specification page lists max 40 hours with noise cancelling off."
+        },
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Sony lists approx. 254 g."
+        },
+        "Bluetooth": {
+          "status": "verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Sony lists Bluetooth Specification Version 5.3."
+        },
+        "Multipoint": {
+          "status": "verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Sony lists multipoint connection as supported."
+        },
+        "Wired connection": {
+          "status": "verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Sony lists a stereo mini jack input."
+        }
       }
     },
     {
@@ -54,9 +92,35 @@
         "publisher": "Bose",
         "type": "manufacturer-product-or-support-page",
         "url": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
-        "verificationStatus": "source-linked-review-required",
+        "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+        "note": "4 of 5 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
+      },
+      "specVerification": {
+        "Battery life": {
+          "status": "verified",
+          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Bose lists up to 30 hours (with Immersive Audio caveat)."
+        },
+        "Bluetooth": {
+          "status": "verified",
+          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Bose lists Bluetooth 5.4."
+        },
+        "Wired connection": {
+          "status": "verified",
+          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Bose lists the 3.5 mm to 2.5 mm audio cable in the box."
+        },
+        "Charging": {
+          "status": "verified",
+          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Bose lists one USB Type-C input."
+        }
       }
     },
     {
@@ -81,9 +145,47 @@
         "publisher": "Sennheiser",
         "type": "manufacturer-product-or-support-page",
         "url": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
-        "verificationStatus": "source-linked-review-required",
+        "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+        "note": "6 of 6 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
+      },
+      "specVerification": {
+        "Battery life (ANC on)": {
+          "status": "verified",
+          "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Sennheiser lists up to 60 hours via Bluetooth with ANC under its stated test conditions."
+        },
+        "Bluetooth": {
+          "status": "verified",
+          "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Sennheiser lists Bluetooth 5.2."
+        },
+        "Driver size": {
+          "status": "verified",
+          "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Sennheiser lists a 42 mm transducer."
+        },
+        "Noise cancellation": {
+          "status": "verified",
+          "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Sennheiser specifies Hybrid Adaptive ANC."
+        },
+        "Codecs": {
+          "status": "verified",
+          "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Sennheiser lists SBC, AAC, aptX and aptX Adaptive."
+        },
+        "Charging": {
+          "status": "verified",
+          "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Sennheiser specifies USB charging via a USB-C socket."
+        }
       }
     },
     {
@@ -108,16 +210,48 @@
         "publisher": "Beats",
         "type": "manufacturer-product-or-support-page",
         "url": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
-        "verificationStatus": "source-linked-review-required",
+        "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+        "note": "5 of 6 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
+      },
+      "specVerification": {
+        "Battery life (ANC on)": {
+          "status": "verified",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Beats lists up to 24 hours with ANC or Transparency enabled."
+        },
+        "Battery life (ANC off)": {
+          "status": "verified",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Beats lists up to 40 hours with ANC off."
+        },
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Beats lists 260 g."
+        },
+        "Noise cancellation": {
+          "status": "verified",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Beats describes Studio Pro as featuring Active Noise Cancelling."
+        },
+        "Wired connection": {
+          "status": "verified",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Beats lists a 3.5 mm analog input and USB-C audio."
+        }
       }
     }
   ],
   "verificationPolicy": {
     "sourceCheck": "Automated weekly check confirms whether manufacturer source pages respond; it does not validate the truth or currentness of individual specifications.",
     "reviewIntervalDays": 30,
-    "displayRule": "Show source-linked status and review date. Do not describe data as live or guaranteed accurate.",
+    "displayRule": "Show per-spec verification status and review date. Product-level status is partial if any listed specification remains unchecked. Do not describe data as live or guaranteed accurate.",
     "retailerData": "Not connected",
     "customerRatings": "Not connected"
   }
