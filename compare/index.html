@@ -6,7 +6,23 @@
 <link rel="canonical" href="https://comparenest.pickbetter.workers.dev/compare/">
 <link rel="stylesheet" href="/assets/site.css">
 <title>Build a Product Comparison | CompareNest</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L42D2T3MBT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L42D2T3MBT">
+(function explainCatalogueDecision(){
+ const params=new URLSearchParams(location.search),ids=(params.get('products')||'').split(',').filter(Boolean);
+ if(ids.length<2)return;
+ fetch('/data/headphones.json').then(r=>{if(!r.ok)throw new Error('catalogue');return r.json();}).then(data=>{
+  const chosen=ids.map(id=>data.products.find(p=>p.id===id)).filter(Boolean).slice(0,4);
+  if(chosen.length<2)return;
+  const candidates=chosen.map(p=>{const entry=Object.entries(p.specs||{}).find(([k,v])=>/battery life/i.test(k)&&/\d+/.test(v));const match=entry&&entry[1].match(/(\d+)\s*hours?/i);return {product:p,hours:match?Number(match[1]):0};}).filter(x=>x.hours>0).sort((a,b)=>b.hours-a.hours);
+  const copy=document.getElementById('decision-copy');if(!copy)return;
+  copy.textContent=candidates.length?candidates[0].product.brand+' '+candidates[0].product.name+' is the strongest choice among these selected models if long battery life is your main priority, with a manufacturer-published claim of up to '+candidates[0].hours+' hours. This is a specification-based finding, not a universal winner. If comfort, noise cancellation, sound quality or price matters more, compare those criteria before deciding.':'There is not enough comparable published information to make a recommendation confidently. Choose based on the features that matter most to you.';
+  for(const [id,label] of [['retailer-price-list','No verified offers'],['customer-rating-list','No sourced rating']]){
+   const panel=document.getElementById(id);if(!panel)continue;panel.replaceChildren();
+   chosen.forEach(p=>{const row=document.createElement('div');row.className='market-item';const name=document.createElement('span');name.textContent=p.brand+' '+p.name;const value=document.createElement('strong');value.textContent=label;row.append(name,value);panel.append(row);});
+  }
+ }).catch(()=>{});
+})();
+</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
 <style>
 .builder{max-width:1180px;margin:auto;padding:48px 6vw 80px}.builder-intro{max-width:760px}.builder-intro h1{font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:-.075em;line-height:1.02;color:#10283f;margin:0}.builder-intro>p:not(.eyebrow){color:#687989;line-height:1.8}.builder-notice{margin:24px 0;background:#edf4f9;border:1px solid #d6e3ec;padding:14px 17px;border-radius:8px;color:#536a7d;font-size:.78rem}.builder-controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.builder-btn{border:0;border-radius:7px;background:#1769aa;color:white;padding:11px 16px;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}.builder-btn.secondary{background:white;color:#1769aa;border:1px solid #cbdbe6}.builder-btn:disabled{opacity:.45;cursor:not-allowed}.builder-table-wrap{overflow-x:auto;border:1px solid #dfe7ed;border-radius:10px;background:#fff}.builder-table{width:100%;border-collapse:collapse;min-width:650px}.builder-table th,.builder-table td{border-bottom:1px solid #e7edf1;padding:12px;text-align:left;vertical-align:middle}.builder-table thead th{background:#f1f5f8;color:#30485d;font-size:.76rem}.builder-table th:first-child{width:190px}.builder-table input{width:100%;min-width:110px;border:1px solid #d8e2e9;border-radius:5px;padding:9px;font:inherit;font-size:.77rem;color:#20384d;background:#fff}.builder-table .criterion-input{min-width:140px}.builder-table .remove-cell{width:40px;text-align:center}.remove-row{border:0;background:transparent;color:#8b99a5;font-size:1.15rem;cursor:pointer}.builder-help{font-size:.72rem;color:#748391;margin-top:13px}.builder-empty{padding:26px;text-align:center;color:#738291}.builder-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}.builder-bottom p{font-size:.75rem;color:#71808e;margin:0}.builder-tools{display:flex;gap:9px;flex-wrap:wrap}.builder-btn.print{background:#10283f}@media(max-width:650px){.builder{padding:32px 5vw 60px}.builder-table th:first-child{width:150px}.builder-table th,.builder-table td{padding:8px}}
 
