@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -464,4 +464,37 @@ test('extracts Biodance format, main ingredients and wear time from explicit dir
   assert.equal(fields['property:format'], 'Hydrogel mask');
   assert.equal(fields['property:main ingredients'], 'Low-Molecular Weight Collagen Peptide, Galactomyces, Oligo Hyaluronic Acid, Niacinamide');
   assert.equal(fields['property:wear time'], 'Overnight or 3–4 hours during daytime');
+});
+
+test('extracts Google Fitbit Air specifications from the official technical-specs page', () => {
+  const html = '<h1>Tech Specs & Battery Life of Google Fitbit Air</h1><p>Battery life of up to 7 days.</p><p>Radio transceiver: Bluetooth 5.0</p><p>Water resistant up to 50 meters.</p><p>Dimensions (without band) Length: 1.4 in (34.9 mm) Width: 0.7 in (17 mm) Height: 0.3 in (8.3 mm)</p><p>0.01 lb (5.2 g) without band 0.03 lb (12 g) with band</p><p>Optical heart rate monitor</p><p>3-axis accelerometer + gyroscope</p><p>Red and infrared sensors for oxygen saturation (SpO2) monitoring</p>';
+  const fields = extractGoogleFitbitAirSpecs(html);
+  assert.equal(fields['property:battery life'], 'Up to 7 days');
+  assert.equal(fields['property:connectivity'], 'Bluetooth 5.0');
+  assert.equal(fields['property:water resistance'], 'Up to 50 m');
+  assert.equal(fields['property:dimensions'], '34.9 × 17 × 8.3 mm (without band)');
+  assert.equal(fields['property:weight'], '5.2 g without band; 12 g with band');
+  assert.equal(fields['property:sensors'], 'Optical heart-rate monitor, accelerometer, gyroscope and SpO₂ sensors');
+});
+
+test('extracts Stanley Quencher official specifications', () => {
+  const html = '<p>Our durable 30 oz tumbler is made with recycled stainless steel. The double-wall vacuum insulation will keep your water cold for 9 hours and iced for 40 hours.</p><p>90% recycled 18/8 stainless steel, BPA-free</p><p>Weight: 1.18 lb.</p><p>Dimensions: 3.54 x 5.43 x 11.02 in.</p>';
+  const fields = extractHomeKitchenManufacturerFields(html, { id: 'stanley-quencher-h2o-30oz', brand: 'Stanley' });
+  assert.equal(fields['property:capacity'], '30 oz');
+  assert.equal(fields['property:cold retention'], 'Up to 9 hours');
+  assert.equal(fields['property:iced retention'], 'Up to 40 hours');
+  assert.equal(fields['property:material'], '90% recycled 18/8 stainless steel');
+  assert.equal(fields['property:weight'], '1.18 lb');
+  assert.equal(fields['property:dimensions'], '3.54 × 5.43 × 11.02 in');
+});
+
+test('extracts HydroJug Traveler official specification fields', () => {
+  const html = '<h2>Specifications</h2><p>Capacity 40 oz / 1183 mL</p><p>Dimensions 3.9 × 6 × 9.84 in</p><p>Weight 20 oz</p><p>Material 18/8 Stainless Steel</p><p>Insulation Triple-wall vacuum</p><p>Keeps cold up to 24hrs / hot up to 6hrs</p>';
+  const fields = extractHomeKitchenManufacturerFields(html, { id: 'hydrojug-traveler-40oz', brand: 'HydroJug' });
+  assert.equal(fields['property:capacity'], '40 oz');
+  assert.equal(fields['property:dimensions'], '3.9 × 6 × 9.84 in');
+  assert.equal(fields['property:weight'], '20 oz');
+  assert.equal(fields['property:material'], '18/8 stainless steel');
+  assert.equal(fields['property:insulation'], 'Triple-wall vacuum insulated');
+  assert.equal(fields['property:temperature retention'], 'Cold up to 24 hours; hot up to 6 hours');
 });
