@@ -28,3 +28,15 @@ CompareNest also offers an optional shopper ZIP preference. The ZIP is stored in
 - If the ZIP does not match or is absent, the UI explicitly says the price is not verified for the visitor's ZIP.
 - A ZIP preference must never be treated as proof of local availability, shipping cost, taxes, or a location-specific price.
 - See [shopper location preferences](shopper-location.md) for consent, privacy, and implementation details.
+
+## Retailer permission gate (reviewed 20 December 2026)
+
+Manual observation of a public retail page is not, by itself, permission to republish its prices or related content on CompareNest. Do not set `providerDisplayRights: true` based only on a browser visit or search result.
+
+- **Best Buy:** its [Terms and Conditions](https://www.bestbuy.com/site/help-topics/terms-and-conditions/pcmcat204400050067.c?id=pcmcat204400050067) state that site content may not be copied, published, transmitted or otherwise exploited without authorization. Do not publish manually copied Best Buy offer data without written permission or a clearly applicable licensed program.
+- **Sony:** its [Website Terms of Use](https://electronics.sony.com/terms-of-use) restrict distribution or transmission of website content for business, commercial or public purposes. Do not republish Sony store prices without written permission or an applicable license.
+- **Amazon US:** its [Associates policies](https://affiliate-program.amazon.com/help/operating/policies) limit price/availability displays to Amazon-served links or permitted API data, require timestamps in relevant cases, and restrict price-tracking/price-alert functionality unless otherwise agreed. CompareNest must not assume ordinary manual copying is permitted; any price-comparison use must be checked against the current US program terms and any required written approval.
+- **eBay:** [EPN Data Feeds](https://partnernetwork.ebay.com/solutions/scale-listings-on-your-site-with-data-feeds) are intended for shopping and price-comparison sites, but access is limited to eligible partners and requires a business-case review. Do not treat a public listing page as a licensed feed.
+- **Walmart:** its [affiliate terms](https://affiliates.walmart.com/terms) restrict scraping and price-tracking/alerting functionality. Its [Walmart Creator terms](https://creator.walmart.com/terms) allow current price information only when provided by Walmart under that program's conditions; this is not blanket permission for a comparison engine to republish prices.
+
+Until a retailer grants applicable rights or an approved program supplies licensed data, keep that retailer's offer out of `data/retailer-offers.json`. A search snippet or third-party shopping result may help research but is not evidence of permission, a durable retailer URL, or a direct check of the exact variant and ZIP. The safe fallback is a plain link to the retailer's own product page without copying its price, subject to the retailer's linking rules.
