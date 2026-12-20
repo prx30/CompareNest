@@ -1,9 +1,13 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+const ROOTS = ['data', 'content/queue'];
+const PRODUCT_FIELDS = ['name', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14', 'color', 'category', 'material', 'weight', 'brand', 'manufacturer'];
 
 function clean(value) {
   if (value == null) return '';
-  if (typeof value === 'string' || typeof value === 'number') return String(value).replace(/\s+/g, ' ').trim();
+  if (typeof value === 'string' || typeof value === 'number') return String(value).replace(/\\s+/g, ' ').trim();
   if (typeof value === 'object' && 'value' in value) {
     const unit = value.unitText || value.unitCode || '';
     return [clean(value.value), clean(unit)].filter(Boolean).join(' ');
@@ -14,8 +18,7 @@ function clean(value) {
 
 function addProductNode(node, fields) {
   if (!node || typeof node !== 'object') return;
-  const keys = ['name', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14', 'color', 'category', 'material', 'weight', 'brand', 'manufacturer'];
-  for (const key of keys) {
+  for (const key of PRODUCT_FIELDS) {
     if (node[key] == null) continue;
     const value = typeof node[key] === 'object' && node[key].name ? node[key].name : clean(node[key]);
     if (value) fields[key] = value;
@@ -32,23 +35,70 @@ function collectProductNodes(value, fields) {
   if (!value || typeof value !== 'object') return;
   const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
   if (types.some(type => ['Product', 'IndividualProduct', 'ProductModel'].includes(type))) addProductNode(value, fields);
-  if (value['@graph']) collectProductNodes(value['@graph'], fields);
-  for (const [key, child] of Object.entries(value)) if (key !== '@graph' && typeof child === 'object') collectProductNodes(child, fields);
+  for (const [key, child] of Object.entries(value)) if (typeof child === 'object') collectProductNodes(child, fields);
 }
 
 export function extractStructuredProductFields(html) {
   const fields = {};
-  const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const blocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
   for (const match of blocks) {
     try { collectProductNodes(JSON.parse(match[1].trim()), fields); }
-    catch { /* Invalid JSON-LD is ignored; no HTML text guessing. */ }
+    catch { /* Invalid JSON-LD is ignored; never guess from page text. */ }
   }
   return fields;
 }
 
+export function collectCatalogueProducts(documents) {
+  const products = [];
+  for (const { file, document } of documents) {
+    const list = Array.isArray(document?.products) ? document.products : [];
+    for (const product of list) {
+      if (!product || typeof product !== 'object' || !product.id) continue;
+      products.push({ ...product, category: product.category || document.category || path.basename(file, '.json'), catalogueFile: file });
+    }
+    if (document?.id && (document.specs || document.attributes || document.features)) {
+      products.push({ ...document, category: document.category || path.basename(file, '.json'), catalogueFile: file });
+    }
+  }
+  const unique = new Map();
+  for (const product of products) {
+    if (unique.has(product.id)) throw new Error('Duplicate product id across catalogues: ' + product.id);
+    unique.set(product.id, product);
+  }
+  return [...unique.values()];
+}
+
+async function listJsonFiles(directory) {
+  let entries;
+  try { entries = await fs.readdir(directory, { withFileTypes: true }); }
+  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  const files = [];
+  for (const entry of entries) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await listJsonFiles(full));
+    else if (entry.isFile() && entry.name.endsWith('.json') && entry.name !== 'source-snapshots.json') files.push(full);
+  }
+  return files;
+}
+
+async function loadAllProducts() {
+  const files = (await Promise.all(ROOTS.map(listJsonFiles))).flat().sort();
+  const documents = [];
+  for (const file of files) {
+    try { documents.push({ file, document: JSON.parse(await fs.readFile(file, 'utf8')) }); }
+    catch (error) { console.log('CATALOGUE JSON CHECK REQUIRED | ' + file + ' | ' + error.message); }
+  }
+  return collectCatalogueProducts(documents);
+}
+
+function sourceUrlFor(product) {
+  return product.source?.url || product.manufacturerUrl || product.sourceUrl || product.source_urls?.[0] || null;
+}
+
 async function fetchSnapshot(product) {
-  const url = product.source?.url || product.manufacturerUrl || product.sourceUrl;
-  if (!url || !/^https:\/\//.test(url)) return { id: product.id, name: product.name, sourceUrl: url || null, error: 'No valid HTTPS manufacturer source URL', fields: {} };
+  const url = sourceUrlFor(product);
+  const base = { id: product.id, name: product.name || product.id, category: product.category, catalogueFile: product.catalogueFile, sourceUrl: url };
+  if (!url || !/^https:\/\//.test(url)) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   try {
@@ -57,63 +107,88 @@ async function fetchSnapshot(product) {
     const html = await response.text();
     const fields = extractStructuredProductFields(html);
     if (!Object.keys(fields).length) throw new Error('No supported Product JSON-LD fields found; page may be dynamic or use an unsupported format');
-    return { id: product.id, name: product.name, sourceUrl: url, checkedAt: new Date().toISOString(), fields };
+    return { ...base, checkedAt: new Date().toISOString(), fields };
   } catch (error) {
-    return { id: product.id, name: product.name, sourceUrl: url, checkedAt: new Date().toISOString(), error: error.name === 'AbortError' ? 'Timed out' : error.message, fields: {} };
+    return { ...base, checkedAt: new Date().toISOString(), error: error.name === 'AbortError' ? 'Timed out' : error.message, fields: {} };
   } finally { clearTimeout(timer); }
 }
 
+function markdownTable(changes) {
+  if (!changes.length) return ['No candidate specification differences detected for products with an existing baseline.'];
+  return ['| Category | Product | Field | Previous | Current |', '|---|---|---|---|---|',
+    ...changes.map(c => '| ' + c.category + ' | ' + c.product + ' | ' + c.field + ' | ' + c.oldValue + ' | ' + c.newValue + ' |')];
+}
+
 async function main() {
-  const cataloguePath = process.env.CATALOGUE_PATH || 'data/headphones.json';
   const baselinePath = process.env.BASELINE_PATH || 'data/source-snapshots.json';
   const initialize = process.argv.includes('--initialize-baseline');
-  const catalogue = JSON.parse(await fs.readFile(cataloguePath, 'utf8'));
-  const snapshots = await Promise.all(catalogue.products.map(fetchSnapshot));
+  const products = await loadAllProducts();
+  if (!products.length) {
+    console.error('No products found in JSON catalogues under data/ or content/queue/.');
+    process.exitCode = 1;
+    return;
+  }
+  const snapshots = await Promise.all(products.map(fetchSnapshot));
   const failed = snapshots.filter(item => item.error);
+  let baseline = { formatVersion: 2, note: 'Official-source Product JSON-LD snapshots only. This baseline detects candidate differences; it does not verify claims or update catalogue values.', products: {} };
 
   if (initialize) {
-    const baseline = { formatVersion: 1, note: 'Machine-extracted manufacturer Product JSON-LD only. This is not a complete specification baseline; unsupported or absent fields are not inferred.', products: Object.fromEntries(snapshots.filter(item => !item.error).map(item => [item.id, item])) };
-    if (!Object.keys(baseline.products).length) {
-      console.error('Baseline not initialized: no manufacturer pages yielded supported structured Product data.');
-      process.exitCode = 1;
-      return;
-    }
-    await fs.writeFile(baselinePath, JSON.stringify(baseline, null, 2) + '\n');
-    console.log('Initialized structured-data baseline for ' + Object.keys(baseline.products).length + ' of ' + snapshots.length + ' products. Human review is still required.');
+    try { baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8')); } catch { /* First baseline. */ }
+    baseline.formatVersion = 2;
+    baseline.note = 'Official-source Product JSON-LD snapshots only. Baseline entries are added only by an explicit manual initialization; existing entries are not silently overwritten.';
+    baseline.products ||= {};
+    const added = snapshots.filter(item => !item.error && !baseline.products[item.id]);
+    for (const item of added) baseline.products[item.id] = item;
+    await fs.mkdir(path.dirname(baselinePath), { recursive: true });
+    await fs.writeFile(baselinePath, JSON.stringify(baseline, null, 2) + '\\n');
+    console.log('Baseline additions: ' + added.length + '; existing baselines preserved: ' + (Object.keys(baseline.products).length - added.length) + '; products discovered: ' + products.length + '; source issues: ' + failed.length);
+    for (const item of failed) console.log('BASELINE NOT CREATED | ' + item.category + ' | ' + item.name + ' | ' + item.error + ' | ' + item.sourceUrl);
+    if (!added.length && !Object.keys(baseline.products).length) process.exitCode = 1;
     return;
   }
 
-  let baseline;
   try { baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8')); }
   catch {
-    console.error('No baseline found. Run the manual workflow with initialize_baseline enabled after reviewing the source coverage.');
+    console.error('No persistent baseline found. Run the manual workflow with initialize_baseline enabled once source coverage has been reviewed.');
     process.exitCode = 1;
     return;
   }
 
   const changes = [];
+  const newProducts = [];
   for (const current of snapshots) {
     const previous = baseline.products?.[current.id];
-    if (current.error || !previous) continue;
+    if (!previous) { newProducts.push(current); continue; }
+    if (current.error) continue;
     for (const [field, newValue] of Object.entries(current.fields)) {
       const oldValue = previous.fields?.[field];
-      if (oldValue != null && oldValue !== newValue) changes.push({ product: current.name, field, oldValue, newValue, sourceUrl: current.sourceUrl });
+      if (oldValue != null && oldValue !== newValue) changes.push({ category: current.category, product: current.name, field, oldValue, newValue, sourceUrl: current.sourceUrl });
     }
     for (const [field, oldValue] of Object.entries(previous.fields || {})) {
-      if (!(field in current.fields)) changes.push({ product: current.name, field, oldValue, newValue: '[not present in current structured data]', sourceUrl: current.sourceUrl, reviewNote: 'Could be markup/feed coverage change, not necessarily a specification change.' });
+      if (!(field in current.fields)) changes.push({ category: current.category, product: current.name, field, oldValue, newValue: '[not present in current structured data]', sourceUrl: current.sourceUrl, reviewNote: 'May be a markup/feed coverage change, not a specification change.' });
     }
   }
 
-  console.log('CompareNest structured specification change scan');
-  console.log('Supported Product JSON-LD fields only; arbitrary page text is not parsed and catalogue values are never edited.');
-  console.log('Pages scanned: ' + snapshots.length + '; fetch/parse issues: ' + failed.length + '; candidate changes: ' + changes.length);
-  for (const issue of failed) console.log('CHECK REQUIRED | ' + issue.name + ' | ' + issue.error + ' | ' + issue.sourceUrl);
-  for (const change of changes) console.log('REVIEW REQUIRED | ' + change.product + ' | ' + change.field + ' | old: ' + change.oldValue + ' | new: ' + change.newValue + ' | ' + change.sourceUrl + (change.reviewNote ? ' | ' + change.reviewNote : ''));
+  const summary = [
+    '# CompareNest specification change scan', '',
+    '> Candidate differences require human review. No product data or verification status is automatically changed.', '',
+    'Products discovered: ' + products.length,
+    'Products with baseline: ' + (snapshots.length - newProducts.length),
+    'New products awaiting baseline review: ' + newProducts.length,
+    'Source/extraction issues: ' + failed.length,
+    'Candidate field differences: ' + changes.length, '',
+    ...markdownTable(changes), '',
+    '## New products requiring baseline review',
+    ...(newProducts.length ? newProducts.map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + ')') : ['None']), '',
+    '## Source coverage issues',
+    ...(failed.length ? failed.map(p => '- ' + p.category + ' / ' + p.name + ': ' + p.error + ' (' + p.sourceUrl + ')') : ['None'])
+  ].join('\\n') + '\\n';
 
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    const lines = ['# Structured product data change scan', '', '> Candidate differences require human verification. Missing fields can reflect markup changes. The product catalogue is never auto-updated.', '', 'Pages scanned: ' + snapshots.length, 'Fetch/parse issues: ' + failed.length, 'Candidate changes: ' + changes.length, '', '| Product | Field | Previous | Current |', '|---|---|---|---|', ...changes.map(c => '| ' + c.product + ' | ' + c.field + ' | ' + c.oldValue + ' | ' + c.newValue + ' |'), '', '## Source coverage issues', ...failed.map(item => '- ' + item.name + ': ' + item.error + ' (' + item.sourceUrl + ')')];
-    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
-  }
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+  await fs.mkdir('reports', { recursive: true });
+  await fs.writeFile('reports/product-specification-scan.md', summary);
+  console.log('Scanned categories: ' + [...new Set(products.map(p => p.category))].join(', '));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
