@@ -82,7 +82,7 @@ for (let i = 0; i < sources.length; i++) {
       const terms = ['Key Ingredients', 'Ingredients', 'Aqua / Water', 'Glycerin', 'Ceramide NP'];
       const excerpts = terms.map(term => {
         const index = html.toLowerCase().indexOf(term.toLowerCase());
-        return index < 0 ? null : term + ': ' + html.slice(Math.max(0, index - 120), Math.min(html.length, index + 520)).replace(/\\s+/g, ' ');
+        return index < 0 ? null : term + ': ' + html.slice(Math.max(0, index - 120), Math.min(html.length, index + 520)).replace(/\s+/g, ' ');
       }).filter(Boolean);
       lines.push(`- Beauty HTML diagnostics: HTTP ${response.status}; bytes ${html.length}.`, ...excerpts.map(value => '  - `' + value.slice(0, 600) + '`'));
     } catch (diagnosticError) {
