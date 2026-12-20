@@ -75,6 +75,20 @@ for (let i = 0; i < sources.length; i++) {
   const adapter = result.adapter || '—';
   const fields = Object.keys(result.fields || {});
   lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
+  if (source.category === 'Beauty') {
+    try {
+      const response = await fetch(source.url, { headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+      const html = await response.text();
+      const terms = ['Key Ingredients', 'Ingredients', 'Aqua / Water', 'Glycerin', 'Ceramide NP'];
+      const excerpts = terms.map(term => {
+        const index = html.toLowerCase().indexOf(term.toLowerCase());
+        return index < 0 ? null : term + ': ' + html.slice(Math.max(0, index - 120), Math.min(html.length, index + 520)).replace(/\\s+/g, ' ');
+      }).filter(Boolean);
+      lines.push(`- Beauty HTML diagnostics: HTTP ${response.status}; bytes ${html.length}.`, ...excerpts.map(value => '  - `' + value.slice(0, 600) + '`'));
+    } catch (diagnosticError) {
+      lines.push('- Beauty diagnostics unavailable: ' + diagnosticError.message);
+    }
+  }
   if (result.error) {
     lines.push('', `**${source.category} detail:** ${result.error}`);
     try {
