@@ -3,7 +3,8 @@ on:
   push:
     paths:
       - 'scripts/detect-product-spec-changes.mjs'
-      - 'data/headphones.json'
+      - 'data/**/*.json'
+      - 'content/queue/**/*.json'
       - '.github/workflows/product-spec-change-monitor.yml'
   schedule:
     - cron: '15 9 * * 1'
