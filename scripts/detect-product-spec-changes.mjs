@@ -465,23 +465,26 @@ export async function fetchSnapshot(product) {
       try {
         const response = await fetchManufacturerPage(candidateUrl, controller.signal);
         const html = await response.text();
+        const candidateFields = {};
         const adapters = [];
         const pageFields = extractStructuredProductFields(html);
-        for (const [key, value] of Object.entries(pageFields)) if (!(key in fields)) fields[key] = value;
+        for (const [key, value] of Object.entries(pageFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(pageFields).length) adapters.push('schema.org');
         const sectionFields = extractManufacturerSectionFields(html);
-        for (const [key, value] of Object.entries(sectionFields)) if (!(key in fields)) fields[key] = value;
+        for (const [key, value] of Object.entries(sectionFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(sectionFields).length) adapters.push('manufacturer-labelled-sections');
         const tableFields = extractSpecificationTableFields(html);
-        for (const [key, value] of Object.entries(tableFields)) if (!(key in fields)) fields[key] = value;
+        for (const [key, value] of Object.entries(tableFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(tableFields).length) adapters.push('manufacturer-specification-table');
         const appleFields = extractAppleSupportBatteryFields(html, [product.brand, product.name].filter(Boolean).join(' '));
-        for (const [key, value] of Object.entries(appleFields)) if (!(key in fields)) fields[key] = value;
+        for (const [key, value] of Object.entries(appleFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(appleFields).length) adapters.push('apple-support-battery-table');
-        if (Object.keys(fields).length) {
+        // Prefer the single official page with the broadest structured coverage;
+        // never merge regional variants from different pages into one snapshot.
+        if (Object.keys(candidateFields).length > Object.keys(fields).length) {
+          fields = candidateFields;
+          adapter = [...new Set(adapters)].join('+');
           base.sourceUrl = candidateUrl;
-          adapter = [...new Set([...(adapter ? adapter.split('+') : []), ...adapters])].join('+') || adapter;
-          break;
         }
       } catch (error) { pageError = error; }
     }
