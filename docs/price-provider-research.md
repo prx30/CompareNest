@@ -102,4 +102,14 @@ The dashboard should be a protected admin-only application, not a public page hi
 5. Test exact-match quality, stale-offer handling and price display on 10-20 products.
 6. Add a second provider after first provider passes; then enable value recommendations using verified price data.
 
-No provider has been connected and no live price is currently available as a result of this design work.
+## OpenWeb Ninja trial integration (2026-12-20)
+
+CompareNest has a server-side Amazon US search proxy under `scripts/openwebninja-worker.mjs`, intended for the separate `comparenest-api` Worker. It reads the Cloudflare secret binding `OPENWEBNINJA_API_KEY_NEW`; credentials are never placed in the browser bundle or repository. The endpoint is `/api/search?query=...&page=1`, with US market, relevance sorting, pages 1–3, a 6-request-per-minute per-IP limit, and a health endpoint that reveals only whether a secret is configured. The website origin is restricted to `https://comparenest.pickbetter.workers.dev`.
+
+This is a trial search proxy, not yet a complete price integration: it does not persist normalized offers, write `data/retailer-offers.json`, create price history, or publish retailer prices. Exact product/model matching and public display rights must be reviewed before any offer is displayed. Search responses must not be represented as verified offers until human-reviewed.
+
+The initial test query for Sony WH-1000XM6 returned products that were not clearly exact matches, so this provider's matching quality remains unproven. The trial quota was reported by the user as 97 requests remaining after the initial test. No paid plan is authorized.
+
+The provider API key is stored as a Cloudflare secret named `OPENWEBNINJA_API_KEY_NEW` on `comparenest-api`; never add its value to GitHub, logs, or frontend code.
+
+No retailer prices are currently published from this integration.
