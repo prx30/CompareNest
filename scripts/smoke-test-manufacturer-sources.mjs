@@ -17,7 +17,9 @@ const additionalSources = [
     id: 'smoke-sennheiser-us-momentum-4',
     category: 'Electronics',
     name: 'Sennheiser US MOMENTUM 4 specifications',
-    url: 'https://us.sennheiser-hearing.com/products/momentum-4-wireless'
+    url: 'https://us.sennheiser-hearing.com/products/momentum-4-wireless',
+    catalogueProduct: true,
+    specs: { 'Battery life (ANC on)': 'Up to 60 hours', Bluetooth: '5.2', 'Driver size': '42 mm', 'Noise cancellation': 'Hybrid Adaptive ANC', Codecs: 'SBC, AAC, aptX, aptX Adaptive', Charging: 'USB-C' }
   },
   {
     id: 'smoke-fitness-garmin-265-battery-manual',
