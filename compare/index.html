@@ -7,26 +7,11 @@
 <link rel="stylesheet" href="/assets/site.css">
 <title>Build a Product Comparison | CompareNest</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L42D2T3MBT"></script>
-<script>(function explainCatalogueDecision(){
- const params=new URLSearchParams(location.search),ids=(params.get('products')||'').split(',').filter(Boolean);
- if(ids.length<2)return;
- fetch('/data/headphones.json').then(r=>{if(!r.ok)throw new Error('catalogue');return r.json();}).then(data=>{
-  const chosen=ids.map(id=>data.products.find(p=>p.id===id)).filter(Boolean).slice(0,4);
-  if(chosen.length<2)return;
-  const candidates=chosen.map(p=>{const entry=Object.entries(p.specs||{}).find(([k,v])=>/battery life/i.test(k)&&/\d+/.test(v));const match=entry&&entry[1].match(/(\d+)\s*hours?/i);return {product:p,hours:match?Number(match[1]):0};}).filter(x=>x.hours>0).sort((a,b)=>b.hours-a.hours);
-  const copy=document.getElementById('decision-copy');if(!copy)return;
-  copy.textContent=candidates.length?candidates[0].product.brand+' '+candidates[0].product.name+' is the strongest choice among these selected models if long battery life is your main priority, with a manufacturer-published claim of up to '+candidates[0].hours+' hours. This is a specification-based finding, not a universal winner. If comfort, noise cancellation, sound quality or price matters more, compare those criteria before deciding.':'There is not enough comparable published information to make a recommendation confidently. Choose based on the features that matter most to you.';
-  for(const [id,label] of [['retailer-price-list','No verified offers'],['customer-rating-list','No sourced rating']]){
-   const panel=document.getElementById(id);if(!panel)continue;panel.replaceChildren();
-   chosen.forEach(p=>{const row=document.createElement('div');row.className='market-item';const name=document.createElement('span');name.textContent=p.brand+' '+p.name;const value=document.createElement('strong');value.textContent=label;row.append(name,value);panel.append(row);});
-  }
- }).catch(()=>{});
-})();
-</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
 <style>
 .builder{max-width:1180px;margin:auto;padding:48px 6vw 80px}.builder-intro{max-width:760px}.builder-intro h1{font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:-.075em;line-height:1.02;color:#10283f;margin:0}.builder-intro>p:not(.eyebrow){color:#687989;line-height:1.8}.builder-notice{margin:24px 0;background:#edf4f9;border:1px solid #d6e3ec;padding:14px 17px;border-radius:8px;color:#536a7d;font-size:.78rem}.builder-controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.builder-btn{border:0;border-radius:7px;background:#1769aa;color:white;padding:11px 16px;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}.builder-btn.secondary{background:white;color:#1769aa;border:1px solid #cbdbe6}.builder-btn:disabled{opacity:.45;cursor:not-allowed}.builder-table-wrap{overflow-x:auto;border:1px solid #dfe7ed;border-radius:10px;background:#fff}.builder-table{width:100%;border-collapse:collapse;min-width:650px}.builder-table th,.builder-table td{border-bottom:1px solid #e7edf1;padding:12px;text-align:left;vertical-align:middle}.builder-table thead th{background:#f1f5f8;color:#30485d;font-size:.76rem}.builder-table th:first-child{width:190px}.builder-table input{width:100%;min-width:110px;border:1px solid #d8e2e9;border-radius:5px;padding:9px;font:inherit;font-size:.77rem;color:#20384d;background:#fff}.builder-table .criterion-input{min-width:140px}.builder-table .remove-cell{width:40px;text-align:center}.remove-row{border:0;background:transparent;color:#8b99a5;font-size:1.15rem;cursor:pointer}.builder-help{font-size:.72rem;color:#748391;margin-top:13px}.builder-empty{padding:26px;text-align:center;color:#738291}.builder-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}.builder-bottom p{font-size:.75rem;color:#71808e;margin:0}.builder-tools{display:flex;gap:9px;flex-wrap:wrap}.builder-btn.print{background:#10283f}@media(max-width:650px){.builder{padding:32px 5vw 60px}.builder-table th:first-child{width:150px}.builder-table th,.builder-table td{padding:8px}}
 
-.market-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.market-panel{border:1px solid #dfe7ed;border-radius:12px;background:#fff;padding:18px}.market-panel h2{font-size:1rem;color:#10283f;margin:0 0 7px}.market-panel p{font-size:.76rem;line-height:1.65;color:#687989;margin:0}.market-list{display:grid;gap:9px;margin-top:13px}.market-item{display:flex;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid #edf1f4;font-size:.75rem;color:#40566a}.market-item strong{color:#10283f;text-align:right}.market-muted{color:#7a8996!important}.decision-panel{margin:18px 0 24px;border-radius:12px;padding:20px;background:linear-gradient(120deg,#10283f,#1c5277);color:#fff}.decision-panel h2{font-size:1.15rem;margin:0 0 8px;color:#fff}.decision-panel p{font-size:.8rem;line-height:1.7;color:#d7e6ef;margin:0}.decision-panel .decision-meta{font-size:.68rem;color:#a9d8f5;margin-top:10px}.comparison-explainer{margin:18px 0;padding:17px 18px;border:1px solid #dfe7ed;border-radius:10px;background:#f7fafc}.comparison-explainer h2{font-size:.95rem;color:#10283f;margin:0 0 7px}.comparison-explainer p{font-size:.76rem;line-height:1.7;color:#617486;margin:0}.comparison-explainer p+p{margin-top:7px}@media(max-width:700px){.market-panels{grid-template-columns:1fr}}
+.market-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.market-panel{border:1px solid #dfe7ed;border-radius:12px;background:#fff;padding:18px}.market-panel h2{font-size:1rem;color:#10283f;margin:0 0 7px}.market-panel p{font-size:.76rem;line-height:1.65;color:#687989;margin:0}.market-list{display:grid;gap:9px;margin-top:13px}.market-item{display:flex;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid #edf1f4;font-size:.75rem;color:#40566a}.market-item strong{color:#10283f;text-align:right}.market-muted{color:#7a8996!important}.spec-status{display:block;margin-top:6px;font-size:.65rem;color:#26704c;line-height:1.35}.spec-status.unverified{color:#a45c19}.decision-panel{margin:18px 0 24px;border-radius:12px;padding:20px;background:linear-gradient(120deg,#10283f,#1c5277);color:#fff}.decision-panel h2{font-size:1.15rem;margin:0 0 8px;color:#fff}.decision-panel p{font-size:.8rem;line-height:1.7;color:#d7e6ef;margin:0}.decision-panel .decision-meta{font-size:.68rem;color:#a9d8f5;margin-top:10px}.comparison-explainer{margin:18px 0;padding:17px 18px;border:1px solid #dfe7ed;border-radius:10px;background:#f7fafc}.comparison-explainer h2{font-size:.95rem;color:#10283f;margin:0 0 7px}.comparison-explainer p{font-size:.76rem;line-height:1.7;color:#617486;margin:0}.comparison-explainer p+p{margin-top:7px}@media(max-width:700px){.market-panels{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -66,31 +51,56 @@
 })();
 
 (async function loadSelectedCatalogueProducts(){
- const params=new URLSearchParams(location.search), ids=(params.get('products')||'').split(',').filter(Boolean);
+ const params=new URLSearchParams(location.search),ids=(params.get('products')||'').split(',').filter(Boolean).slice(0,4);
  if(ids.length<2)return;
- const status=document.getElementById('builder-status'),head=document.getElementById('product-head'),body=document.getElementById('criteria-body'),sources=document.getElementById('catalogue-sources');
+ const status=document.getElementById('builder-status'),head=document.getElementById('product-head'),body=document.getElementById('criteria-body'),sources=document.getElementById('catalogue-sources'),decision=document.getElementById('decision-copy');
+ const catalogueFiles=['/data/headphones.json','/data/home-kitchen.json','/data/beauty.json','/data/fitness.json'];
  try{
-  const response=await fetch('/data/headphones.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load catalogue');
-  const catalogue=await response.json(), products=ids.map(id=>catalogue.products.find(p=>p.id===id)).filter(Boolean).slice(0,4);
-  if(products.length<2){status.textContent='Some selected products could not be found. You can still build a manual comparison.';return;}
+  const responses=await Promise.all(catalogueFiles.map(url=>fetch(url,{cache:'no-store'})));
+  if(responses.some(response=>!response.ok))throw new Error('One or more category catalogues could not be loaded.');
+  const catalogues=await Promise.all(responses.map(response=>response.json()));
+  const records=catalogues.flatMap(data=>(data.products||[]).map(product=>({...product,category:product.category||data.category||'Uncategorised',catalogueDate:data.lastChecked||'Not recorded'})));
+  const products=ids.map(id=>records.find(product=>product.id===id)).filter(Boolean);
+  if(products.length<2){status.textContent='Some selected products could not be found. Return to a category and select them again.';return;}
+  const categories=[...new Set(products.map(product=>product.category))];
+  if(categories.length!==1){status.textContent='Choose products from the same category. Cross-category comparisons can be misleading.';if(decision)decision.textContent='This comparison supports products within one category so that the specifications are meaningful side by side.';return;}
+  if(products.length!==ids.length){status.textContent='One or more selected products are no longer available in the catalogue.';return;}
   head.replaceChildren();
   const first=document.createElement('th');first.scope='col';first.textContent='Compare by';head.append(first);
   products.forEach((product,index)=>{const th=document.createElement('th');th.scope='col';const input=document.createElement('input');input.value=product.brand+' '+product.name;input.dataset.productName=index;input.setAttribute('aria-label','Product '+(index+1)+' name');th.append(input);head.append(th);});
   const removeHead=document.createElement('th');removeHead.className='remove-cell';head.append(removeHead);
-  const keys=['Price','Customer rating',...new Set(products.flatMap(p=>Object.keys(p.specs)))];
+  const keys=['Price','Customer rating',...new Set(products.flatMap(product=>Object.keys(product.specs||{})))];
   body.replaceChildren();
-  keys.forEach(key=>{const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';const label=document.createElement('input');label.className='criterion-input';label.value=key;label.setAttribute('aria-label','Comparison criterion');th.append(label);tr.append(th);
-   products.forEach((product,index)=>{const td=document.createElement('td'),field=document.createElement('input');field.setAttribute('aria-label',product.brand+' '+product.name+' '+key);field.value=key==='Price'?'Not listed':key==='Customer rating'?'Not available':(product.specs[key]||'Not published');td.append(field);tr.append(td);});
+  keys.forEach(key=>{
+   const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';
+   const label=document.createElement('input');label.className='criterion-input';label.value=key;label.setAttribute('aria-label','Comparison criterion');th.append(label);tr.append(th);
+   products.forEach(product=>{
+    const td=document.createElement('td'),field=document.createElement('input');field.setAttribute('aria-label',product.brand+' '+product.name+' '+key);
+    const isMarketData=key==='Price'||key==='Customer rating',hasSpec=Object.prototype.hasOwnProperty.call(product.specs||{},key);
+    field.value=key==='Price'?'Not connected':key==='Customer rating'?'Not available':hasSpec?product.specs[key]:'Not listed';
+    td.append(field);
+    const note=document.createElement('small');note.className='spec-status';
+    if(isMarketData)note.textContent=key==='Price'?'Retailer price feeds not connected':'Sourced customer ratings not connected';
+    else if(!hasSpec)note.textContent='Not published by this product record';
+    else {const state=product.specVerification?.[key]?.status;note.textContent=state==='verified'?'Manufacturer source checked':state==='not-verified'?'Not verified — check source before relying':'Verification status not recorded';if(state!=='verified')note.classList.add('unverified');}
+    td.append(note);tr.append(td);
+   });
    const td=document.createElement('td'),remove=document.createElement('button');td.className='remove-cell';remove.type='button';remove.className='remove-row';remove.textContent='×';remove.setAttribute('aria-label','Remove row');td.append(remove);tr.append(td);body.append(tr);
   });
-  sources.hidden=false;sources.replaceChildren();const strong=document.createElement('strong');strong.textContent='Catalogue sources and data status';sources.append(strong);
+  sources.hidden=false;sources.replaceChildren();const strong=document.createElement('strong');strong.textContent='Manufacturer sources and verification';sources.append(strong);
   const list=document.createElement('ul');list.style.margin='8px 0 0';list.style.paddingLeft='20px';
-  products.forEach(product=>{const li=document.createElement('li'),a=document.createElement('a');a.href=product.manufacturerUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent=product.brand+' '+product.name+' — '+product.sourceLabel;li.append(a);const verified=Object.keys(product.specVerification||{}).filter(key=>product.specVerification[key].status==='verified');const unchecked=Object.keys(product.specs||{}).filter(key=>!verified.includes(key));const status=document.createElement('span');status.textContent=' — '+verified.length+'/'+Object.keys(product.specs||{}).length+' specifications verified'+(unchecked.length?' · not yet verified: '+unchecked.join(', '):' · all listed specifications checked');li.append(status);list.append(li);});
-  sources.append(list);const note=document.createElement('p');note.style.margin='8px 0 0';note.textContent='Editorial review date recorded: '+catalogue.lastChecked+'. Each listed specification is marked separately: verified fields were checked against the linked manufacturer source; any remaining fields are not yet verified. Automated link checks do not validate factual accuracy. Prices and customer ratings are not connected. You can edit any cell before copying or printing.';sources.append(note);
-  status.textContent=products.length+' catalogue products loaded · '+keys.length+' comparison rows';
-  if(typeof gtag==='function')gtag('event','catalogue_comparison_loaded',{product_count:products.length});
- }catch(error){status.textContent='Could not load selected catalogue products. Please return to the headphone catalogue and try again, or use the manual comparison below.';}
-})();
+  products.forEach(product=>{
+   const li=document.createElement('li'),a=document.createElement('a');a.href=product.manufacturerUrl||product.source?.url||'#';a.target='_blank';a.rel='noopener noreferrer';a.textContent=product.brand+' '+product.name+' — '+(product.sourceLabel||product.source?.publisher||'Manufacturer source');li.append(a);
+   const verified=Object.keys(product.specVerification||{}).filter(key=>product.specVerification[key]?.status==='verified'),total=Object.keys(product.specs||{}).length,unchecked=total-verified.length;
+   const meta=document.createElement('span');meta.textContent=' — '+verified.length+'/'+total+' specs verified · catalogue review: '+product.catalogueDate+(unchecked?' · '+unchecked+' not verified':'');li.append(meta);list.append(li);
+  });
+  sources.append(list);
+  const note=document.createElement('p');note.style.margin='8px 0 0';note.textContent='Only fields explicitly marked “Manufacturer source checked” have a verified status in the catalogue. A source link or automated page scan alone does not prove every fact. Prices and customer ratings are not connected. You can edit any cell before copying or printing.';sources.append(note);
+  if(decision)decision.textContent='Compare the specifications that matter to you. The table shows shared and product-specific fields, identifies missing information, and labels unchecked specifications. CompareNest does not declare a universal winner.';
+  status.textContent=products.length+' '+categories[0]+' products loaded · '+(keys.length-2)+' specification rows';
+  if(typeof gtag==='function')gtag('event','catalogue_comparison_loaded',{product_count:products.length,category:categories[0]});
+ }catch(error){status.textContent='Could not load the selected category catalogues. Please refresh and try again.';}
+})();;
 
 </script>
 </body></html>
