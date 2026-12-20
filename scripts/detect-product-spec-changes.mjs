@@ -158,7 +158,11 @@ async function main() {
   const newProducts = [];
   for (const current of snapshots) {
     const previous = baseline.products?.[current.id];
-    if (!previous) { newProducts.push(current); continue; }
+    if (!previous) {
+      newProducts.push(current);
+      if (!current.error) baseline.products[current.id] = { ...current, baselineStatus: 'pending-human-review' };
+      continue;
+    }
     if (current.error) continue;
     for (const [field, newValue] of Object.entries(current.fields)) {
       const oldValue = previous.fields?.[field];
@@ -188,6 +192,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
   await fs.mkdir('reports', { recursive: true });
   await fs.writeFile('reports/product-specification-scan.md', summary);
+  await fs.writeFile(baselinePath, JSON.stringify(baseline, null, 2) + '\n');
   console.log('Scanned categories: ' + [...new Set(products.map(p => p.category))].join(', '));
 }
 
