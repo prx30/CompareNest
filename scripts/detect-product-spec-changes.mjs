@@ -149,8 +149,8 @@ export function extractGarminForerunner970Fields(html, product = {}) {
   const text = htmlText(html);
   const id = String(product.id || '').toLowerCase();
   if (!id.includes('forerunner-970') && !/Forerunner[®\s]*970/i.test(text)) return fields;
-  const smartwatch = /Smartwatch mode with activity tracking[^|]*\|\s*Up to 15 d\.?/i.test(text);
-  const gps = /GPS Only GNSS mode\s*\|\s*Up to 26 hr\.?/i.test(text);
+  const smartwatch = /Smartwatch mode with activity tracking[^]*?Up to 15 d\.?/i.test(text);
+  const gps = /GPS Only GNSS mode\s+Up to 26 hr\.?/i.test(text);
   if (smartwatch && gps) fields['property:battery life'] = 'Up to 15 days smartwatch mode; up to 26 hours GPS mode';
   if (/Water rating\s*\|\s*Swim,\s*5 ATM/i.test(text)) fields['property:water rating'] = 'Swim, 5 ATM';
   if (/Media storage\s*\|\s*Up to 32 GB/i.test(text)) fields['property:media storage'] = 'Up to 32 GB';
