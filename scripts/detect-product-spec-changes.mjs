@@ -144,6 +144,51 @@ export function extractSennheiserSpecificationFields(html) {
   return fields;
 }
 
+export function extractGoogleFitbitAirSpecs(html) {
+  const fields = {};
+  const text = htmlText(html);
+  if (!/Tech Specs\s*&\s*Battery Life of Google Fitbit Air/i.test(text)) return fields;
+  if (/Battery life of up to 7 days/i.test(text)) fields['property:battery life'] = 'Up to 7 days';
+  if (/Radio transceiver:\s*Bluetooth 5\.0/i.test(text)) fields['property:connectivity'] = 'Bluetooth 5.0';
+  if (/Water resistant up to 50 meters/i.test(text)) fields['property:water resistance'] = 'Up to 50 m';
+  if (/Length:\s*1\.4 in\s*\(34\.9 mm\).*?Width:\s*0\.7 in\s*\(17 mm\).*?Height:\s*0\.3 in\s*\(8\.3 mm\)/is.test(text)) {
+    fields['property:dimensions'] = '34.9 × 17 × 8.3 mm (without band)';
+  }
+  if (/0\.01 lb\s*\(5\.2 g\) without band.*?0\.03 lb\s*\(12 g\) with band/is.test(text)) {
+    fields['property:weight'] = '5.2 g without band; 12 g with band';
+  }
+  if (/Optical heart rate monitor/i.test(text) && /3-axis accelerometer\s*\+\s*gyroscope/i.test(text) && /oxygen saturation \(SpO2\)/i.test(text)) {
+    fields['property:sensors'] = 'Optical heart-rate monitor, accelerometer, gyroscope and SpO₂ sensors';
+  }
+  return fields;
+}
+
+export function extractHomeKitchenManufacturerFields(html, product = {}) {
+  const fields = {};
+  const text = htmlText(html);
+  const id = String(product.id || '').toLowerCase();
+  const brand = String(product.brand || '').toLowerCase();
+  if (brand === 'stanley' || id.startsWith('stanley-')) {
+    if (/30 oz tumbler/i.test(text)) fields['property:capacity'] = '30 oz';
+    if (/cold for 9 hours and iced for 40 hours/i.test(text)) {
+      fields['property:cold retention'] = 'Up to 9 hours';
+      fields['property:iced retention'] = 'Up to 40 hours';
+    }
+    if (/90% recycled 18\/8 stainless steel/i.test(text)) fields['property:material'] = '90% recycled 18/8 stainless steel';
+    if (/1\.18 lb/i.test(text)) fields['property:weight'] = '1.18 lb';
+    if (/3\.54\s*x\s*5\.43\s*x\s*11\.02 in/i.test(text)) fields['property:dimensions'] = '3.54 × 5.43 × 11.02 in';
+  }
+  if (brand === 'hydrojug' || id.startsWith('hydrojug-')) {
+    if (/Capacity\s+40 oz\s*\/\s*1183 mL/i.test(text)) fields['property:capacity'] = '40 oz';
+    if (/Dimensions\s+3\.9\s*[×x]\s*6\s*[×x]\s*9\.84 in/i.test(text)) fields['property:dimensions'] = '3.9 × 6 × 9.84 in';
+    if (/Weight\s+20 oz/i.test(text)) fields['property:weight'] = '20 oz';
+    if (/Material\s+18\/8 Stainless Steel/i.test(text)) fields['property:material'] = '18/8 stainless steel';
+    if (/Insulation\s+Triple-wall vacuum/i.test(text)) fields['property:insulation'] = 'Triple-wall vacuum insulated';
+    if (/Keeps cold up to 24hrs\s*\/\s*hot up to 6hrs/i.test(text)) fields['property:temperature retention'] = 'Cold up to 24 hours; hot up to 6 hours';
+  }
+  return fields;
+}
+
 export function extractBeautyManufacturerFields(html, product = {}) {
   const fields = {};
   const text = htmlText(html);
@@ -706,6 +751,12 @@ export async function fetchSnapshot(product) {
         const beautyFields = extractBeautyManufacturerFields(html, product);
         for (const [key, value] of Object.entries(beautyFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(beautyFields).length) adapters.push('beauty-manufacturer-product-details');
+        const homeFields = extractHomeKitchenManufacturerFields(html, product);
+        for (const [key, value] of Object.entries(homeFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(homeFields).length) adapters.push('home-kitchen-manufacturer-product-details');
+        const fitbitFields = extractGoogleFitbitAirSpecs(html);
+        for (const [key, value] of Object.entries(fitbitFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(fitbitFields).length) adapters.push('google-fitbit-air-tech-specs');
         const sennheiserFields = extractSennheiserSpecificationFields(html);
         for (const [key, value] of Object.entries(sennheiserFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(sennheiserFields).length) adapters.push('sennheiser-specification-divs');
