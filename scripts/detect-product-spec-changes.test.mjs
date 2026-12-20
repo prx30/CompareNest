@@ -83,6 +83,13 @@ test('does not conflate conditional battery-life specifications', () => {
   assert.deepEqual(result.differences, []);
 });
 
+test('extracts two-column tables inside a Specifications section', () => {
+  const html = '<h2>Specifications</h2><table id="e1"><tr><td>Water rating</td><td>Swim, 5 ATM</td></tr><tr><td>Media storage</td><td>Up to 8 GB</td></tr></table>';
+  const fields = extractSpecificationTableFields(html);
+  assert.equal(fields['property:water rating'], 'Swim, 5 ATM');
+  assert.equal(fields['property:media storage'], 'Up to 8 GB');
+});
+
 test('extracts tables headed by battery-life specification labels', () => {
   const html = '<h2>Battery Life Information</h2><table id="e1"><tr><th>Mode</th><th>Battery Life</th></tr><tr><td>Smartwatch mode</td><td>Up to 13 days</td></tr></table>';
   const fields = extractSpecificationTableFields(html);
