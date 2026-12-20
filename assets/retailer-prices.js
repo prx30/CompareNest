@@ -7,12 +7,12 @@
     if (!Number.isFinite(date.valueOf())) return 'Date unavailable';
     return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(date) + ' UTC';
   };
-  const isPublishable = (offer, now) => {
+  const isDisplayEligible = offer => {
     const fetched = new Date(offer.fetchedAt).valueOf();
     const expires = offer.expiresAt ? new Date(offer.expiresAt).valueOf() : fetched + MAX_AGE_MS;
     return offer.status === 'approved' && offer.providerDisplayRights === true &&
       (offer.match?.method === 'human-reviewed' || Number(offer.match?.confidence) >= 0.98) &&
-      Number.isFinite(fetched) && Number.isFinite(expires) && now <= expires &&
+      Number.isFinite(fetched) && Number.isFinite(expires) &&
       Number.isFinite(Number(offer.price?.amount)) && Number(offer.price.amount) >= 0 &&
       /^[A-Z]{3}$/.test(String(offer.price.currency || '').toUpperCase()) &&
       /^https:\/\//i.test(String(offer.productUrl || ''));
@@ -30,7 +30,7 @@
       offers = [];
     }
     const now = Date.now();
-    const published = offers.filter(offer => isPublishable(offer, now));
+    const published = offers.filter(isDisplayEligible);
     for (const card of cards) {
       const picker = card.querySelector('[data-compare-id], input[type="checkbox"][value]');
       const productId = picker?.dataset.compareId || picker?.value;
@@ -44,8 +44,8 @@
         section.innerHTML = '<strong>Retailer prices</strong><p>No approved retailer price feed is connected for this product yet.</p><small>We will show a separate last-checked date for each retailer when verified offers become available.</small>';
       } else {
         section.innerHTML = '<strong>Retailer prices</strong>' + matching.map(offer => {
-          const stale = now - new Date(offer.fetchedAt).valueOf() > MAX_AGE_MS;
-          return '<div class="cn-retailer-price-row"><span><b>' + escapeHtml(offer.retailer) + '</b><small>Last checked: ' + escapeHtml(formatDate(offer.fetchedAt)) + '</small></span><span><b>' + escapeHtml(new Intl.NumberFormat('en-US', { style: 'currency', currency: offer.price.currency }).format(Number(offer.price.amount))) + '</b><small>' + (stale ? 'Update overdue' : 'Price check current') + '</small></span><a href="' + escapeHtml(offer.productUrl) + '" target="_blank" rel="noopener noreferrer">View retailer ↗</a></div>';
+          const stale = now - new Date(offer.fetchedAt).valueOf() > MAX_AGE_MS || (offer.expiresAt && now > new Date(offer.expiresAt).valueOf());
+          return '<div class="cn-retailer-price-row"><span><b>' + escapeHtml(offer.retailer) + '</b><small>Last checked: ' + escapeHtml(formatDate(offer.fetchedAt)) + '</small></span><span><b>' + escapeHtml(new Intl.NumberFormat('en-US', { style: 'currency', currency: offer.price.currency }).format(Number(offer.price.amount))) + '</b><small>' + (stale ? 'Outdated — check retailer for current price' : 'Price check current') + '</small></span><a href="' + escapeHtml(offer.productUrl) + '" target="_blank" rel="noopener noreferrer">View retailer ↗</a></div>';
         }).join('');
       }
       card.append(section);
