@@ -16,7 +16,7 @@
 <main class="builder">
 <div class="breadcrumbs"><a href="/">Home</a> / Compare products</div>
 <section class="builder-intro"><p class="eyebrow">YOUR PERSONAL COMPARISON WORKSPACE</p><h1>Put your options<br>side by side.</h1><p>Add the products you’re considering and compare the details that matter to you. You control the information; CompareNest does not invent specifications, prices or ratings.</p></section>
-<div class="builder-notice"><strong>How this tool works:</strong> This is a manual comparison builder. Enter information from product labels or retailer/manufacturer pages. It does not yet connect to a live product catalogue or verify submitted details. Your entries stay in this browser tab and are not uploaded to CompareNest.</div>
+<div class="builder-notice"><strong>How this tool works:</strong> Products selected from the CompareNest catalogue arrive here with their published specifications already filled in. You can edit the comparison and add your own criteria. Manual entries are not independently verified.</div>
 <div class="builder-controls"><button class="builder-btn" id="add-product" type="button">+ Add product</button><button class="builder-btn secondary" id="add-criterion" type="button">+ Add comparison row</button><button class="builder-btn secondary" id="reset-builder" type="button">Reset comparison</button></div>
 <div class="builder-table-wrap"><table class="builder-table" id="comparison-table"><thead><tr id="product-head"><th scope="col">Compare by</th><th scope="col"><input aria-label="Product 1 name" value="Product 1" data-product-name="0"></th><th scope="col"><input aria-label="Product 2 name" value="Product 2" data-product-name="1"></th><th class="remove-cell"></th></tr></thead><tbody id="criteria-body"><tr><th scope="row"><input class="criterion-input" aria-label="Comparison criterion" value="Price"></th><td><input aria-label="Product 1 price" placeholder="Enter price"></td><td><input aria-label="Product 2 price" placeholder="Enter price"></td><td class="remove-cell"><button class="remove-row" type="button" aria-label="Remove row">×</button></td></tr><tr><th scope="row"><input class="criterion-input" aria-label="Comparison criterion" value="Key feature"></th><td><input aria-label="Product 1 key feature" placeholder="Enter detail"></td><td><input aria-label="Product 2 key feature" placeholder="Enter detail"></td><td class="remove-cell"><button class="remove-row" type="button" aria-label="Remove row">×</button></td></tr><tr><th scope="row"><input class="criterion-input" aria-label="Comparison criterion" value="Warranty"></th><td><input aria-label="Product 1 warranty" placeholder="Enter detail"></td><td><input aria-label="Product 2 warranty" placeholder="Enter detail"></td><td class="remove-cell"><button class="remove-row" type="button" aria-label="Remove row">×</button></td></tr></tbody></table></div>
 <div id="catalogue-sources" class="builder-notice" hidden></div>
@@ -45,7 +45,7 @@
  if(ids.length<2)return;
  const status=document.getElementById('builder-status'),head=document.getElementById('product-head'),body=document.getElementById('criteria-body'),sources=document.getElementById('catalogue-sources');
  try{
-  const response=await fetch('/data/headphones.json');if(!response.ok)throw new Error('Could not load catalogue');
+  const response=await fetch('/data/headphones.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load catalogue');
   const catalogue=await response.json(), products=ids.map(id=>catalogue.products.find(p=>p.id===id)).filter(Boolean).slice(0,4);
   if(products.length<2){status.textContent='Some selected products could not be found. You can still build a manual comparison.';return;}
   head.replaceChildren();
@@ -64,7 +64,7 @@
   sources.append(list);const note=document.createElement('p');note.style.margin='8px 0 0';note.textContent='Specifications last checked '+catalogue.lastChecked+'. Prices and customer ratings are not currently supplied. You can edit any cell before copying or printing.';sources.append(note);
   status.textContent=products.length+' catalogue products loaded · '+keys.length+' comparison rows';
   if(typeof gtag==='function')gtag('event','catalogue_comparison_loaded',{product_count:products.length});
- }catch(error){status.textContent='Could not load selected catalogue products. You can still compare manually.';}
+ }catch(error){status.textContent='Could not load selected catalogue products. Please return to the headphone catalogue and try again, or use the manual comparison below.';}
 })();
 
 </script>
