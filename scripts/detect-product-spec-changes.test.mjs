@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields, extractGarminForerunner970Fields, extractWhoop50PressReleaseFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields, extractGarminForerunner970Fields, extractWhoop50PressReleaseFields, extractDysonAirwrapIdSpecs } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -510,4 +510,15 @@ test('extracts WHOOP 5.0 battery claim from its official press release', () => {
   const fields = extractWhoop50PressReleaseFields(html, { id: 'whoop-5' });
   assert.equal(fields['property:battery life'], '14-day battery life');
   assert.deepEqual(extractWhoop50PressReleaseFields('<h1>Other device</h1><p>14-day battery life</p>', { id: 'whoop-5' }), {});
+});
+
+test('extracts Dyson Airwrap i.d. technical specifications from official product details', () => {
+  const html = '<h1>Dyson Airwrap i.d. multi-styler and dryer Straight+Wavy</h1><h2>Specifications</h2><p>Weight 1.4 lb</p><p>Power/Heat setting 3 heat, 3 speed</p><p>Cable Length 6.56 ft</p><p>Air Flow 13.5 l/s</p><p>Voltage 120V</p><p>Wattage 1,300 W</p>';
+  const fields = extractDysonAirwrapIdSpecs(html, { id: 'dyson-airwrap-id-straight-wavy' });
+  assert.equal(fields['property:weight'], '1.4 lb');
+  assert.equal(fields['property:power'], '1,300 W');
+  assert.equal(fields['property:voltage'], '120 V');
+  assert.equal(fields['property:heat and speed settings'], '3 heat settings; 3 speed settings');
+  assert.equal(fields['property:air flow'], '13.5 L/s');
+  assert.equal(fields['property:cable length'], '6.56 ft');
 });
