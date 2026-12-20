@@ -1,0 +1,15 @@
+name: Manufacturer source link check
+on:
+  schedule:
+    - cron: '30 8 * * 1'
+  workflow_dispatch:
+jobs:
+  check-source-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check manufacturer source page availability
+        run: node scripts/check-manufacturer-sources.mjs
