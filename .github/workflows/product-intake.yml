@@ -2,7 +2,7 @@ name: Product intake enrichment
 on:
   push:
     branches: [main]
-    paths: ['data/*.json','scripts/product-intake.mjs','data/taxonomy.json']
+    paths: ['data/beauty.json','data/fitness.json','data/headphones.json','data/home-kitchen.json','scripts/product-intake.mjs','data/taxonomy.json']
   workflow_dispatch:
 permissions:
   contents: write
