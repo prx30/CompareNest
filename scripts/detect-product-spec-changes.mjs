@@ -368,6 +368,17 @@ function sourceUrlFor(product) {
   return product.source?.url || product.manufacturerUrl || product.sourceUrl || product.source_urls?.[0] || null;
 }
 
+export async function fetchManufacturerPage(url, signal, fetchImpl = fetch, retryDelayMs = 250) {
+  const retryableStatuses = new Set([403, 408, 425, 429, 500, 502, 503, 504]);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await fetchImpl(url, { redirect: 'follow', signal, headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+    if (response.ok) return response;
+    if (!retryableStatuses.has(response.status) || attempt === 2) throw new Error('Manufacturer page HTTP ' + response.status);
+    await new Promise(resolve => setTimeout(resolve, retryDelayMs * (attempt + 1)));
+  }
+  throw new Error('Manufacturer page fetch failed');
+}
+
 export async function fetchSnapshot(product) {
   const url = sourceUrlFor(product);
   const base = { id: product.id, name: product.name || product.id, category: product.category, catalogueFile: product.catalogueFile, sourceUrl: url };
@@ -379,8 +390,7 @@ export async function fetchSnapshot(product) {
     let fields = {};
     let adapter = null;
     try {
-      const response = await fetch(url, { redirect: 'follow', signal: controller.signal, headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
-      if (!response.ok) throw new Error('Manufacturer page HTTP ' + response.status);
+      const response = await fetchManufacturerPage(url, controller.signal);
       const html = await response.text();
       const adapters = [];
       fields = extractStructuredProductFields(html);
