@@ -109,6 +109,49 @@ export function extractSpecificationTableFields(html) {
   return fields;
 }
 
+// Extracts key/value fields from manufacturer-labelled sections and Sony's
+// explicit spec-section-item markup. Unlabelled page text is never interpreted.
+export function extractManufacturerSectionFields(html) {
+  const fields = {};
+  const sonyItems = /<li\b([^>]*\bclass=["'][^"']*spec-section-item[^"']*["'][^>]*)>([\s\S]*?)<\/li>/gi;
+  for (const item of html.matchAll(sonyItems)) {
+    const label = htmlText(item[2].match(/<h[2-6]\b[^>]*>([\s\S]*?)<\/h[2-6]>/i)?.[1] || '');
+    const value = htmlText(item[2].match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
+    if (label && value) fields['property:' + label.toLowerCase()] = value;
+  }
+
+  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
+  for (let index = 0; index < headings.length; index++) {
+    const heading = htmlText(headings[index][2]).toLowerCase();
+    if (!/product specifications|technical specifications|specifications|ingredients|key ingredients/.test(heading)) continue;
+    const start = headings[index].index + headings[index][0].length;
+    const end = headings[index + 1]?.index ?? html.length;
+    const section = html.slice(start, end);
+
+    if (/ingredients|key ingredients/.test(heading)) {
+      const candidates = [...section.matchAll(/<(?:p|li)\b[^>]*>([\s\S]*?)<\/(?:p|li)>/gi)]
+        .map(match => htmlText(match[1])).filter(value => value.split(',').length >= 5 && value.length >= 60);
+      if (candidates.length) {
+        const ingredientList = candidates.sort((a, b) => b.length - a.length)[0];
+        fields['property:ingredients'] ||= ingredientList;
+      }
+      continue;
+    }
+
+    const entries = [...section.matchAll(/<(?:li|p)\b[^>]*>([\s\S]*?)<\/(?:li|p)>/gi)];
+    for (const entry of entries) {
+      const text = htmlText(entry[1]);
+      const separator = text.indexOf(':');
+      if (separator < 2 || separator > 80) continue;
+      const label = text.slice(0, separator).trim();
+      const value = text.slice(separator + 1).trim();
+      if (!value || /^(specification|feature|property|details|value)$/i.test(label)) continue;
+      fields['property:' + label.toLowerCase()] ||= value;
+    }
+  }
+  return fields;
+}
+
 // Shopify's public product JSON endpoint is a structured source format.
 // Description text and tags are intentionally not interpreted as specifications.
 export function extractShopifyProductFields(product) {
@@ -326,12 +369,20 @@ export async function fetchSnapshot(product) {
       const response = await fetch(url, { redirect: 'follow', signal: controller.signal, headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
       if (!response.ok) throw new Error('Manufacturer page HTTP ' + response.status);
       const html = await response.text();
+      const adapters = [];
       fields = extractStructuredProductFields(html);
-      if (Object.keys(fields).length) adapter = 'schema.org';
-      if (!Object.keys(fields).length) {
-        fields = extractSpecificationTableFields(html);
-        if (Object.keys(fields).length) adapter = 'manufacturer-specification-table';
+      if (Object.keys(fields).length) adapters.push('schema.org');
+      const sectionFields = extractManufacturerSectionFields(html);
+      if (Object.keys(sectionFields).length) {
+        for (const [key, value] of Object.entries(sectionFields)) if (!(key in fields)) fields[key] = value;
+        adapters.push('manufacturer-labelled-sections');
       }
+      const tableFields = extractSpecificationTableFields(html);
+      if (Object.keys(tableFields).length) {
+        for (const [key, value] of Object.entries(tableFields)) if (!(key in fields)) fields[key] = value;
+        adapters.push('manufacturer-specification-table');
+      }
+      if (adapters.length) adapter = adapters.join('+');
     } catch (error) { pageError = error; }
     if (!Object.keys(fields).length) {
       try {
