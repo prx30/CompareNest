@@ -58,7 +58,11 @@
         "rank": 1,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/beauty/"
-      }
+      },
+      "subcategory": "Body Lotions",
+      "subcategorySlug": "body-lotions",
+      "imageUrl": "https://media.ultainc.com/i/ulta/2601395?h=500&w=500",
+      "imageSourceUrl": "https://www.ulta.com/p/shea-better-24hr-moisture-body-lotion-pimprod2035036?sku=2601395"
     },
     {
       "id": "medicube-zero-pore-pad-2",
@@ -113,7 +117,11 @@
         "rank": 2,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/beauty/"
-      }
+      },
+      "subcategory": "Exfoliating Toner Pads",
+      "subcategorySlug": "exfoliating-toner-pads",
+      "imageUrl": "https://cdn11.bigcommerce.com/s-273t5audlz/images/stencil/1280x1280/products/7026/7485/MEDICUBE_2024_ZERO_PORE_PAD_2.0_70_PCS_155_G__30933.1773905711.png?c=1",
+      "imageSourceUrl": "https://medicube.us/products/zero-pore-pad-1"
     },
     {
       "id": "biodance-bio-collagen-real-deep-mask",
@@ -161,7 +169,11 @@
         "rank": 3,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/beauty/"
-      }
+      },
+      "subcategory": "Face Masks",
+      "subcategorySlug": "face-masks",
+      "imageUrl": "https://images-static.nykaa.com/media/catalog/product/c/4/c44dc92BIOAE00000009p_12.jpg",
+      "imageSourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask"
     },
     {
       "id": "dyson-airwrap-id-straight-wavy",
@@ -233,7 +245,11 @@
         "rank": null,
         "observedAt": "2026-12-20",
         "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper"
-      }
+      },
+      "subcategory": "Hair Stylers",
+      "subcategorySlug": "hair-stylers",
+      "imageUrl": "https://down-id.img.susercontent.com/file/id-11134207-81ztg-mfc2p4iodwy0ad",
+      "imageSourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper"
     }
   ],
   "popularitySourceNote": "The first three products were observed among Amazon US Beauty & Personal Care's leading products on 19 Dec 2026 by ParseShelf. Dyson Airwrap i.d. is included as a current connected styling-tool model, not claimed to hold a specific bestseller rank."
