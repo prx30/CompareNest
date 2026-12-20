@@ -112,6 +112,45 @@
         "property:battery charge time": "2 hours"
       },
       "baselineStatus": "pending-human-review"
+    },
+    "owala-freesip-24oz": {
+      "id": "owala-freesip-24oz",
+      "name": "FreeSip Stainless Steel (24 oz)",
+      "category": "Home & Kitchen",
+      "catalogueFile": "data/home-kitchen.json",
+      "sourceUrl": "https://checkout.owalalife.com/products/freesip",
+      "checkedAt": "2026-12-20T09:00:08.452Z",
+      "adapter": "schema.org+owala-product-details",
+      "fields": {
+        "name": "FreeSip®",
+        "sku": "C08485",
+        "brand": "Owala",
+        "property:dimensions": "10.68(H) x 3.12(D)",
+        "property:insulation": "Triple-layered, vacuum-insulated",
+        "property:lid": "Leak-proof lid",
+        "property:care": "Dishwasher-safe lid and hand-washable cup",
+        "property:capacity": "24 oz",
+        "property:spout": "Patented FreeSip spout"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "owala-smoothsip-slider-20oz": {
+      "id": "owala-smoothsip-slider-20oz",
+      "name": "SmoothSip Slider (20 oz)",
+      "category": "Home & Kitchen",
+      "catalogueFile": "data/home-kitchen.json",
+      "sourceUrl": "https://checkout.owalalife.com/products/smoothsip-slider",
+      "checkedAt": "2026-12-20T09:00:08.282Z",
+      "adapter": "schema.org+owala-product-details",
+      "fields": {
+        "name": "SmoothSip® Slider",
+        "sku": "C08291",
+        "brand": "Owala",
+        "property:dimensions": "8.13(H) x 3.4(D)",
+        "property:care": "Dishwasher-safe lid and hand-washable cup",
+        "property:features": "Cup holder friendly"
+      },
+      "baselineStatus": "pending-human-review"
     }
   }
 }
