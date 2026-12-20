@@ -14,6 +14,12 @@ const catalogueSources = catalogue.products.map(product => ({
 
 const additionalSources = [
   {
+    id: 'smoke-beats-studio-pro-apple-support',
+    category: 'Electronics',
+    name: 'Beats Studio Pro Apple Support battery table',
+    url: 'https://support.apple.com/guide/beats/devc8a939c17/26/web/26'
+  },
+  {
     id: 'smoke-sony-us-support-alt',
     category: 'Electronics',
     name: 'Sony WH-1000XM6 US support page alternate path',
