@@ -1,1 +1,48 @@
-{"required":["title","slug","description","category","updated","sources","products","comparison_criteria"],"source":{"required":["url","publisher","checked_at","supports"]},"product":{"required":["name","model","source_urls","verified_facts"]},"rules":{"no_invented_price":true,"no_invented_reviews":true,"no_unverified_affiliate_urls":true,"minimum_distinct_sources":2,"manual_editorial_review":true}}
+{
+  "required": [
+    "title",
+    "slug",
+    "description",
+    "category",
+    "updated",
+    "sources",
+    "products",
+    "comparison_criteria"
+  ],
+  "source": {
+    "required": [
+      "url",
+      "publisher",
+      "checked_at",
+      "supports"
+    ]
+  },
+  "product": {
+    "required": [
+      "name",
+      "model",
+      "source_urls",
+      "verified_facts"
+    ]
+  },
+  "rules": {
+    "no_invented_price": true,
+    "no_invented_reviews": true,
+    "no_unverified_affiliate_urls": true,
+    "minimum_distinct_sources": 2,
+    "manual_editorial_review": true,
+    "all_factual_claims_need_sources": true,
+    "show_last_checked_date": true,
+    "distinguish_live_data_from_periodic_checks": true,
+    "separate_manufacturer_specs_retailer_offers_customer_reviews_independent_tests_and_editorial_opinion": true,
+    "no_invented_values": true,
+    "manual_review_required_after_detected_changes": true,
+    "media_reuse_requires_permission_record": true
+  },
+  "scope": [
+    "all-categories",
+    "all-products",
+    "all-editorial-content",
+    "all-price-and-rating-claims"
+  ]
+}
