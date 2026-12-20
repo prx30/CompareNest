@@ -1,0 +1,286 @@
+{
+  "category": "Home & Kitchen",
+  "market": "United States",
+  "currency": "USD",
+  "lastChecked": "2026-12-20",
+  "note": "Product specifications are checked against official manufacturer pages. Bestseller position is a dated third-party observation of Amazon US rankings, not a permanent sales claim. No live prices or customer ratings are supplied.",
+  "products": [
+    {
+      "id": "stanley-quencher-h2o-30oz",
+      "brand": "Stanley",
+      "name": "Quencher H2.0 FlowState Tumbler (30 oz)",
+      "description": "Insulated stainless-steel tumbler with handle and three-position lid.",
+      "category": "Home & Kitchen",
+      "specs": {
+        "Capacity": "30 oz",
+        "Cold retention": "Up to 9 hours",
+        "Iced retention": "Up to 40 hours",
+        "Weight": "1.18 lb",
+        "Dimensions": "3.54 × 5.43 × 11.02 in",
+        "Material": "90% recycled 18/8 stainless steel"
+      },
+      "manufacturerUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+      "sourceLabel": "Stanley official product information",
+      "source": {
+        "publisher": "Stanley",
+        "type": "manufacturer-product-page",
+        "url": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Stanley lists capacity, insulation claims, weight, dimensions and materials on the product page."
+      },
+      "specVerification": {
+        "Capacity": {
+          "status": "verified",
+          "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Cold retention": {
+          "status": "verified",
+          "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Iced retention": {
+          "status": "verified",
+          "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Dimensions": {
+          "status": "verified",
+          "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Material": {
+          "status": "verified",
+          "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US category bestseller",
+        "rank": 1,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
+      }
+    },
+    {
+      "id": "owala-freesip-24oz",
+      "brand": "Owala",
+      "name": "FreeSip Stainless Steel (24 oz)",
+      "description": "Insulated bottle with a dual-function sip-or-swig spout.",
+      "category": "Home & Kitchen",
+      "specs": {
+        "Capacity": "24 oz",
+        "Dimensions": "10.68 × 3.12 in",
+        "Insulation": "Triple-layer insulated",
+        "Lid": "Leak-proof lid with patented FreeSip spout",
+        "Care": "Dishwasher-safe lid; hand-wash cup",
+        "Material": "Stainless steel"
+      },
+      "manufacturerUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+      "sourceLabel": "Owala official product information",
+      "source": {
+        "publisher": "Owala",
+        "type": "manufacturer-product-page",
+        "url": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Owala lists 24 oz size, dimensions, triple-layer insulation, leak-proof lid and care instructions."
+      },
+      "specVerification": {
+        "Capacity": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Dimensions": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Insulation": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Lid": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Care": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Material": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/freesip?Color=Burgundy+Bay&Material=Stainless+Steel&Size=24oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US category bestseller",
+        "rank": 2,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
+      }
+    },
+    {
+      "id": "owala-smoothsip-slider-20oz",
+      "brand": "Owala",
+      "name": "SmoothSip Slider (20 oz)",
+      "description": "Insulated travel tumbler with a leakproof sliding lid.",
+      "category": "Home & Kitchen",
+      "specs": {
+        "Capacity": "20 oz",
+        "Dimensions": "8.13 × 3.4 in",
+        "Material": "18/8 food-grade stainless steel",
+        "Lid": "Leakproof when slider is closed",
+        "Care": "Dishwasher-safe lid; hand-wash cup",
+        "Features": "Cup-holder friendly"
+      },
+      "manufacturerUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+      "sourceLabel": "Owala official product information",
+      "source": {
+        "publisher": "Owala",
+        "type": "manufacturer-product-page",
+        "url": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Owala lists 20 oz size, dimensions, steel construction, lid and care information."
+      },
+      "specVerification": {
+        "Capacity": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Dimensions": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Material": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Lid": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Care": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Features": {
+          "status": "verified",
+          "sourceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US category bestseller",
+        "rank": 3,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
+      }
+    },
+    {
+      "id": "hydrojug-traveler-40oz",
+      "brand": "HydroJug",
+      "name": "Traveler (40 oz)",
+      "description": "Large insulated tumbler with handle and flip-top straw lid.",
+      "category": "Home & Kitchen",
+      "specs": {
+        "Capacity": "40 oz",
+        "Dimensions": "3.9 × 6 × 9.84 in",
+        "Weight": "20 oz",
+        "Insulation": "Triple-wall vacuum insulated",
+        "Temperature retention": "Cold up to 24 hours; hot up to 6 hours",
+        "Material": "18/8 stainless steel"
+      },
+      "manufacturerUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+      "sourceLabel": "HydroJug official product information",
+      "source": {
+        "publisher": "HydroJug",
+        "type": "manufacturer-product-page",
+        "url": "https://www.thehydrojug.com/products/black-40oz-traveler",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "HydroJug lists capacity, dimensions, weight, insulation, materials and temperature retention."
+      },
+      "specVerification": {
+        "Capacity": {
+          "status": "verified",
+          "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Dimensions": {
+          "status": "verified",
+          "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Insulation": {
+          "status": "verified",
+          "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Temperature retention": {
+          "status": "verified",
+          "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Material": {
+          "status": "verified",
+          "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US category bestseller",
+        "rank": 4,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
+      }
+    }
+  ],
+  "popularitySourceNote": "Amazon US Home & Kitchen best-seller positions observed on 19 Dec 2026 by ParseShelf. Rankings change frequently and are not a guarantee of sales volume."
+}
