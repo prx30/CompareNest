@@ -417,6 +417,11 @@ function normalizeComparableSpecValue(spec, value) {
     const version = normalized.match(/(\d+(?:\.\d+)+)/);
     if (version) return 'version:' + version[1];
   }
+  if (label === 'driversize') {
+    const size = normalized.match(/(\d+(?:\.\d+)?)\s*mm\b/i);
+    if (size) return 'size:' + Number(size[1]).toFixed(2) + 'mm';
+  }
+  if (label === 'charging' && /usb\s*-?\s*c/.test(normalized)) return 'connector:usb-c';
   if (label !== 'weight') return normalized;
   const pounds = normalized.match(/(\d+(?:\.\d+)?)\s*lbs?(?:\s*[-,]?\s*(\d+(?:\.\d+)?)\s*(?:oz|ounces?))?/i);
   if (pounds) {
@@ -490,7 +495,20 @@ export function compareCatalogueSpecs(product, fields) {
   for (const [spec, savedValue] of Object.entries(product.specs || {})) {
     const normalized = normalizeLabel(spec);
     const candidates = [normalized, ...(aliases[normalized] || []).map(normalizeLabel)];
-    const matchedKey = candidates.find(candidate => sourceValues.has(candidate));
+    if (normalized === 'batterylifeancon') candidates.push('batterytime');
+    if (normalized === 'bluetooth') candidates.push('connectivity');
+    if (normalized === 'driversize') candidates.push('transducerprinciple');
+    if (normalized === 'noisecancellation') candidates.push('activenoisecancellation');
+    if (normalized === 'charging') candidates.push('powersupply');
+    const matchedKey = candidates.find(candidate => {
+      if (!sourceValues.has(candidate)) return false;
+      const value = normalizeValue(sourceValues.get(candidate));
+      if (normalized === 'batterylifeancon') return /anc|active noise cancellation/.test(value);
+      if (normalized === 'bluetooth' && candidate === 'connectivity') return /bluetooth/.test(value);
+      if (normalized === 'driversize' && candidate === 'transducerprinciple') return /\d+(?:\.\d+)?\s*mm/.test(value);
+      if (normalized === 'charging' && candidate === 'powersupply') return /usb\s*-?\s*c/.test(value);
+      return true;
+    });
     if (!matchedKey) { unmatched.push(spec); continue; }
     const sourceValue = sourceValues.get(matchedKey);
     if (normalizeComparableSpecValue(spec, savedValue) !== normalizeComparableSpecValue(spec, sourceValue)) {
