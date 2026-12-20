@@ -11,7 +11,7 @@ const readJson = async file => JSON.parse(await fs.readFile(path.join(ROOT, file
 const writeJson = async (file, value) => fs.writeFile(path.join(ROOT, file), JSON.stringify(value, null, 2) + '\n');
 
 function validAsin(value) { return /^[A-Z0-9]{10}$/.test(String(value || '')); }
-function normalizeProductResponse(product, mapping, fetchedAt) {
+export function normalizeCanopyProduct(product, mapping, fetchedAt) {
   const amount = Number(product?.price?.value);
   const currency = String(product?.price?.currency || 'USD').toUpperCase();
   const asin = String(product?.asin || '');
@@ -70,7 +70,7 @@ export async function runCanopyPriceSync({ apiKey = API_KEY, fetchImpl = fetch, 
       continue;
     }
     const payload = await response.json();
-    const offer = normalizeProductResponse(payload, { ...mapping, productId }, now);
+    const offer = normalizeCanopyProduct(payload, { ...mapping, productId }, now);
     const index = offers.findIndex(existing => existing.productId === productId && existing.retailer === 'Amazon');
     if (index >= 0) offers[index] = offer;
     else offers.push(offer);
