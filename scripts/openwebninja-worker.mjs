@@ -50,10 +50,10 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname === "/health") {
-      return json({ ok: true, provider: "OpenWeb Ninja", configured: Boolean(env.OPENWEBNINJA_API_KEY) }, 200, corsOrigin);
+      return json({ ok: true, provider: "OpenWeb Ninja", configured: Boolean(env.OPENWEBNINJA_API_KEY_NEW) }, 200, corsOrigin);
     }
     if (url.pathname !== "/api/search") return json({ error: "Not found" }, 404, corsOrigin);
-    if (!env.OPENWEBNINJA_API_KEY) return json({ error: "Price search is not configured yet." }, 503, corsOrigin);
+    if (!env.OPENWEBNINJA_API_KEY_NEW) return json({ error: "Price search is not configured yet." }, 503, corsOrigin);
     const query = (url.searchParams.get("query") || "").trim();
     if (query.length < 3 || query.length > 120) {
       return json({ error: "Enter a product search between 3 and 120 characters." }, 400, corsOrigin);
@@ -72,7 +72,7 @@ export default {
 
     try {
       const upstream = await fetch(upstreamUrl, {
-        headers: { "x-api-key": env.OPENWEBNINJA_API_KEY, "accept": "application/json" },
+        headers: { "x-api-key": env.OPENWEBNINJA_API_KEY_NEW, "accept": "application/json" },
         signal: AbortSignal.timeout(15000)
       });
       const body = await upstream.text();
