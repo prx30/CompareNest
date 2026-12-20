@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -427,4 +427,16 @@ test('extracts only labelled specifications and ingredients from Shopify product
   assert.equal(fields['property:ingredients'], 'Water, Glycerin, Niacinamide, Panthenol, Ceramide NP, Sodium Hyaluronate');
   assert.equal(fields['property:net contents'], '50 ml');
   assert.equal(fields['property:marketing copy'], undefined);
+});
+
+test('extracts Apple Watch Ultra 3 specifications only from its official tech-spec page', () => {
+  const html = '<h1>Apple Watch Ultra 3 - Tech Specs</h1><h3>Material and Finish</h3><p>Titanium case, Grade 5</p><h3>Size and Weight</h3><ul><li>Height: 49mm</li></ul><h3>Chip</h3><p>64GB capacity</p><h3>Display</h3><p>Up to 3,000 nits peak brightness</p><h3>Power and Battery Life</h3><p>Up to 42 hours of normal use</p><p>Up to 72 hours in Low Power Mode</p><h3>Durability</h3><p>Water resistance 100m</p>';
+  const fields = extractAppleWatchTechSpecFields(html);
+  assert.equal(fields['property:case material'], 'Grade 5 titanium');
+  assert.equal(fields['property:case size'], '49 mm');
+  assert.equal(fields['property:battery life'], 'Up to 42 hours normal use; up to 72 hours Low Power Mode');
+  assert.equal(fields['property:water resistance'], '100 m');
+  assert.equal(fields['property:display peak brightness'], 'Up to 3,000 nits');
+  assert.equal(fields['property:storage'], '64 GB');
+  assert.deepEqual(extractAppleWatchTechSpecFields('<h1>Other product</h1><p>Water resistance 100m</p>'), {});
 });
