@@ -144,6 +144,20 @@ export function extractSennheiserSpecificationFields(html) {
   return fields;
 }
 
+export function extractDysonAirwrapIdSpecs(html, product = {}) {
+  const fields = {};
+  const text = htmlText(html);
+  const id = String(product.id || '').toLowerCase();
+  if (!id.includes('dyson-airwrap-id') || !/Airwrap i\.d\./i.test(text)) return fields;
+  if (/Weight\s+1\.4 lb/i.test(text)) fields['property:weight'] = '1.4 lb';
+  if (/Wattage\s+1,300 W/i.test(text)) fields['property:power'] = '1,300 W';
+  if (/Voltage\s+120\s*V/i.test(text)) fields['property:voltage'] = '120 V';
+  if (/Power\/Heat setting\s+3 heat,\s*3 speed/i.test(text)) fields['property:heat and speed settings'] = '3 heat settings; 3 speed settings';
+  if (/Air Flow\s+13\.5 l\/s/i.test(text)) fields['property:air flow'] = '13.5 L/s';
+  if (/Cable Length\s+6\.56 ft/i.test(text)) fields['property:cable length'] = '6.56 ft';
+  return fields;
+}
+
 export function extractWhoop50PressReleaseFields(html, product = {}) {
   const fields = {};
   const text = htmlText(html);
@@ -785,6 +799,9 @@ export async function fetchSnapshot(product) {
         const whoopFields = extractWhoop50PressReleaseFields(html, product);
         for (const [key, value] of Object.entries(whoopFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(whoopFields).length) adapters.push('whoop-5-press-release');
+        const dysonFields = extractDysonAirwrapIdSpecs(html, product);
+        for (const [key, value] of Object.entries(dysonFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(dysonFields).length) adapters.push('dyson-airwrap-id-specifications');
         const sennheiserFields = extractSennheiserSpecificationFields(html);
         for (const [key, value] of Object.entries(sennheiserFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(sennheiserFields).length) adapters.push('sennheiser-specification-divs');
