@@ -13,7 +13,7 @@ const sources = [
     id: 'smoke-headphones-bose-qc-ultra-2',
     category: 'Electronics',
     name: 'Bose QuietComfort Ultra Headphones (2nd Gen)',
-    url: 'https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US'
+    url: 'https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html'
   },
   {
     id: 'smoke-headphones-beats-studio-pro',
