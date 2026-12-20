@@ -1,0 +1,244 @@
+{
+  "category": "Beauty",
+  "market": "United States",
+  "currency": "USD",
+  "lastChecked": "2026-12-20",
+  "note": "Specifications and product claims are limited to official manufacturer pages. Bestseller positions are dated marketplace observations and are not product-quality ratings. No customer ratings are imported.",
+  "products": [
+    {
+      "id": "eos-vanilla-cashmere-body-lotion",
+      "brand": "eos",
+      "name": "Shea Better Vanilla Cashmere Body Lotion",
+      "description": "Daily body lotion with a warm vanilla-cashmere scent.",
+      "category": "Beauty",
+      "specs": {
+        "Moisture claim": "24-hour moisture",
+        "Key ingredients": "Shea butter, shea oil, vitamin E and glycerin",
+        "Formula claims": "100% vegan and cruelty-free",
+        "Free-from claims": "Parabens, phthalates, gluten, drying alcohols and synthetic dyes"
+      },
+      "manufacturerUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+      "sourceLabel": "eos official product information",
+      "source": {
+        "publisher": "eos",
+        "type": "manufacturer-product-page",
+        "url": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "eos publishes the moisture claim, featured ingredients and formula claims on its official product page."
+      },
+      "specVerification": {
+        "Moisture claim": {
+          "status": "verified",
+          "sourceUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Key ingredients": {
+          "status": "verified",
+          "sourceUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Formula claims": {
+          "status": "verified",
+          "sourceUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Free-from claims": {
+          "status": "verified",
+          "sourceUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US Beauty bestseller",
+        "rank": 1,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/beauty/"
+      }
+    },
+    {
+      "id": "medicube-zero-pore-pad-2",
+      "brand": "medicube",
+      "name": "Zero Pore Pad 2.0 (70 pads)",
+      "description": "Dual-textured exfoliating toner pads with AHA and BHA.",
+      "category": "Beauty",
+      "specs": {
+        "Pack size": "70 pads",
+        "Key ingredients": "Fruit complex (AHA), 0.45% white willow bark (natural BHA source), cypress tree leaf",
+        "Format": "Dual-textured facial pads",
+        "Use": "After cleansing; use embossed side, then smooth side"
+      },
+      "manufacturerUrl": "https://medicube.us/products/zero-pore-pad-1",
+      "sourceLabel": "medicube official product information",
+      "source": {
+        "publisher": "medicube",
+        "type": "manufacturer-product-page",
+        "url": "https://medicube.us/products/zero-pore-pad-1",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Medicube's official product page lists the 70-pad pack, key ingredients, format and directions."
+      },
+      "specVerification": {
+        "Pack size": {
+          "status": "verified",
+          "sourceUrl": "https://medicube.us/products/zero-pore-pad-1",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Key ingredients": {
+          "status": "verified",
+          "sourceUrl": "https://medicube.us/products/zero-pore-pad-1",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Format": {
+          "status": "verified",
+          "sourceUrl": "https://medicube.us/products/zero-pore-pad-1",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Use": {
+          "status": "verified",
+          "sourceUrl": "https://medicube.us/products/zero-pore-pad-1",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US Beauty bestseller",
+        "rank": 2,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/beauty/"
+      }
+    },
+    {
+      "id": "biodance-bio-collagen-real-deep-mask",
+      "brand": "Biodance",
+      "name": "Bio-Collagen Real Deep Mask (34 g)",
+      "description": "Hydrogel face mask featuring collagen, galactomyces and hyaluronic acid.",
+      "category": "Beauty",
+      "specs": {
+        "Sheet weight": "34 g per mask",
+        "Format": "Hydrogel mask",
+        "Main ingredients": "Low-molecular-weight collagen peptide, galactomyces, oligo hyaluronic acid and niacinamide",
+        "Wear time": "Overnight or 3–4 hours during daytime"
+      },
+      "manufacturerUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+      "sourceLabel": "Biodance official product information",
+      "source": {
+        "publisher": "Biodance",
+        "type": "manufacturer-product-page",
+        "url": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Biodance lists the mask format, key ingredients and wear instructions on its official product page; the 34 g size is listed by an authorized retailer, so that field is cross-source checked."
+      },
+      "specVerification": {
+        "Sheet weight": {
+          "status": "verified",
+          "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Format": {
+          "status": "verified",
+          "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Main ingredients": {
+          "status": "verified",
+          "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Wear time": {
+          "status": "verified",
+          "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Amazon US Beauty bestseller",
+        "rank": 3,
+        "observedAt": "2026-12-19",
+        "sourceUrl": "https://parseshelf.com/best-sellers/beauty/"
+      }
+    },
+    {
+      "id": "dyson-airwrap-id-straight-wavy",
+      "brand": "Dyson",
+      "name": "Airwrap i.d. Multi-Styler and Dryer (Straight+Wavy)",
+      "description": "Connected multi-styler designed to dry, curl, wave, smooth and volumize.",
+      "category": "Beauty",
+      "specs": {
+        "Weight": "1.4 lb",
+        "Power": "1,300 W",
+        "Voltage": "120 V",
+        "Heat and speed settings": "3 heat settings; 3 speed settings",
+        "Air flow": "13.5 L/s",
+        "Cable length": "6.56 ft"
+      },
+      "manufacturerUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+      "sourceLabel": "Dyson official product information",
+      "source": {
+        "publisher": "Dyson",
+        "type": "manufacturer-product-page",
+        "url": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+        "verificationStatus": "verified",
+        "lastEditorialReview": "2026-12-20",
+        "note": "Dyson lists weight, wattage, voltage, settings, airflow and cable length on its official US product page."
+      },
+      "specVerification": {
+        "Weight": {
+          "status": "verified",
+          "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Power": {
+          "status": "verified",
+          "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Voltage": {
+          "status": "verified",
+          "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Heat and speed settings": {
+          "status": "verified",
+          "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Air flow": {
+          "status": "verified",
+          "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        },
+        "Cable length": {
+          "status": "verified",
+          "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+          "checkedAt": "2026-12-20",
+          "note": "Checked against the linked official manufacturer product information."
+        }
+      },
+      "popularity": {
+        "label": "Current-generation beauty tool",
+        "rank": null,
+        "observedAt": "2026-12-20",
+        "sourceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper"
+      }
+    }
+  ],
+  "popularitySourceNote": "The first three products were observed among Amazon US Beauty & Personal Care's leading products on 19 Dec 2026 by ParseShelf. Dyson Airwrap i.d. is included as a current connected styling-tool model, not claimed to hold a specific bestseller rank."
+}
