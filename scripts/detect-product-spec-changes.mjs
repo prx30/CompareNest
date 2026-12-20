@@ -311,7 +311,7 @@ function sourceUrlFor(product) {
 async function fetchSnapshot(product) {
   const url = sourceUrlFor(product);
   const base = { id: product.id, name: product.name || product.id, category: product.category, catalogueFile: product.catalogueFile, sourceUrl: url };
-  if (!url || !/^https:\\/\\//.test(url)) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
+  if (!url || !String(url).startsWith('https://')) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   let pageError = null;
