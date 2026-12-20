@@ -219,20 +219,23 @@
         "Sensors": "PPG sensor and accelerometer",
         "Subscription": "Membership required for the WHOOP experience"
       },
-      "manufacturerUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+      "manufacturerUrl": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/",
       "sourceLabel": "WHOOP official product information",
       "source": {
         "publisher": "WHOOP",
         "type": "manufacturer-product-page",
-        "url": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+        "url": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "WHOOP's official support page lists dimensions, weight, water resistance, sensors and battery life. Membership requirement is disclosed by WHOOP's product model."
+        "note": "WHOOP's official support page lists dimensions, weight, water resistance, sensors and battery life. Membership requirement is disclosed by WHOOP's product model.",
+        "fallbackUrls": [
+          "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US"
+        ]
       },
       "specVerification": {
         "Battery life": {
           "status": "verified",
-          "sourceUrl": "https://support.whoop.com/s/article/Unlock-New-with-WHOOP-5-0?language=en_US",
+          "sourceUrl": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         },
