@@ -39,6 +39,5 @@ jobs:
             - Image candidates are metadata only; no image is copied or published.
             - Image reuse remains pending until explicit permission evidence is reviewed.
             - Unknown or ambiguous product types require taxonomy review.
-          labels: |
-            product-data
-            human-review-required
+          add-paths: |
+            data/*.json
