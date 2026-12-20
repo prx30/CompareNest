@@ -72,7 +72,11 @@
         "rank": null,
         "observedAt": "2026-05-07",
         "sourceUrl": "https://blog.google/products-and-platforms/devices/fitbit/fitbit-air/"
-      }
+      },
+      "subcategory": "Screenless Fitness Trackers",
+      "subcategorySlug": "screenless-trackers",
+      "imageUrl": "https://www.01net.com/app/uploads/2026/05/Design-sans-titre-3-1-1360x907.jpg",
+      "imageSourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US"
     },
     {
       "id": "apple-watch-ultra-3",
@@ -144,7 +148,11 @@
         "rank": null,
         "observedAt": "2025-09-09",
         "sourceUrl": "https://support.apple.com/en-us/125095"
-      }
+      },
+      "subcategory": "GPS Smartwatches",
+      "subcategorySlug": "gps-smartwatches",
+      "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MG9K4ref_VW_34FR%2Bwatch-case-49-titanium-black-ultra3_VW_34FR%2Bwatch-face-49-alpine-ultra3_VW_34FR_GEO_US?.v=Z0VDUjM1WHl2WkprT2lXU0lRQWRHM2pDV2hhem5qNnpDenFtKzI1OXdzWjRaeVR4RW9XWXhWVHRHeXZEa3AwcDZpTzZlS09Bd0x4ZHpLanhpRFM3bEhJeTlvZUg2NDJab29oaTJoOXRFQXFrN2hMODArNDBKaEpIbGhiMk9pVXhiMGNjdzZmeHloYWdnMkE2TWp3Yjd0QklvcVdBUUxGZWFmZVdmUjUwQ0lUelNhcHpDQzNBbDNPVVgwUDlHeEpzMWs3YlppMnB3dVZOcTdaMkpaOGQvdw&fmt=png-alpha&hei=2000&wid=2000",
+      "imageSourceUrl": "https://www.apple.com/shop/buy-watch/apple-watch-ultra/49mm-cellular-black-titanium-light-blue-alpine-loop"
     },
     {
       "id": "garmin-forerunner-970",
@@ -203,7 +211,11 @@
         "rank": null,
         "observedAt": "2025-05-15",
         "sourceUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/"
-      }
+      },
+      "subcategory": "GPS Smartwatches",
+      "subcategorySlug": "gps-smartwatches",
+      "imageUrl": "https://www.meimaris.com/images/detailed/23/010-02969-00_1.jpg",
+      "imageSourceUrl": "https://www.garmin.com/en-US/p/886725"
     },
     {
       "id": "whoop-5",
@@ -275,7 +287,11 @@
         "rank": null,
         "observedAt": "2025-05-08",
         "sourceUrl": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/"
-      }
+      },
+      "subcategory": "Screenless Fitness Trackers",
+      "subcategorySlug": "screenless-trackers",
+      "imageUrl": "https://m.media-amazon.com/images/I/61ryxDMqRUL._UXTMWIDTH_UYTMHEIGHT_.jpg",
+      "imageSourceUrl": "https://www.whoop.com/us/en/thelocker/whoop-5-0/"
     }
   ]
 }
