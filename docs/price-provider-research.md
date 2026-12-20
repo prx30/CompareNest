@@ -113,3 +113,12 @@ The initial test query for Sony WH-1000XM6 returned products that were not clear
 The provider API key is stored as a Cloudflare secret named `OPENWEBNINJA_API_KEY_NEW` on `comparenest-api`; never add its value to GitHub, logs, or frontend code.
 
 No retailer prices are currently published from this integration.
+
+
+## Live search interface
+
+The homepage search form and headphone catalogue now call the separate `comparenest-api` Worker through `assets/openwebninja-search.js`. The UI renders up to 12 Amazon US search listings on demand, including the provider's returned USD price, Amazon rating/count where present, product image, and a link to the Amazon listing. Each result set is labelled as a live search snapshot with its fetch timestamp; shoppers are told to confirm current price and availability on Amazon. Search responses remain in browser memory only and are not written to the catalogue or price-history store.
+
+The UI only accepts HTTPS image URLs and Amazon.com product links. It does not treat search results as CompareNest-reviewed products, does not automatically match them to catalogue products, and does not publish them into the approved retailer-offers feed. The existing human-review and display-rights gates for persistent retailer offers remain unchanged.
+
+OpenWeb Ninja's current Terms of Service (last updated 15 December 2026) state that API Data may be commercially used in a broader product offering, but only to the extent of OpenWeb Ninja's own rights. The terms place responsibility on CompareNest to ensure that use, storage, and redistribution also comply with source-site terms and third-party rights. This is therefore a provider-licensed technical integration, not a blanket clearance of Amazon's underlying content or a legal opinion. Reassess before expanding storage, republication, affiliate use, or use of product images. Source: https://www.openwebninja.com/terms.
