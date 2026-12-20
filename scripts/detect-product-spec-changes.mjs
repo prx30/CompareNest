@@ -333,13 +333,13 @@ async function fetchSnapshot(product) {
       try {
         fields = await fetchShopifyProductJson(url, controller.signal);
         if (Object.keys(fields).length) adapter = 'shopify-product-json';
-      } catch (error) { if (/\\/products\\//i.test(new URL(url).pathname)) pageError ||= error; }
+      } catch (error) { if (new URL(url).pathname.toLowerCase().includes('/products/')) pageError ||= error; }
     }
     if (!Object.keys(fields).length) {
       try {
         fields = await fetchWooCommerceStoreProduct(url, controller.signal);
         if (Object.keys(fields).length) adapter = 'woocommerce-store-api';
-      } catch (error) { if (/\\/product\\//i.test(new URL(url).pathname)) pageError ||= error; }
+      } catch (error) { if (new URL(url).pathname.toLowerCase().includes('/product/')) pageError ||= error; }
     }
     if (!Object.keys(fields).length) {
       const detail = pageError ? (pageError.name === 'AbortError' ? 'Timed out' : pageError.message) : 'No supported structured product data found (schema.org JSON-LD, microdata, labelled specification tables, Shopify product JSON or WooCommerce Store API)';
