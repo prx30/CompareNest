@@ -32,6 +32,86 @@
         "property:bluetooth range": "30ft",
         "property:bose app": "Bose App"
       }
+    },
+    "sony-wh1000xm6": {
+      "id": "sony-wh1000xm6",
+      "name": "WH-1000XM6",
+      "category": "Headphones",
+      "catalogueFile": "data/headphones.json",
+      "sourceUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+      "checkedAt": "2026-12-20T08:28:08.968Z",
+      "adapter": "manufacturer-labelled-sections",
+      "fields": {
+        "property:weight": "Approx. 8.96 oz",
+        "property:headphone type": "Closed",
+        "property:input(s)": "Stereo Mini Jack",
+        "property:direction of microphone": "Omni directional",
+        "property:dsee extreme": "Yes",
+        "property:cord length": "Approx. 3.94 ft",
+        "property:frequency response (bluetooth® communication)": "20–20,000 Hz (44.1 kHz sampling) 20–40,000 Hz (LDAC 96 kHz sampling 990 kbps)",
+        "property:ambient sound mode": "Yes",
+        "property:magnet": "Neodymium",
+        "property:multipoint connection": "Yes",
+        "property:unit of microphone": "MEMS",
+        "property:impedance (ohm)": "48 ohm (1 kHz) (when connecting via the headphone cable with the unit turned on), 16 ohm (1 kHz) (when connecting via the headphone cable with the unit turned off)",
+        "property:plug": "Gold-plated L-shaped stereo mini plug",
+        "property:passive operation": "Yes",
+        "property:frequency response": "4–40,000 Hz (JEITA)",
+        "property:cord type": "Single-sided (detachable)",
+        "property:driver unit": "1.18 in",
+        "property:wearing style": "Over Ear",
+        "property:frequency response (active operation)": "4–40,000 Hz (JEITA)",
+        "property:sensitivities (db/mw)": "103 dB/mW (when connecting via the headphone cable with the unit turned on), 102 dB/mW (when connecting via the headphone cable with the unit turned off)",
+        "property:battery charge time": "Approx. 3.5 hrs",
+        "property:battery charge method": "USB",
+        "property:battery life (continuous music playback time)": "Max. 30 hrs (NC ON), Max. 40 hrs (NC OFF)",
+        "property:battery life (continuous communication time)": "Max. 24 hrs (NC ON), Max. 28 hrs (NC OFF)",
+        "property:supported audio format(s)": "SBC, AAC, LDAC, LC3",
+        "property:frequency range": "2.4 GHz band (2.400 0 GHz - 2.483 5 GHz)",
+        "property:bluetooth® version": "Bluetooth Specification Version 5.3 1",
+        "property:supported content protection": "SCMS-T",
+        "property:effective range": "Approx. 32.81 ft",
+        "property:profile": "A2DP, AVRCP, HFP, HSP, TMAP, CSIP, MCP, VCP, CCP, PBP, GMAP, A2DP, AVRCP, HFP, HSP, TMAP, CSIP, MCP, VCP, CCP",
+        "property:quick attention": "Yes",
+        "property:ambient sound": "Yes",
+        "property:personal nc optimizer": "Adaptive NC Optimizer",
+        "property:auto ambient sound": "Yes",
+        "property:atmospheric pressure optimizing": "Yes"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "sennheiser-momentum-4": {
+      "id": "sennheiser-momentum-4",
+      "name": "MOMENTUM 4 Wireless",
+      "category": "Headphones",
+      "catalogueFile": "data/headphones.json",
+      "sourceUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+      "checkedAt": "2026-12-20T08:28:08.950Z",
+      "adapter": "schema.org",
+      "fields": {
+        "name": "Momentum 4 Wireless - Copper",
+        "brand": "Sonova Consumer Hearing GmbH",
+        "property:noise cancellation": "Yes",
+        "sku": "700382",
+        "gtin13": "4260752332569",
+        "color": "Copper"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "beats-studio-pro": {
+      "id": "beats-studio-pro",
+      "name": "Studio Pro",
+      "category": "Headphones",
+      "catalogueFile": "data/headphones.json",
+      "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
+      "checkedAt": "2026-12-20T08:28:08.892Z",
+      "adapter": "apple-support-battery-table",
+      "fields": {
+        "property:battery life (anc on)": "Up to 24 hours",
+        "property:battery life (anc off)": "Up to 40 hours",
+        "property:battery charge time": "2 hours"
+      },
+      "baselineStatus": "pending-human-review"
     }
   }
 }
