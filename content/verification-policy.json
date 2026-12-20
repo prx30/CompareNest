@@ -1,0 +1,35 @@
+{
+  "scope": [
+    "All product categories",
+    "All products and variants",
+    "Buying guides and comparison articles",
+    "Reviews and editorial claims",
+    "Retailer prices and stock",
+    "Customer ratings and review counts",
+    "Images and media rights"
+  ],
+  "principles": {
+    "sourceRequired": "Every factual product specification or editorial claim must have a traceable source and an indication of what that source supports.",
+    "datesRequired": "Record the date a source was checked and the date an editor last reviewed the claim.",
+    "noFalseLiveClaims": "Do not call information live unless it is fetched from a permitted live source at display time.",
+    "separateEvidence": "Manufacturer specifications, retailer offers, customer reviews, independent testing and editorial opinion must remain distinct.",
+    "unknownValues": "Use unavailable or not verified rather than guessing.",
+    "changeHandling": "Automated checks may flag reachable/unreachable pages or content changes; a human must review factual changes before marking claims verified.",
+    "mediaRights": "Record image/media source and usage permission; a publicly accessible image is not automatically reusable."
+  },
+  "statusLabels": [
+    "source-linked",
+    "editorially-verified",
+    "verification-overdue",
+    "source-unavailable",
+    "not-verified"
+  ],
+  "reviewCadenceDays": {
+    "manufacturerSpecs": 30,
+    "retailerOffers": 1,
+    "customerRatings": 1,
+    "editorialClaims": 90,
+    "mediaRights": 365
+  },
+  "automationLimit": "Scheduled jobs check source URL availability. They do not establish factual correctness, detect every page change, or create live retailer feeds."
+}
