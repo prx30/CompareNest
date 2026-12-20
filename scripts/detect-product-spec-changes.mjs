@@ -113,7 +113,9 @@ export function extractShopifyProductFields(product) {
   if (product.vendor) fields.brand = clean(product.vendor);
   if (product.product_type) fields.category = clean(product.product_type);
   const variants = Array.isArray(product.variants) ? product.variants : [];
-  const variant = variants.find(item => item && item.available !== false) || variants[0];
+  // Variant-specific SKU, barcode, weight and options are only safe when the
+  // product has exactly one variant. Never pick an arbitrary colour/size.
+  const variant = variants.length === 1 ? variants[0] : null;
   if (variant) {
     if (variant.sku) fields.sku = clean(variant.sku);
     if (variant.barcode) fields.gtin = clean(variant.barcode);
