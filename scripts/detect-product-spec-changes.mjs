@@ -151,17 +151,17 @@ export function extractBeautyManufacturerFields(html, product = {}) {
   const brand = String(product.brand || '').toLowerCase();
   const name = String(product.name || '').toLowerCase();
   if (brand === 'eos' || id.startsWith('eos-') || name.includes('vanilla cashmere')) {
-    if (/24\\s*hours? of moisture|24[- ]hour moisture/i.test(text)) fields['property:moisture claim'] = '24-hour moisture';
-    if (/shea butter\\s*\\+\\s*shea oil/i.test(text) && /vitamin e/i.test(text) && /glycerin/i.test(text)) {
+    if (/24\s*hours? of moisture|24[- ]hour moisture/i.test(text)) fields['property:moisture claim'] = '24-hour moisture';
+    if (/shea butter\s*\+\s*shea oil/i.test(text) && /vitamin e/i.test(text) && /glycerin/i.test(text)) {
       fields['property:key ingredients'] = 'Shea butter, shea oil, vitamin E and glycerin';
     }
-    const freeFrom = text.match(/Free of:\\s*([^]*?)100% Vegan/i);
-    if (freeFrom) fields['property:free-from claims'] = freeFrom[1].replace(/[\\s​]+/g, ' ').trim();
-    if (/100% Vegan\\s*&\\s*Cruelty-Free/i.test(text)) fields['property:formula claims'] = '100% vegan and cruelty-free';
+    const freeFrom = text.match(/Free of:\s*([^]*?)100% Vegan/i);
+    if (freeFrom) fields['property:free-from claims'] = freeFrom[1].replace(/[\s​]+/g, ' ').trim();
+    if (/100% Vegan\s*&\s*Cruelty-Free/i.test(text)) fields['property:formula claims'] = '100% vegan and cruelty-free';
   }
   if (brand === 'medicube' || id.startsWith('medicube-') || name.includes('zero pore pad')) {
-    if (/70\\s*Pads?\\s*\\(1 Pack\\)/i.test(text)) fields['property:pack size'] = '70 pads';
-    if (/Fruit Complex\\s*\\(AHA\\),\\s*0\\.45% White Willow Bark\\s*\\(Natural BHA Source\\),\\s*Cypress Tree Leaf/i.test(text)) {
+    if (/70\s*Pads?\s*\(1 Pack\)/i.test(text)) fields['property:pack size'] = '70 pads';
+    if (/Fruit Complex\s*\(AHA\),\s*0\.45% White Willow Bark\s*\(Natural BHA Source\),\s*Cypress Tree Leaf/i.test(text)) {
       fields['property:key ingredients'] = 'Fruit Complex (AHA), 0.45% White Willow Bark (Natural BHA Source), Cypress Tree Leaf';
     }
     if (/Dual[- ]textured facial pads/i.test(text)) fields['property:format'] = 'Dual-textured facial pads';
