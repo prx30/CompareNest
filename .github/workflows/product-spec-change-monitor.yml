@@ -1,11 +1,16 @@
 name: Product specification change monitor
 on:
+  push:
+    paths:
+      - 'scripts/detect-product-spec-changes.mjs'
+      - 'data/headphones.json'
+      - '.github/workflows/product-spec-change-monitor.yml'
   schedule:
     - cron: '15 9 * * 1'
   workflow_dispatch:
     inputs:
       initialize_baseline:
-        description: 'Add missing products to the persistent structured-data baseline (existing snapshots are preserved)'
+        description: 'Add missing products with matched specification coverage to the baseline (existing snapshots are preserved)'
         required: false
         type: boolean
         default: false
@@ -23,7 +28,7 @@ jobs:
         env:
           INITIALIZE_BASELINE: ${{ inputs.initialize_baseline }}
         run: |
-          if [ "$INITIALIZE_BASELINE" = "true" ]; then
+          if [ "$INITIALIZE_BASELINE" = "true" ] || [ ! -f data/source-snapshots.json ]; then
             node scripts/detect-product-spec-changes.mjs --initialize-baseline
           else
             node scripts/detect-product-spec-changes.mjs
