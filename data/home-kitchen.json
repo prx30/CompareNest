@@ -72,7 +72,11 @@
         "rank": 1,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
-      }
+      },
+      "subcategory": "Insulated Tumblers",
+      "subcategorySlug": "insulated-tumblers",
+      "imageUrl": "https://au.stanley1913.com/cdn/shop/files/Web_PNG_Square-The_Quencher_H2.O_FlowState_Tumbler_30OZ_-_Peach_Whip_Gloss_-_Front.png?v=1772572549&width=600",
+      "imageSourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz"
     },
     {
       "id": "owala-freesip-24oz",
@@ -144,7 +148,11 @@
         "rank": 2,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
-      }
+      },
+      "subcategory": "Water Bottles",
+      "subcategorySlug": "water-bottles",
+      "imageUrl": "https://down-my.img.susercontent.com/file/sg-11134275-8258z-mrgswe5p8phj1e",
+      "imageSourceUrl": "https://owalalife.com/products/freesip"
     },
     {
       "id": "owala-smoothsip-slider-20oz",
@@ -216,7 +224,11 @@
         "rank": 3,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
-      }
+      },
+      "subcategory": "Travel Coffee Mugs",
+      "subcategorySlug": "travel-coffee-mugs",
+      "imageUrl": "https://owalalife.jp/cdn/shop/files/smoothship-20oz-sugar-high-5.png?v=1770171672&width=1080",
+      "imageSourceUrl": "https://owalalife.com/products/smoothsip-slider"
     },
     {
       "id": "hydrojug-traveler-40oz",
@@ -285,7 +297,11 @@
         "rank": 4,
         "observedAt": "2026-12-19",
         "sourceUrl": "https://parseshelf.com/best-sellers/home-garden/"
-      }
+      },
+      "subcategory": "Water Bottles",
+      "subcategorySlug": "water-bottles",
+      "imageUrl": "https://www.thehydrojug.com/cdn/shop/files/TRVL-Sweetpea-WPI-1_1.png?v=1769465316&width=2048",
+      "imageSourceUrl": "https://www.thehydrojug.com/products/sweet-pea-40oz-traveler"
     }
   ],
   "popularitySourceNote": "Amazon US Home & Kitchen best-seller positions observed on 19 Dec 2026 by ParseShelf. Rankings change frequently and are not a guarantee of sales volume."
