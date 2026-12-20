@@ -23,7 +23,15 @@
       "customerRating": null,
       "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
       "sourceLabel": "Sony official specifications",
-      "imageUrl": "https://t-mobile.scene7.com/is/image/Tmusprod/610214688767-frontimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off"
+      "imageUrl": "https://t-mobile.scene7.com/is/image/Tmusprod/610214688767-frontimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off",
+      "source": {
+        "publisher": "Sony",
+        "type": "manufacturer-product-or-support-page",
+        "url": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+        "verificationStatus": "source-linked-review-required",
+        "lastEditorialReview": "2026-12-20",
+        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+      }
     },
     {
       "id": "bose-qc-ultra-2",
@@ -41,7 +49,15 @@
       "customerRating": null,
       "manufacturerUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
       "sourceLabel": "Bose official specifications",
-      "imageUrl": "https://cdn.lesnumeriques.com/optim/product/77/77013/b67351c6-qc-ultra-headphones-2e-generation__1200_1200__overflow.jpg"
+      "imageUrl": "https://cdn.lesnumeriques.com/optim/product/77/77013/b67351c6-qc-ultra-headphones-2e-generation__1200_1200__overflow.jpg",
+      "source": {
+        "publisher": "Bose",
+        "type": "manufacturer-product-or-support-page",
+        "url": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+        "verificationStatus": "source-linked-review-required",
+        "lastEditorialReview": "2026-12-20",
+        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+      }
     },
     {
       "id": "sennheiser-momentum-4",
@@ -60,7 +76,15 @@
       "customerRating": null,
       "manufacturerUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
       "sourceLabel": "Sennheiser official specifications",
-      "imageUrl": "https://in.sennheiser-hearing.com/cdn/shop/files/momentum4wirelessvariantimage.webp?v=1765179175"
+      "imageUrl": "https://in.sennheiser-hearing.com/cdn/shop/files/momentum4wirelessvariantimage.webp?v=1765179175",
+      "source": {
+        "publisher": "Sennheiser",
+        "type": "manufacturer-product-or-support-page",
+        "url": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+        "verificationStatus": "source-linked-review-required",
+        "lastEditorialReview": "2026-12-20",
+        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+      }
     },
     {
       "id": "beats-studio-pro",
@@ -79,7 +103,22 @@
       "customerRating": null,
       "manufacturerUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
       "sourceLabel": "Beats official specifications",
-      "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000"
+      "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000",
+      "source": {
+        "publisher": "Beats",
+        "type": "manufacturer-product-or-support-page",
+        "url": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+        "verificationStatus": "source-linked-review-required",
+        "lastEditorialReview": "2026-12-20",
+        "note": "The link identifies the manufacturer's source; each specification still requires editorial confirmation before being described as independently verified."
+      }
     }
-  ]
+  ],
+  "verificationPolicy": {
+    "sourceCheck": "Automated weekly check confirms whether manufacturer source pages respond; it does not validate the truth or currentness of individual specifications.",
+    "reviewIntervalDays": 30,
+    "displayRule": "Show source-linked status and review date. Do not describe data as live or guaranteed accurate.",
+    "retailerData": "Not connected",
+    "customerRatings": "Not connected"
+  }
 }
