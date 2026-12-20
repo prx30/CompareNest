@@ -22,6 +22,8 @@ jobs:
         run: node --test scripts/manufacturer-prices.test.mjs
       - name: Test Canopy Amazon price connector
         run: node --test scripts/canopy-price-sync.test.mjs
+      - name: Test OpenWeb Ninja secure proxy
+        run: node --test scripts/openwebninja-worker.test.mjs
       - run: node scripts/site-check.mjs
       - name: Test specification change detector
         run: node --test scripts/detect-product-spec-changes.test.mjs
