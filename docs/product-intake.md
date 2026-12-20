@@ -8,7 +8,7 @@ When the catalogue change reaches main, GitHub Actions:
 2. Assigns a subcategory only when exactly one keyword rule in data/taxonomy.json matches. Explicit existing assignments are preserved. Unknown or ambiguous product types are flagged for review.
 3. Checks the official product page for schema.org Product image data, Open Graph image metadata, and Twitter image metadata.
 4. Writes image candidates and fetch status to data/image-review-queue.json.
-5. Opens a pull request with suggested metadata for review.
+5. Commits the validated classification and image-discovery metadata to the catalogue. The image review queue remains available for human review.
 
 ## Image reuse permission
 Finding an image is not permission to republish it. The system does not download, copy, hotlink, or publish discovered candidates automatically. It does not treat an official manufacturer URL, retailer image, or source credit as a licence.
@@ -29,4 +29,4 @@ Use approved only when evidence genuinely covers CompareNest's intended use. Oth
 Add a reviewed subcategory and narrow matching keywords to data/taxonomy.json. A product matching zero or multiple subcategories is deliberately flagged rather than guessed.
 
 ## Limitations
-Manufacturer pages may block automated requests, require JavaScript, or omit image metadata. Such products may have no candidate and appear as unavailable/no candidate. This is a free GitHub Actions workflow, not a universal image API. The pull request must be reviewed and merged; no product facts are auto-verified and no unlicensed image is auto-published.
+Manufacturer pages may block automated requests, require JavaScript, or omit image metadata. Such products may have no candidate and appear as unavailable/no candidate. This is a free GitHub Actions workflow, not a universal image API. Image candidates remain in the review queue until a person confirms reuse permission. No product facts are auto-verified and no newly discovered image is auto-published.
