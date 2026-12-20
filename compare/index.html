@@ -6,8 +6,8 @@
 <link rel="canonical" href="https://comparenest.pickbetter.workers.dev/compare/">
 <link rel="stylesheet" href="/assets/site.css">
 <title>Build a Product Comparison | CompareNest</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L42D2T3MBT">
-(function explainCatalogueDecision(){
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L42D2T3MBT"></script>
+<script>(function explainCatalogueDecision(){
  const params=new URLSearchParams(location.search),ids=(params.get('products')||'').split(',').filter(Boolean);
  if(ids.length<2)return;
  fetch('/data/headphones.json').then(r=>{if(!r.ok)throw new Error('catalogue');return r.json();}).then(data=>{
@@ -22,7 +22,7 @@
   }
  }).catch(()=>{});
 })();
-</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
+</script><script>window.dataLayer<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
 <style>
 .builder{max-width:1180px;margin:auto;padding:48px 6vw 80px}.builder-intro{max-width:760px}.builder-intro h1{font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:-.075em;line-height:1.02;color:#10283f;margin:0}.builder-intro>p:not(.eyebrow){color:#687989;line-height:1.8}.builder-notice{margin:24px 0;background:#edf4f9;border:1px solid #d6e3ec;padding:14px 17px;border-radius:8px;color:#536a7d;font-size:.78rem}.builder-controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.builder-btn{border:0;border-radius:7px;background:#1769aa;color:white;padding:11px 16px;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}.builder-btn.secondary{background:white;color:#1769aa;border:1px solid #cbdbe6}.builder-btn:disabled{opacity:.45;cursor:not-allowed}.builder-table-wrap{overflow-x:auto;border:1px solid #dfe7ed;border-radius:10px;background:#fff}.builder-table{width:100%;border-collapse:collapse;min-width:650px}.builder-table th,.builder-table td{border-bottom:1px solid #e7edf1;padding:12px;text-align:left;vertical-align:middle}.builder-table thead th{background:#f1f5f8;color:#30485d;font-size:.76rem}.builder-table th:first-child{width:190px}.builder-table input{width:100%;min-width:110px;border:1px solid #d8e2e9;border-radius:5px;padding:9px;font:inherit;font-size:.77rem;color:#20384d;background:#fff}.builder-table .criterion-input{min-width:140px}.builder-table .remove-cell{width:40px;text-align:center}.remove-row{border:0;background:transparent;color:#8b99a5;font-size:1.15rem;cursor:pointer}.builder-help{font-size:.72rem;color:#748391;margin-top:13px}.builder-empty{padding:26px;text-align:center;color:#738291}.builder-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}.builder-bottom p{font-size:.75rem;color:#71808e;margin:0}.builder-tools{display:flex;gap:9px;flex-wrap:wrap}.builder-btn.print{background:#10283f}@media(max-width:650px){.builder{padding:32px 5vw 60px}.builder-table th:first-child{width:150px}.builder-table th,.builder-table td{padding:8px}}
 
@@ -86,7 +86,7 @@
   sources.hidden=false;sources.replaceChildren();const strong=document.createElement('strong');strong.textContent='Catalogue sources and data status';sources.append(strong);
   const list=document.createElement('ul');list.style.margin='8px 0 0';list.style.paddingLeft='20px';
   products.forEach(product=>{const li=document.createElement('li'),a=document.createElement('a');a.href=product.manufacturerUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent=product.brand+' '+product.name+' — '+product.sourceLabel;li.append(a);list.append(li);});
-  sources.append(list);const note=document.createElement('p');note.style.margin='8px 0 0';note.textContent='Specifications last checked '+catalogue.lastChecked+'. Prices and customer ratings are not currently supplied. You can edit any cell before copying or printing.';sources.append(note);
+  sources.append(list);const note=document.createElement('p');note.style.margin='8px 0 0';note.textContent='Editorial review date recorded: '+catalogue.lastChecked+'. Source links are provided, but individual specifications require editorial re-check; automated link checks do not validate factual accuracy. Prices and customer ratings are not connected. You can edit any cell before copying or printing.';sources.append(note);
   status.textContent=products.length+' catalogue products loaded · '+keys.length+' comparison rows';
   if(typeof gtag==='function')gtag('event','catalogue_comparison_loaded',{product_count:products.length});
  }catch(error){status.textContent='Could not load selected catalogue products. Please return to the headphone catalogue and try again, or use the manual comparison below.';}
