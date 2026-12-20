@@ -22,7 +22,8 @@
       "price": null,
       "customerRating": null,
       "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
-      "sourceLabel": "Sony official specifications"
+      "sourceLabel": "Sony official specifications",
+      "imageUrl": "https://store.sony.tw/resource/file/product_files/WH-1000XM6/02_502da2219.jpg"
     },
     {
       "id": "bose-qc-ultra-2",
@@ -39,7 +40,8 @@
       "price": null,
       "customerRating": null,
       "manufacturerUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
-      "sourceLabel": "Bose official specifications"
+      "sourceLabel": "Bose official specifications",
+      "imageUrl": "https://cdn.lesnumeriques.com/optim/product/77/77013/b67351c6-qc-ultra-headphones-2e-generation__1200_1200__overflow.jpg"
     },
     {
       "id": "sennheiser-momentum-4",
@@ -57,7 +59,8 @@
       "price": null,
       "customerRating": null,
       "manufacturerUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
-      "sourceLabel": "Sennheiser official specifications"
+      "sourceLabel": "Sennheiser official specifications",
+      "imageUrl": "https://global.sennheiser-hearing.com/cdn/shop/products/M4W_Black_ATF_Main_Image.jpg?v=1738141399"
     },
     {
       "id": "beats-studio-pro",
@@ -75,7 +78,8 @@
       "price": null,
       "customerRating": null,
       "manufacturerUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
-      "sourceLabel": "Beats official specifications"
+      "sourceLabel": "Beats official specifications",
+      "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000"
     }
   ]
 }
