@@ -313,6 +313,11 @@ export function extractShopifyProductFields(product) {
       if (value) fields['variant:' + normalizeLabel(label)] = clean(value);
     });
   }
+  // Shopify's body_html is considered only through explicitly labelled
+  // specification/ingredient sections and marked technical tables.
+  for (const source of [extractManufacturerSectionFields(product.body_html || ''), extractSpecificationTableFields(product.body_html || '')]) {
+    for (const [key, value] of Object.entries(source)) if (!(key in fields)) fields[key] = value;
+  }
   return fields;
 }
 
