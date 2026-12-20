@@ -1,0 +1,81 @@
+{
+  "category": "Headphones",
+  "market": "United States",
+  "currency": "USD",
+  "lastChecked": "2026-12-20",
+  "note": "Manufacturer-published specifications only. Prices, stock, customer ratings and independent test scores are not included unless separately sourced.",
+  "products": [
+    {
+      "id": "sony-wh1000xm6",
+      "brand": "Sony",
+      "name": "WH-1000XM6",
+      "description": "Wireless noise-cancelling over-ear headphones.",
+      "specs": {
+        "Battery life (ANC on)": "Up to 30 hours",
+        "Battery life (ANC off)": "Up to 40 hours",
+        "Weight": "Approx. 254 g",
+        "Bluetooth": "5.3",
+        "Noise cancellation": "Yes",
+        "Multipoint": "Yes",
+        "Wired connection": "Stereo mini jack"
+      },
+      "price": null,
+      "customerRating": null,
+      "manufacturerUrl": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+      "sourceLabel": "Sony official specifications"
+    },
+    {
+      "id": "bose-qc-ultra-2",
+      "brand": "Bose",
+      "name": "QuietComfort Ultra Headphones (2nd Gen)",
+      "description": "Wireless headphones with Bose noise cancellation and Immersive Audio.",
+      "specs": {
+        "Battery life": "Up to 30 hours",
+        "Bluetooth": "5.4",
+        "Noise cancellation": "Yes",
+        "Wired connection": "3.5 mm to 2.5 mm audio cable",
+        "Charging": "USB-C"
+      },
+      "price": null,
+      "customerRating": null,
+      "manufacturerUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+      "sourceLabel": "Bose official specifications"
+    },
+    {
+      "id": "sennheiser-momentum-4",
+      "brand": "Sennheiser",
+      "name": "MOMENTUM 4 Wireless",
+      "description": "Wireless over-ear headphones with adaptive active noise cancellation.",
+      "specs": {
+        "Battery life (ANC on)": "Up to 60 hours",
+        "Bluetooth": "5.2",
+        "Driver size": "42 mm",
+        "Noise cancellation": "Hybrid Adaptive ANC",
+        "Codecs": "SBC, AAC, aptX, aptX Adaptive",
+        "Charging": "USB-C"
+      },
+      "price": null,
+      "customerRating": null,
+      "manufacturerUrl": "https://in.sennheiser-hearing.com/products/momentum-4-wireless",
+      "sourceLabel": "Sennheiser official specifications"
+    },
+    {
+      "id": "beats-studio-pro",
+      "brand": "Beats",
+      "name": "Studio Pro",
+      "description": "Wireless over-ear headphones with ANC, Transparency mode and USB-C audio.",
+      "specs": {
+        "Battery life (ANC on)": "Up to 24 hours",
+        "Battery life (ANC off)": "Up to 40 hours",
+        "Weight": "260 g",
+        "Bluetooth": "5.3",
+        "Noise cancellation": "Yes",
+        "Wired connection": "3.5 mm analogue input and USB-C audio"
+      },
+      "price": null,
+      "customerRating": null,
+      "manufacturerUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "sourceLabel": "Beats official specifications"
+    }
+  ]
+}
