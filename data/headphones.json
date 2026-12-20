@@ -68,6 +68,12 @@
           "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
           "checkedAt": "2026-12-20",
           "note": "Sony lists a stereo mini jack input."
+        },
+        "Noise cancellation": {
+          "status": "not-verified",
+          "sourceUrl": "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+          "checkedAt": "2026-12-20",
+          "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
       }
     },
@@ -120,6 +126,12 @@
           "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
           "checkedAt": "2026-12-20",
           "note": "Bose lists one USB Type-C input."
+        },
+        "Noise cancellation": {
+          "status": "not-verified",
+          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "checkedAt": "2026-12-20",
+          "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
       }
     },
@@ -244,6 +256,12 @@
           "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
           "checkedAt": "2026-12-20",
           "note": "Beats lists a 3.5 mm analog input and USB-C audio."
+        },
+        "Bluetooth": {
+          "status": "not-verified",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+          "checkedAt": "2026-12-20",
+          "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
       }
     }
