@@ -91,6 +91,32 @@ async function loadAllProducts() {
   return collectCatalogueProducts(documents);
 }
 
+function normalizeLabel(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function normalizeValue(value) {
+  return String(value ?? '').toLowerCase().replace(/\\s+/g, ' ').trim();
+}
+
+export function compareCatalogueSpecs(product, fields) {
+  const sourceValues = new Map();
+  for (const [key, value] of Object.entries(fields || {})) {
+    const label = key.startsWith('property:') ? key.slice(9) : key;
+    sourceValues.set(normalizeLabel(label), value);
+  }
+  const differences = [];
+  const unmatched = [];
+  for (const [spec, savedValue] of Object.entries(product.specs || {})) {
+    const sourceValue = sourceValues.get(normalizeLabel(spec));
+    if (sourceValue == null) { unmatched.push(spec); continue; }
+    if (normalizeValue(savedValue) !== normalizeValue(sourceValue)) {
+      differences.push({ field: spec, savedValue: String(savedValue), manufacturerValue: String(sourceValue) });
+    }
+  }
+  return { differences, unmatched, matched: Object.keys(product.specs || {}).length - unmatched.length };
+}
+
 function sourceUrlFor(product) {
   return product.source?.url || product.manufacturerUrl || product.sourceUrl || product.source_urls?.[0] || null;
 }
@@ -130,6 +156,14 @@ async function main() {
   }
   const snapshots = await Promise.all(products.map(fetchSnapshot));
   const failed = snapshots.filter(item => item.error);
+  const catalogueChecks = snapshots.map((snapshot, index) => ({
+    snapshot,
+    result: snapshot.error ? { differences: [], unmatched: Object.keys(products[index].specs || {}), matched: 0 } : compareCatalogueSpecs(products[index], snapshot.fields)
+  }));
+  const catalogueDifferences = catalogueChecks.flatMap(({ snapshot, result }) =>
+    result.differences.map(item => ({ category: snapshot.category, product: snapshot.name, ...item, sourceUrl: snapshot.sourceUrl })));
+  const catalogueCoverageGaps = catalogueChecks.flatMap(({ snapshot, result }) =>
+    result.unmatched.map(field => ({ category: snapshot.category, product: snapshot.name, field, sourceUrl: snapshot.sourceUrl })));
   let baseline = { formatVersion: 2, note: 'Official-source Product JSON-LD snapshots only. This baseline detects candidate differences; it does not verify claims or update catalogue values.', products: {} };
 
   if (initialize) {
@@ -180,7 +214,17 @@ async function main() {
     'Products with baseline: ' + (snapshots.length - newProducts.length),
     'New products awaiting baseline review: ' + newProducts.length,
     'Source/extraction issues: ' + failed.length,
-    'Candidate field differences: ' + changes.length, '',
+    'Source snapshot differences: ' + changes.length,
+    'Saved catalogue specs differing from manufacturer data: ' + catalogueDifferences.length,
+    'Saved specs without a matching structured source field: ' + catalogueCoverageGaps.length, '',
+    '## Saved catalogue vs current manufacturer source',
+    ...(catalogueDifferences.length ? [
+      '| Category | Product | Specification | Saved value | Manufacturer value |',
+      '|---|---|---|---|---|',
+      ...catalogueDifferences.map(c => '| ' + c.category + ' | ' + c.product + ' | ' + c.field + ' | ' + c.savedValue + ' | ' + c.manufacturerValue + ' |')
+    ] : ['No matched-field differences detected. This does not mean all specifications were checked.']), '',
+    '## Specifications without structured-source coverage',
+    ...(catalogueCoverageGaps.length ? catalogueCoverageGaps.map(c => '- ' + c.category + ' / ' + c.product + ' / ' + c.field) : ['None']), '',
     ...markdownTable(changes), '',
     '## New products requiring baseline review',
     ...(newProducts.length ? newProducts.map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + ')') : ['None']), '',
