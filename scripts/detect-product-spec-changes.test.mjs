@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
 import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields } from './detect-product-spec-changes.mjs';
 
@@ -397,4 +398,20 @@ test('extracts Owala capacity-specific dimensions and labelled product features'
   assert.equal(fields['property:lid'], 'Leak-proof lid');
   assert.equal(fields['property:care'], 'Dishwasher-safe lid and hand-washable cup');
   assert.equal(fields['property:features'], 'Cup holder friendly');
+});
+
+test('merges only new pending-review source baselines and preserves existing snapshots', () => {
+  const existing = { formatVersion: 2, products: { old: { fields: { 'property:weight': '10 g' } } } };
+  const incoming = { formatVersion: 2, products: {
+    old: { fields: { 'property:weight': '11 g' } },
+    fresh: { baselineStatus: 'pending-human-review', fields: { 'property:capacity': '24 oz' } },
+    unsupported: { baselineStatus: 'pending-human-review', fields: { name: 'No spec fields' } },
+    failed: { baselineStatus: 'pending-human-review', error: 'HTTP 403', fields: {} }
+  } };
+  const result = mergeSourceSnapshotDocuments(existing, incoming);
+  assert.deepEqual(result.added, ['fresh']);
+  assert.equal(result.document.products.old.fields['property:weight'], '10 g');
+  assert.equal(result.document.products.fresh.fields['property:capacity'], '24 oz');
+  assert.equal(result.document.products.unsupported, undefined);
+  assert.equal(result.document.products.failed, undefined);
 });
