@@ -38,12 +38,40 @@ function collectProductNodes(value, fields) {
   for (const [key, child] of Object.entries(value)) if (typeof child === 'object') collectProductNodes(child, fields);
 }
 
+function decodeHtml(value) {
+  return String(value || '').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"').replace(/&#39;/gi, "'").replace(/&lt;/gi, '<').replace(/&gt;/gi, '>');
+}
+
+function extractMicrodataFields(html) {
+  const fields = {};
+  const productScope = /itemscope[^>]*itemtype=["'][^"']*schema\.org\/(?:Product|IndividualProduct|ProductModel)/i.test(html);
+  if (!productScope) return fields;
+  const tags = /<([a-z][a-z0-9:-]*)\b([^>]*\bitemprop=["']([^"']+)["'][^>]*)>([\s\S]*?)<\/\1\s*>|<([a-z][a-z0-9:-]*)\b([^>]*\bitemprop=["']([^"']+)["'][^>]*)\/?\s*>/gi;
+  for (const match of html.matchAll(tags)) {
+    const tag = match[1] || match[5];
+    const attrs = match[2] || match[6] || '';
+    const prop = (match[3] || match[7] || '').trim();
+    const raw = attrs.match(/\b(?:content|value|datetime)=["']([^"']*)["']/i)?.[1]
+      || (match[4] ? match[4].replace(/<[^>]+>/g, ' ') : '');
+    const value = decodeHtml(raw).replace(/\s+/g, ' ').trim();
+    if (!prop || !value) continue;
+    if (['name', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14', 'color', 'category', 'material', 'weight', 'brand', 'manufacturer'].includes(prop.toLowerCase())) {
+      fields[prop.toLowerCase()] = value;
+    }
+  }
+  return fields;
+}
+
 export function extractStructuredProductFields(html) {
   const fields = {};
   const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   for (const match of blocks) {
     try { collectProductNodes(JSON.parse(match[1].trim()), fields); }
     catch { /* Invalid JSON-LD is ignored; never guess from page text. */ }
+  }
+  for (const [key, value] of Object.entries(extractMicrodataFields(html))) {
+    if (!(key in fields)) fields[key] = value;
   }
   return fields;
 }
