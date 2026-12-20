@@ -1,4 +1,5 @@
 (function(){
+try{localStorage.removeItem("comparenest.shopping-location.v1")}catch{}
 const URL_API="https://comparenest-api.pickbetter.workers.dev/api/offers",MAX_AGE=8*86400000;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>{const d=new Date(v);return Number.isFinite(d.valueOf())?new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(d)+" UTC":"Date unavailable"};
