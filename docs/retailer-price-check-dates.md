@@ -18,3 +18,13 @@ The site is prepared to consume normalized offers from `data/retailer-offers.jso
 ## Current limitations
 
 No retailer API/feed is connected. No current Amazon, eBay, Walmart or other retailer prices are available. The daily automatic price-fetch job is therefore not enabled; enabling a schedule without an authorized provider would create false confidence rather than fresh prices. Cloudflare currently has no durable offer database binding, so this phase uses the existing checked-in JSON offer store as the static-site data source.
+
+
+## Shopper ZIP-code context
+
+CompareNest also offers an optional shopper ZIP preference. The ZIP is stored in the visitor's browser. It is not automatically attached to a retailer offer and does not cause a price lookup.
+
+- To claim an offer was checked for a ZIP, the individual offer must include `location.zipCode` (or legacy `zipCode`) matching the visitor's saved ZIP.
+- If the ZIP does not match or is absent, the UI explicitly says the price is not verified for the visitor's ZIP.
+- A ZIP preference must never be treated as proof of local availability, shipping cost, taxes, or a location-specific price.
+- See [shopper location preferences](shopper-location.md) for consent, privacy, and implementation details.
