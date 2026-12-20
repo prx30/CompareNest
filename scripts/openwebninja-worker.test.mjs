@@ -2,39 +2,36 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "./openwebninja-worker.mjs";
 
-const env = { OPENWEBNINJA_API_KEY_NEW: "test-secret" };
-
-test("health endpoint never reveals the API key", async () => {
-  const response = await worker.fetch(new Request("https://api.example/health"), env);
+test("health endpoint reports that visitor search is disabled", async () => {
+  const response = await worker.fetch(new Request("https://api.example/health"));
   const body = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(body.configured, true);
-  assert.equal(JSON.stringify(body).includes("test-secret"), false);
+  assert.equal(body.enabled, false);
+  assert.equal(body.mode, "manual-price-listing");
 });
 
-test("search requires a configured key", async () => {
-  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones"), {});
-  assert.equal(response.status, 503);
+test("search endpoint is disabled and cannot spend provider quota", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones"));
+  const body = await response.json();
+  assert.equal(response.status, 410);
+  assert.match(body.error, /disabled/i);
 });
 
-test("search rejects short queries", async () => {
-  const response = await worker.fetch(new Request("https://api.example/api/search?query=tv"), env);
-  assert.equal(response.status, 400);
+test("search endpoint remains blocked regardless of whether a key is present", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones"), {
+    OPENWEBNINJA_API_KEY_NEW: "test-secret"
+  });
+  assert.equal(response.status, 410);
 });
 
 test("search rejects non-US origins", async () => {
   const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones", {
     headers: { Origin: "https://evil.example" }
-  }), env);
+  }));
   assert.equal(response.status, 403);
 });
 
-test("search rejects unsupported pages", async () => {
-  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones&page=4"), env);
-  assert.equal(response.status, 400);
-});
-
 test("unknown paths are not exposed", async () => {
-  const response = await worker.fetch(new Request("https://api.example/admin"), env);
+  const response = await worker.fetch(new Request("https://api.example/admin"));
   assert.equal(response.status, 404);
 });
