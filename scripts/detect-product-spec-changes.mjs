@@ -135,6 +135,31 @@ export function extractProductDescriptionFields(description) {
   return fields;
 }
 
+// Apple Support publishes Beats playback data in a product-specific table.
+// Match the exact product row and preserve ANC-on/off conditions separately.
+export function extractAppleSupportBatteryFields(html, productName) {
+  const fields = {};
+  const wanted = String(productName || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (!wanted) return fields;
+  for (const table of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
+    for (const row of table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const cells = [...row[1].matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/gi)].map(match => htmlText(match[1]));
+      if (cells.length < 2) continue;
+      const productCell = cells[0].toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if (!productCell.includes(wanted) && !wanted.includes(productCell)) continue;
+      const details = cells.slice(1).join(' ');
+      const ancOn = details.match(/up to\s+(\d+(?:\.\d+)?)\s*hours?\s+of playback/i);
+      const ancOff = details.match(/up to\s+(\d+(?:\.\d+)?)\s*hours?\s+when you turn off active noise cancellation/i);
+      const charge = details.match(/after a\s+(\d+(?:\.\d+)?)\s*-\s*hour charge/i);
+      if (ancOn) fields['property:battery life (anc on)'] = 'Up to ' + ancOn[1] + ' hours';
+      if (ancOff) fields['property:battery life (anc off)'] = 'Up to ' + ancOff[1] + ' hours';
+      if (charge) fields['property:battery charge time'] = charge[1] + ' hours';
+      if (Object.keys(fields).length) return fields;
+    }
+  }
+  return fields;
+}
+
 // Extracts key/value fields from manufacturer-labelled sections and Sony's
 // explicit spec-section-item markup. Unlabelled page text is never interpreted.
 export function extractManufacturerSectionFields(html) {
@@ -449,6 +474,11 @@ export async function fetchSnapshot(product) {
       if (Object.keys(tableFields).length) {
         for (const [key, value] of Object.entries(tableFields)) if (!(key in fields)) fields[key] = value;
         adapters.push('manufacturer-specification-table');
+      }
+      const appleFields = extractAppleSupportBatteryFields(html, [product.brand, product.name].filter(Boolean).join(' '));
+      if (Object.keys(appleFields).length) {
+        for (const [key, value] of Object.entries(appleFields)) if (!(key in fields)) fields[key] = value;
+        adapters.push('apple-support-battery-table');
       }
       if (adapters.length) adapter = adapters.join('+');
     } catch (error) { pageError = error; }
