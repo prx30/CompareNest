@@ -219,6 +219,73 @@
         "property:main ingredients": "Low-Molecular Weight Collagen Peptide, Galactomyces, Oligo Hyaluronic Acid, Niacinamide"
       },
       "baselineStatus": "pending-human-review"
+    },
+    "google-fitbit-air": {
+      "id": "google-fitbit-air",
+      "name": "Fitbit Air",
+      "category": "Fitness",
+      "catalogueFile": "data/fitness.json",
+      "sourceUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+      "checkedAt": "2026-12-20T09:05:01.775Z",
+      "adapter": "schema.org+google-fitbit-air-tech-specs",
+      "fields": {
+        "name": "Google Fitbit Air",
+        "property:battery life": "Up to 7 days",
+        "property:connectivity": "Bluetooth 5.0",
+        "property:water resistance": "Up to 50 m",
+        "property:dimensions": "34.9 × 17 × 8.3 mm (without band)",
+        "property:weight": "5.2 g without band; 12 g with band",
+        "property:sensors": "Optical heart-rate monitor, accelerometer, gyroscope and SpO₂ sensors"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "stanley-quencher-h2o-30oz": {
+      "id": "stanley-quencher-h2o-30oz",
+      "name": "Quencher H2.0 FlowState Tumbler (30 oz)",
+      "category": "Home & Kitchen",
+      "catalogueFile": "data/home-kitchen.json",
+      "sourceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+      "checkedAt": "2026-12-20T09:05:01.327Z",
+      "adapter": "schema.org+manufacturer-labelled-sections+home-kitchen-manufacturer-product-details",
+      "fields": {
+        "name": "The Quencher® H2.0 Flowstate™ Tumbler | 30 OZ",
+        "brand": "Stanley 1913",
+        "sku": "100000150659",
+        "gtin": "041604526602",
+        "color": "Pale Tide",
+        "property:car cup holder compatible (base diameter": "3.15 inches)",
+        "property:capacity": "30 oz",
+        "property:cold retention": "Up to 9 hours",
+        "property:iced retention": "Up to 40 hours",
+        "property:material": "90% recycled 18/8 stainless steel",
+        "property:weight": "1.18 lb",
+        "property:dimensions": "3.54 × 5.43 × 11.02 in"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "hydrojug-traveler-40oz": {
+      "id": "hydrojug-traveler-40oz",
+      "name": "Traveler (40 oz)",
+      "category": "Home & Kitchen",
+      "catalogueFile": "data/home-kitchen.json",
+      "sourceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+      "checkedAt": "2026-12-20T09:05:01.369Z",
+      "adapter": "schema.org+owala-product-details+home-kitchen-manufacturer-product-details",
+      "fields": {
+        "name": "Black - Traveler 40oz",
+        "sku": "CUPBLCKSTDCUP1",
+        "gtin": "810084159057",
+        "category": "Traveler (40oz)",
+        "brand": "HydroJug",
+        "property:lid": "Leak-proof lid",
+        "property:capacity": "40 oz",
+        "property:dimensions": "3.9 × 6 × 9.84 in",
+        "property:weight": "20 oz",
+        "property:material": "18/8 stainless steel",
+        "property:insulation": "Triple-wall vacuum insulated",
+        "property:temperature retention": "Cold up to 24 hours; hot up to 6 hours"
+      },
+      "baselineStatus": "pending-human-review"
     }
   }
 }
