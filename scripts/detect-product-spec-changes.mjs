@@ -23,10 +23,15 @@ function addProductNode(node, fields) {
     const value = typeof node[key] === 'object' && node[key].name ? node[key].name : clean(node[key]);
     if (value) fields[key] = value;
   }
-  for (const item of (Array.isArray(node.additionalProperty) ? node.additionalProperty : node.additionalProperty ? [node.additionalProperty] : [])) {
-    const name = clean(item.name || item.propertyID);
-    const value = clean(item.value ?? item.valueReference);
-    if (name && value) fields['property:' + name.toLowerCase()] = value;
+  // Schema.org recommends Product.specification for strict retail specs;
+  // additionalProperty remains supported for older manufacturer feeds.
+  for (const collection of [node.specification, node.additionalProperty]) {
+    const items = Array.isArray(collection) ? collection : collection ? [collection] : [];
+    for (const item of items) {
+      const name = clean(item.name || item.propertyID);
+      const value = clean(item.value ?? item.valueReference);
+      if (name && value) fields['property:' + name.toLowerCase()] = value;
+    }
   }
   for (const [key, value] of Object.entries(extractProductDescriptionFields(node.description))) {
     if (!(key in fields)) fields[key] = value;
@@ -458,12 +463,24 @@ export const CATEGORY_SPEC_ALIASES = {
     dimensions: ['product dimensions', 'item dimensions'],
     weight: ['product weight', 'item weight', 'net weight'],
     wattage: ['power', 'rated power', 'power consumption'],
-    material: ['body material', 'construction material']
+    material: ['body material', 'construction material'],
+    coldretention: ['cold retention', 'cold temperature retention'],
+    icedretention: ['ice retention', 'iced retention'],
+    insulation: ['insulation type', 'vacuum insulation', 'thermal insulation'],
+    lid: ['lid type', 'lid design'],
+    care: ['care instructions', 'cleaning instructions'],
+    features: ['special features', 'product features'],
+    temperatureretention: ['temperature retention', 'temperature keeping']
   },
   beauty: {
-    ingredients: ['ingredient list', 'inci ingredients', 'key ingredients'],
+    ingredients: ['ingredient list', 'inci ingredients', 'key ingredients', 'active ingredients'],
+    keyingredients: ['ingredients', 'ingredient list', 'inci ingredients', 'active ingredients'],
+    mainingredients: ['ingredients', 'ingredient list', 'inci ingredients', 'active ingredients'],
     volume: ['net volume', 'product volume', 'net contents'],
     weight: ['net weight', 'product weight'],
+    packsize: ['pack size', 'package size', 'number of pads', 'count'],
+    format: ['product form', 'product format'],
+    wearTime: ['wear time', 'application time'],
     spf: ['sun protection factor']
   },
   fitness: {
@@ -471,7 +488,13 @@ export const CATEGORY_SPEC_ALIASES = {
     dimensions: ['product dimensions', 'item dimensions'],
     batterycapacity: ['battery capacity'],
     batterylife: ['battery life', 'runtime', 'run time'],
-    waterresistance: ['water resistance rating', 'ingress protection']
+    waterresistance: ['water resistance rating', 'ingress protection'],
+    casesize: ['case diameter', 'watch case size'],
+    casematerial: ['case material', 'case construction'],
+    displaypeakbrightness: ['peak brightness', 'maximum brightness'],
+    storage: ['internal storage', 'storage capacity'],
+    sensors: ['sensor suite', 'available sensors'],
+    navigation: ['mapping', 'maps', 'navigation features']
   }
 };
 
