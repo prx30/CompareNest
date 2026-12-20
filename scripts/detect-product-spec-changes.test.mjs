@@ -205,6 +205,20 @@ test('extracts labelled specification list entries from a Product Specifications
   assert.equal(fields['property:material'], 'BPA-free copolyester');
 });
 
+test('ignores harmless case and trademark changes in source snapshots and codec labels', () => {
+  const snapshots = compareSourceSnapshots(
+    { fields: { name: 'Momentum 4 Wireless - Copper', 'property:codecs': 'SBC, AAC, aptX™, aptX adaptive™' } },
+    { name: 'Momentum 4 Wireless', fields: { name: 'MOMENTUM 4 Wireless - Copper', 'property:codecs': 'SBC, AAC, aptX, aptX adaptive' } }
+  );
+  assert.deepEqual(snapshots.changes, []);
+  assert.deepEqual(snapshots.newFields, []);
+  const catalogue = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { Codecs: 'SBC, AAC, aptX, aptX Adaptive' } },
+    { 'property:codecs': 'SBC, AAC, aptX™, aptX adaptive™' }
+  );
+  assert.deepEqual(catalogue.differences, []);
+});
+
 test('reports newly observed source fields separately without treating them as changes', () => {
   const result = compareSourceSnapshots(
     { fields: { name: 'Example', weight: '254 g', bluetooth: '5.3', color: 'Black' } },
