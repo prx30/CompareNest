@@ -1,32 +1,18 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fetchSnapshot } from './detect-product-spec-changes.mjs';
+import { fetchSnapshot, compareCatalogueSpecs } from './detect-product-spec-changes.mjs';
 
-const sources = [
-  {
-    id: 'smoke-headphones-sony-wh1000xm6',
-    category: 'Electronics',
-    name: 'Sony WH-1000XM6',
-    url: 'https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications'
-  },
-  {
-    id: 'smoke-headphones-bose-qc-ultra-2',
-    category: 'Electronics',
-    name: 'Bose QuietComfort Ultra Headphones (2nd Gen)',
-    url: 'https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html'
-  },
-  {
-    id: 'smoke-headphones-beats-studio-pro',
-    category: 'Electronics',
-    name: 'Beats Studio Pro',
-    url: 'https://www.beatsbydre.com/headphones/studio-pro-wireless'
-  },
-  {
-    id: 'smoke-headphones-sennheiser-momentum-4',
-    category: 'Electronics',
-    name: 'Sennheiser MOMENTUM 4 Wireless',
-    url: 'https://in.sennheiser-hearing.com/products/momentum-4-wireless'
-  },
+const catalogue = JSON.parse(await fs.readFile('data/headphones.json', 'utf8'));
+const catalogueSources = catalogue.products.map(product => ({
+  id: product.id,
+  category: catalogue.category,
+  name: [product.brand, product.name].filter(Boolean).join(' '),
+  url: product.source?.url || product.manufacturerUrl || product.sourceUrl,
+  specs: product.specs,
+  catalogueProduct: true
+}));
+
+const additionalSources = [
   {
     id: 'smoke-home-vitamix-5200',
     category: 'Home & Kitchen',
@@ -52,12 +38,13 @@ const sources = [
     url: 'https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-GB/GUID-4DC43516-617D-462D-A436-D840D5A9D5A6.html'
   }
 ];
-
+const sources = [...catalogueSources, ...additionalSources];
 const results = await Promise.all(sources.map(source => fetchSnapshot({
   id: source.id,
   category: source.category,
   name: source.name,
-  source: { url: source.url }
+  source: { url: source.url },
+  specs: source.specs
 })));
 
 const lines = [
@@ -65,7 +52,7 @@ const lines = [
   '',
   'Live, read-only checks of official manufacturer pages. This checks source accessibility and structured extraction only; it does not verify catalogue claims, change product data, or create a baseline.',
   '',
-  '| Category | Source | Result | Adapter | Fields extracted |',
+  '| Category | Source | Result / saved-spec coverage | Adapter | Fields extracted |',
   '|---|---|---|---|---|'
 ];
 for (let i = 0; i < sources.length; i++) {
@@ -73,10 +60,12 @@ for (let i = 0; i < sources.length; i++) {
   const result = results[i];
   const identityFields = new Set(['name', 'brand', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14', 'color', 'category', 'manufacturer']);
   const specificationFields = Object.keys(result.fields || {}).filter(key => !identityFields.has(key));
+  const coverage = source.specs ? compareCatalogueSpecs({ category: source.category, specs: source.specs }, result.fields) : null;
   const status = result.error ? 'NEEDS ADAPTER / SOURCE CHECK' : specificationFields.length ? 'SPEC FIELDS EXTRACTED' : 'IDENTITY ONLY / NEEDS SPEC ADAPTER';
+  const coverageLabel = coverage ? `; saved-spec matches ${coverage.matched}/${Object.keys(source.specs).length}` : '';
   const adapter = result.adapter || '—';
   const fields = Object.keys(result.fields || {});
-  lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
+  lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status}${coverageLabel} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
   if (source.category === 'Beauty') {
     try {
       const response = await fetch(source.url, { headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
