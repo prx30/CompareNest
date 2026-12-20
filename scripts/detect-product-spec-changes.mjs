@@ -144,6 +144,19 @@ export function extractSennheiserSpecificationFields(html) {
   return fields;
 }
 
+export function extractGarminForerunner970Fields(html, product = {}) {
+  const fields = {};
+  const text = htmlText(html);
+  const id = String(product.id || '').toLowerCase();
+  if (!id.includes('forerunner-970') && !/Forerunner[®\s]*970/i.test(text)) return fields;
+  const smartwatch = /Smartwatch mode with activity tracking[^|]*\|\s*Up to 15 d\.?/i.test(text);
+  const gps = /GPS Only GNSS mode\s*\|\s*Up to 26 hr\.?/i.test(text);
+  if (smartwatch && gps) fields['property:battery life'] = 'Up to 15 days smartwatch mode; up to 26 hours GPS mode';
+  if (/Water rating\s*\|\s*Swim,\s*5 ATM/i.test(text)) fields['property:water rating'] = 'Swim, 5 ATM';
+  if (/Media storage\s*\|\s*Up to 32 GB/i.test(text)) fields['property:media storage'] = 'Up to 32 GB';
+  return fields;
+}
+
 export function extractGoogleFitbitAirSpecs(html) {
   const fields = {};
   const text = htmlText(html);
@@ -757,6 +770,9 @@ export async function fetchSnapshot(product) {
         const fitbitFields = extractGoogleFitbitAirSpecs(html);
         for (const [key, value] of Object.entries(fitbitFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(fitbitFields).length) adapters.push('google-fitbit-air-tech-specs');
+        const garminFields = extractGarminForerunner970Fields(html, product);
+        for (const [key, value] of Object.entries(garminFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(garminFields).length) adapters.push('garmin-forerunner-970-manual');
         const sennheiserFields = extractSennheiserSpecificationFields(html);
         for (const [key, value] of Object.entries(sennheiserFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(sennheiserFields).length) adapters.push('sennheiser-specification-divs');
