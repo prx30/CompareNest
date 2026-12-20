@@ -789,6 +789,8 @@ async function main() {
     ] : ['No matched-field differences detected. This does not mean all specifications were checked.']), '',
     '## Specifications without structured-source coverage',
     ...(catalogueCoverageGaps.length ? catalogueCoverageGaps.map(c => '- ' + c.category + ' / ' + c.product + ' / ' + c.field) : ['None']), '',
+    '## Fields exposed by each official source adapter',
+    ...snapshots.map(item => '- ' + item.category + ' / ' + item.name + ': ' + (item.error ? 'No fields — ' + item.error : Object.keys(item.fields || {}).join(', ') || 'No specification fields extracted')), '',
     ...markdownTable(changes), '',
     '## Newly observed structured fields (not automatically added to baseline)',
     ...(newFields.length ? newFields.map(item => '- ' + item.category + ' / ' + item.product + ' / ' + item.field + ': ' + item.newValue + ' — ' + item.reviewNote) : ['None']), '',
