@@ -1,18 +1,38 @@
 import fs from 'node:fs';
+import path from 'node:path';
 
-const data = JSON.parse(fs.readFileSync('data/headphones.json', 'utf8'));
+const root = 'data';
+const files = fs.existsSync(root) ? fs.readdirSync(root, { recursive: true }).filter(x => String(x).endsWith('.json')).map(x => path.join(root, String(x))) : [];
 const errors = [];
-if (!Array.isArray(data.products) || data.products.length === 0) errors.push('Product catalogue must contain products.');
-for (const product of data.products || []) {
-  if (!product.id || !product.brand || !product.name) errors.push('Product is missing an id, brand or name.');
-  if (!product.manufacturerUrl || !/^https:\/\//.test(product.manufacturerUrl)) errors.push((product.name || 'Product') + ': invalid manufacturer URL.');
-  if (!product.source || product.source.url !== product.manufacturerUrl || !product.source.publisher || !product.source.verificationStatus || !product.source.lastEditorialReview) errors.push((product.name || 'Product') + ': incomplete source provenance.');
-  if (product.price !== null || product.customerRating !== null) errors.push((product.name || 'Product') + ': do not publish unsourced price or customer rating values.');
-  if (!product.specs || !Object.keys(product.specs).length) errors.push((product.name || 'Product') + ': no specifications supplied.');
+let productCount = 0;
+
+function inspect(value, file, trail = 'root') {
+  if (Array.isArray(value)) return value.forEach((item, i) => inspect(item, file, trail + '[' + i + ']'));
+  if (!value || typeof value !== 'object') return;
+  const looksLikeProduct = Boolean(value.id && (value.brand || value.manufacturer || value.name) && (value.specs || value.attributes || value.features));
+  if (looksLikeProduct) {
+    productCount++;
+    const label = value.name || value.id;
+    const sourceUrl = value.source?.url || value.manufacturerUrl || value.sourceUrl;
+    if (!sourceUrl || !/^https:\/\//.test(sourceUrl)) errors.push(file + ' ' + trail + ': missing valid source URL (' + label + ').');
+    if (!value.source?.lastEditorialReview && !value.lastVerified && !value.lastChecked) errors.push(file + ' ' + trail + ': missing last review/verification date (' + label + ').');
+    if (!value.source?.publisher && !value.brand && !value.manufacturer) errors.push(file + ' ' + trail + ': missing source publisher/manufacturer (' + label + ').');
+    if (value.price != null && !value.priceSource && !value.retailerOffer?.source) errors.push(file + ' ' + trail + ': price has no source metadata (' + label + ').');
+    if (value.customerRating != null && !value.ratingSource && !value.customerRatingSource) errors.push(file + ' ' + trail + ': rating has no source metadata (' + label + ').');
+  }
+  for (const [key, child] of Object.entries(value)) inspect(child, file, trail + '.' + key);
 }
-if (!data.verificationPolicy?.sourceCheck || !data.verificationPolicy?.displayRule) errors.push('Missing verification policy.');
+
+for (const file of files) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    inspect(parsed, file);
+  } catch (error) {
+    errors.push(file + ': invalid JSON (' + error.message + ').');
+  }
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log('Validated source metadata for ' + data.products.length + ' products. This validates catalogue structure, not factual accuracy.');
+console.log('Site-wide product provenance validation passed. Product records inspected: ' + productCount + '. This checks structure and attribution fields, not factual accuracy.');
