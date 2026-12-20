@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeOffer, isOfferFresh, canPublishOffer } from './retailer-offers.mjs';
+import { normalizeOffer, isOfferFresh, canPublishOffer, getOfferDisplayStatus } from './retailer-offers.mjs';
 
 const valid = {
   id: 'offer-1', productId: 'sony-wh1000xm6', provider: 'trial-provider',
@@ -18,6 +18,7 @@ test('normalizes a well-formed retailer offer without losing provenance', () => 
   assert.equal(result.offer.price.amount, 299.99);
   assert.equal(result.offer.price.currency, 'USD');
   assert.equal(result.offer.match.method, 'gtin');
+  assert.equal(result.offer.fetchedAt, valid.fetchedAt);
 });
 
 test('rejects invalid price, non-HTTPS URLs and weak match metadata', () => {
@@ -35,4 +36,10 @@ test('requires approved status, strong or human-reviewed match, freshness and di
   assert.equal(canPublishOffer({ ...valid, providerDisplayRights: false }), false);
   assert.equal(canPublishOffer({ ...valid, match: { method: 'mpn', confidence: 0.7 } }), false);
   assert.equal(canPublishOffer({ ...valid, status: 'pending-review' }), false);
+});
+
+test('classifies an offer as current or overdue without changing its checked timestamp', () => {
+  assert.equal(getOfferDisplayStatus(valid, new Date('2026-12-20T12:00:00.000Z')).label, 'Price check current');
+  assert.equal(getOfferDisplayStatus(valid, new Date('2026-12-22T10:00:00.000Z')).label, 'Update overdue');
+  assert.equal(valid.fetchedAt, '2026-12-20T10:00:00.000Z');
 });
