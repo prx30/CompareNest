@@ -81,7 +81,7 @@ for (let i = 0; i < sources.length; i++) {
       const response = await fetch(source.url, { headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
       const html = await response.text();
       const terms = [...html.matchAll(/specification|technical details|battery life|ingredients|weight/gi)].slice(0, 3);
-      const excerpts = terms.map(match => html.slice(Math.max(0, match.index - 180), Math.min(html.length, match.index + 360)).replace(/\\s+/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+      const excerpts = terms.map(match => html.slice(Math.max(0, match.index - 180), Math.min(html.length, match.index + 360)).replace(/\s+/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
       lines.push(`- Source diagnostics: HTTP ${response.status}; content type ${response.headers.get('content-type') || 'unknown'}; HTML bytes ${html.length}.`);
       if (excerpts.length) lines.push('- Keyword excerpts:', ...excerpts.map(value => '  - `' + value.slice(0, 560) + '`'));
     } catch (diagnosticError) {
