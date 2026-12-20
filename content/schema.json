@@ -23,7 +23,23 @@
       "model",
       "source_urls",
       "verified_facts"
-    ]
+    ],
+    "spec_verification": {
+      "required_for_each_spec": true,
+      "required_fields": [
+        "status",
+        "sourceUrl when verified",
+        "checkedAt",
+        "note"
+      ],
+      "allowed_statuses": [
+        "verified",
+        "not-verified",
+        "verification-overdue",
+        "source-unavailable"
+      ],
+      "product_label": "fully verified only if all listed specifications are verified"
+    }
   },
   "rules": {
     "no_invented_price": true,
@@ -37,7 +53,9 @@
     "separate_manufacturer_specs_retailer_offers_customer_reviews_independent_tests_and_editorial_opinion": true,
     "no_invented_values": true,
     "manual_review_required_after_detected_changes": true,
-    "media_reuse_requires_permission_record": true
+    "media_reuse_requires_permission_record": true,
+    "per_specification_evidence_required": true,
+    "no_blanket_product_verification": true
   },
   "scope": [
     "all-categories",
