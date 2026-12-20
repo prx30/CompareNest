@@ -125,7 +125,9 @@ export function extractManufacturerSectionFields(html) {
     const heading = htmlText(headings[index][2]).toLowerCase();
     if (!/product specifications|technical specifications|specifications|ingredients|key ingredients/.test(heading)) continue;
     const start = headings[index].index + headings[index][0].length;
-    const end = headings[index + 1]?.index ?? html.length;
+    const currentLevel = Number(headings[index][1]);
+    const nextSection = headings.slice(index + 1).find(item => Number(item[1]) <= currentLevel);
+    const end = nextSection?.index ?? html.length;
     const section = html.slice(start, end);
 
     if (/ingredients|key ingredients/.test(heading)) {
