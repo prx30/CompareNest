@@ -337,12 +337,12 @@ async function main() {
     result.differences.map(item => ({ category: snapshot.category, product: snapshot.name, ...item, sourceUrl: snapshot.sourceUrl })));
   const catalogueCoverageGaps = catalogueChecks.flatMap(({ snapshot, result }) =>
     result.unmatched.map(field => ({ category: snapshot.category, product: snapshot.name, field, sourceUrl: snapshot.sourceUrl })));
-  let baseline = { formatVersion: 2, note: 'Official-source Product JSON-LD snapshots only. This baseline detects candidate differences; it does not verify claims or update catalogue values.', products: {} };
+  let baseline = { formatVersion: 2, note: 'Official-source structured product snapshots (schema.org JSON-LD/microdata, Shopify product JSON and WooCommerce Store API). Candidate differences require human review; no catalogue values are auto-updated or verified.', products: {} };
 
   if (initialize) {
     try { baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8')); } catch { /* First baseline. */ }
     baseline.formatVersion = 2;
-    baseline.note = 'Official-source Product JSON-LD snapshots only. Baseline entries are added only by an explicit manual initialization; existing entries are not silently overwritten.';
+    baseline.note = 'Official-source structured product snapshots (schema.org JSON-LD/microdata, Shopify product JSON and WooCommerce Store API). Baseline entries are added only by explicit manual initialization; existing entries are not silently overwritten.';
     baseline.products ||= {};
     const added = snapshots.filter(item => !item.error && !baseline.products[item.id]);
     for (const item of added) baseline.products[item.id] = item;
@@ -387,6 +387,7 @@ async function main() {
     'Products with baseline: ' + (snapshots.length - newProducts.length),
     'New products awaiting baseline review: ' + newProducts.length,
     'Source/extraction issues: ' + failed.length,
+    'Detected source adapters: ' + [...new Set(snapshots.filter(item => item.adapter).map(item => item.adapter))].join(', '),
     'Source snapshot differences: ' + changes.length,
     'Saved catalogue specs differing from manufacturer data: ' + catalogueDifferences.length,
     'Saved specs without a matching structured source field: ' + catalogueCoverageGaps.length, '',
