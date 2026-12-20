@@ -31,6 +31,7 @@
     }
     const now = Date.now();
     const published = offers.filter(isDisplayEligible);
+    const shoppingLocation = window.CompareNestLocation?.get?.() || null;
     for (const card of cards) {
       const picker = card.querySelector('[data-compare-id], input[type="checkbox"][value]');
       const productId = picker?.dataset.compareId || picker?.value;
@@ -45,7 +46,11 @@
       } else {
         section.innerHTML = '<strong>Retailer prices</strong>' + matching.map(offer => {
           const stale = now - new Date(offer.fetchedAt).valueOf() > MAX_AGE_MS || (offer.expiresAt && now > new Date(offer.expiresAt).valueOf());
-          return '<div class="cn-retailer-price-row"><span><b>' + escapeHtml(offer.retailer) + '</b><small>Last checked: ' + escapeHtml(formatDate(offer.fetchedAt)) + '</small></span><span><b>' + escapeHtml(new Intl.NumberFormat('en-US', { style: 'currency', currency: offer.price.currency }).format(Number(offer.price.amount))) + '</b><small>' + (stale ? 'Outdated — check retailer for current price' : 'Price check current') + '</small></span><a href="' + escapeHtml(offer.productUrl) + '" target="_blank" rel="noopener noreferrer">View retailer ↗</a></div>';
+          const offerZip = String(offer.location?.zipCode || offer.zipCode || '');
+          const locationLabel = shoppingLocation
+            ? (offerZip === shoppingLocation.zipCode ? 'Checked for ZIP ' + shoppingLocation.zipCode : 'Not verified for your ZIP ' + shoppingLocation.zipCode)
+            : (offerZip ? 'Checked for ZIP ' + offerZip : 'Location not specified');
+          return '<div class="cn-retailer-price-row"><span><b>' + escapeHtml(offer.retailer) + '</b><small>Last checked: ' + escapeHtml(formatDate(offer.fetchedAt)) + '</small><small>' + escapeHtml(locationLabel) + '</small></span><span><b>' + escapeHtml(new Intl.NumberFormat('en-US', { style: 'currency', currency: offer.price.currency }).format(Number(offer.price.amount))) + '</b><small>' + (stale ? 'Outdated — check retailer for current price' : 'Price check current') + '</small></span><a href="' + escapeHtml(offer.productUrl) + '" target="_blank" rel="noopener noreferrer">View retailer ↗</a></div>';
         }).join('');
       }
       card.append(section);
@@ -54,5 +59,9 @@
   const style = document.createElement('style');
   style.textContent = '.cn-retailer-prices{margin-top:12px;padding:12px;border:1px solid #dfe7ed;border-radius:8px;background:#f8fafc;color:#30485d;font-size:.74rem;line-height:1.5}.cn-retailer-prices>strong{display:block;margin-bottom:7px;color:#173b55}.cn-retailer-prices>p{margin:0 0 4px;color:#607487}.cn-retailer-prices>small{color:#71808e}.cn-retailer-price-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:9px 0;border-top:1px solid #e3eaf0}.cn-retailer-price-row span{display:grid;gap:2px}.cn-retailer-price-row span:nth-child(2){text-align:right}.cn-retailer-price-row small{font-size:.65rem;color:#71808e}.cn-retailer-price-row a{grid-column:1/-1;color:#1769aa;font-weight:750;text-decoration:none}';
   document.head.append(style);
+  window.addEventListener('comparenest:locationchange', () => {
+    document.querySelectorAll('.cn-retailer-prices').forEach(node => node.remove());
+    render();
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true }); else render();
 })();
