@@ -5,8 +5,8 @@ CompareNest stores retailer offers separately from manufacturer product records.
 ## Public display rules
 
 - Show the retailer name, price, currency, source product URL and that offer's own `fetchedAt` timestamp.
-- Display only offers that are approved, have an exact/high-confidence or human-reviewed product match, are within their expiry window, and have explicit provider display rights.
-- A failed check must not refresh `fetchedAt`. The last successful price may remain in storage but is not eligible for display after expiry.
+- Display only offers that are approved, have an exact/high-confidence or human-reviewed product match, and have explicit provider display rights. If an approved offer is past its expiry or 24-hour freshness window, keep its original timestamp visible and label it **Outdated — check retailer for current price**; never style it as current.
+- A failed check must not refresh `fetchedAt`. The last successful price may remain visible after expiry only with an unmistakable outdated warning and its original timestamp.
 - Do not show a retailer price, date, availability or buy link when there is no approved source record.
 - Store timestamps as ISO 8601 UTC; render the timezone explicitly.
 - Keep each retailer's offer independent. A successful Amazon check cannot make an eBay or Walmart observation appear fresh.
