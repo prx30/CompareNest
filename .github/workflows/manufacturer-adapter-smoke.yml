@@ -23,7 +23,7 @@ jobs:
         run: node scripts/smoke-test-manufacturer-sources.mjs
       - name: Upload source coverage report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: manufacturer-source-smoke-test
           path: reports/manufacturer-source-smoke-test.md
