@@ -415,3 +415,16 @@ test('merges only new pending-review source baselines and preserves existing sna
   assert.equal(result.document.products.unsupported, undefined);
   assert.equal(result.document.products.failed, undefined);
 });
+
+test('extracts only labelled specifications and ingredients from Shopify product body HTML', () => {
+  const product = {
+    title: 'Example skincare',
+    vendor: 'Example Brand',
+    body_html: '<h2>Key Ingredients</h2><ul><li>Water, Glycerin, Niacinamide, Panthenol, Ceramide NP, Sodium Hyaluronate</li></ul><h2>Product Specifications</h2><ul><li>Net contents: 50 ml</li></ul><p>Marketing copy says this is the best product ever.</p>'
+  };
+  const fields = extractShopifyProductFields(product);
+  assert.equal(fields.brand, 'Example Brand');
+  assert.equal(fields['property:ingredients'], 'Water, Glycerin, Niacinamide, Panthenol, Ceramide NP, Sodium Hyaluronate');
+  assert.equal(fields['property:net contents'], '50 ml');
+  assert.equal(fields['property:marketing copy'], undefined);
+});
