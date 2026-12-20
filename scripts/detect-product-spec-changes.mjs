@@ -351,7 +351,20 @@ function normalizeValue(value) {
 
 function normalizeComparableSpecValue(spec, value) {
   const normalized = normalizeValue(value).replace(/\bapprox(?:imately)?\.?\s*/g, '');
-  if (normalizeLabel(spec) !== 'weight') return normalized;
+  const label = normalizeLabel(spec);
+  if (label.includes('noisecancellation')) {
+    if (/^(yes|true|available)$/.test(normalized) || /anc|noise cancell?ing|noise cancell?ation/.test(normalized)) return 'feature-present';
+    return normalized;
+  }
+  if (label.includes('batterylife')) {
+    const duration = normalized.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/i);
+    if (duration) return 'duration:' + Number(duration[1]).toFixed(2) + 'h';
+  }
+  if (label === 'bluetooth') {
+    const version = normalized.match(/(\d+(?:\.\d+)+)/);
+    if (version) return 'version:' + version[1];
+  }
+  if (label !== 'weight') return normalized;
   const pounds = normalized.match(/(\d+(?:\.\d+)?)\s*lbs?(?:\s*[-,]?\s*(\d+(?:\.\d+)?)\s*(?:oz|ounces?))?/i);
   if (pounds) {
     const grams = (Number(pounds[1]) * 453.59237) + (Number(pounds[2] || 0) * 28.349523125);
