@@ -421,6 +421,7 @@ function normalizeComparableSpecValue(spec, value) {
     const size = normalized.match(/(\d+(?:\.\d+)?)\s*mm\b/i);
     if (size) return 'size:' + Number(size[1]).toFixed(2) + 'mm';
   }
+  if (label === 'codecs') return normalized.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim();
   if (label === 'charging' && /usb\s*-?\s*c/.test(normalized)) return 'connector:usb-c';
   if (label !== 'weight') return normalized;
   const pounds = normalized.match(/(\d+(?:\.\d+)?)\s*lbs?(?:\s*[-,]?\s*(\d+(?:\.\d+)?)\s*(?:oz|ounces?))?/i);
@@ -518,6 +519,10 @@ export function compareCatalogueSpecs(product, fields) {
   return { differences, unmatched, matched: Object.keys(product.specs || {}).length - unmatched.length };
 }
 
+function normalizeSnapshotFieldValue(field, value) {
+  return normalizeValue(value).replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim();
+}
+
 export function compareSourceSnapshots(previous, current) {
   const changes = [];
   const newFields = [];
@@ -532,7 +537,7 @@ export function compareSourceSnapshots(previous, current) {
         sourceUrl: current.sourceUrl,
         reviewNote: 'Newly extracted field is not in the saved baseline. Review before extending the baseline; this may be improved parser coverage rather than a product change.'
       });
-    } else if (oldValue !== newValue) {
+    } else if (normalizeSnapshotFieldValue(field, oldValue) !== normalizeSnapshotFieldValue(field, newValue)) {
       changes.push({ category: current.category, product: current.name, field, oldValue, newValue, sourceUrl: current.sourceUrl });
     }
   }
