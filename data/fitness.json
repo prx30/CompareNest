@@ -88,50 +88,53 @@
         "Display peak brightness": "Up to 3,000 nits",
         "Storage": "64 GB"
       },
-      "manufacturerUrl": "https://support.apple.com/en-us/125095",
+      "manufacturerUrl": "https://support.apple.com/en-in/125095",
       "sourceLabel": "Apple official product information",
       "source": {
         "publisher": "Apple",
         "type": "manufacturer-product-page",
-        "url": "https://support.apple.com/en-us/125095",
+        "url": "https://support.apple.com/en-in/125095",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "Apple's official technical specifications list case dimensions/material, battery, water resistance, display and storage."
+        "note": "Apple's official technical specifications list case dimensions/material, battery, water resistance, display and storage.",
+        "fallbackUrls": [
+          "https://support.apple.com/en-us/125095"
+        ]
       },
       "specVerification": {
         "Case size": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "sourceUrl": "https://support.apple.com/en-in/125095",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         },
         "Case material": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "sourceUrl": "https://support.apple.com/en-in/125095",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         },
         "Battery life": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "sourceUrl": "https://support.apple.com/en-in/125095",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         },
         "Water resistance": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "sourceUrl": "https://support.apple.com/en-in/125095",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         },
         "Display peak brightness": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "sourceUrl": "https://support.apple.com/en-in/125095",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         },
         "Storage": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/en-us/125095",
+          "sourceUrl": "https://support.apple.com/en-in/125095",
           "checkedAt": "2026-12-20",
           "note": "Checked against the linked official manufacturer product information."
         }
