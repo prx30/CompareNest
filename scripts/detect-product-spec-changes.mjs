@@ -99,19 +99,66 @@ function normalizeValue(value) {
   return String(value ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+// Conservative category adapters: aliases are used only where labels have the
+// same meaning. Conditional variants (for example ANC-on vs ANC-off battery)
+// deliberately remain distinct to avoid false matches.
+export const CATEGORY_SPEC_ALIASES = {
+  electronics: {
+    bluetooth: ['bluetooth version', 'bluetooth specification'],
+    weight: ['product weight', 'item weight', 'net weight'],
+    dimensions: ['product dimensions', 'item dimensions'],
+    charging: ['charging port', 'charge port', 'connector type'],
+    batterycapacity: ['battery capacity'],
+    batterylife: ['battery life', 'runtime', 'run time']
+  },
+  'home-kitchen': {
+    capacity: ['volume', 'container capacity', 'bowl capacity', 'tank capacity'],
+    dimensions: ['product dimensions', 'item dimensions'],
+    weight: ['product weight', 'item weight', 'net weight'],
+    wattage: ['power', 'rated power', 'power consumption'],
+    material: ['body material', 'construction material']
+  },
+  beauty: {
+    ingredients: ['ingredient list', 'inci ingredients', 'key ingredients'],
+    volume: ['net volume', 'product volume', 'net contents'],
+    weight: ['net weight', 'product weight'],
+    spf: ['sun protection factor']
+  },
+  fitness: {
+    weight: ['product weight', 'item weight'],
+    dimensions: ['product dimensions', 'item dimensions'],
+    batterycapacity: ['battery capacity'],
+    batterylife: ['battery life', 'runtime', 'run time'],
+    waterresistance: ['water resistance rating', 'ingress protection']
+  }
+};
+
+function categoryAdapterFor(category) {
+  const value = normalizeLabel(category);
+  if (['headphones', 'electronics', 'computers', 'phones', 'audio'].includes(value)) return CATEGORY_SPEC_ALIASES.electronics;
+  if (['homekitchen', 'kitchen', 'homeappliances', 'home'].includes(value)) return CATEGORY_SPEC_ALIASES['home-kitchen'];
+  if (['beauty', 'skincare', 'makeup', 'personalcare'].includes(value)) return CATEGORY_SPEC_ALIASES.beauty;
+  if (['fitness', 'fitnesswearables', 'sportsfitness', 'exercise'].includes(value)) return CATEGORY_SPEC_ALIASES.fitness;
+  return {};
+}
+
 export function compareCatalogueSpecs(product, fields) {
   const sourceValues = new Map();
   for (const [key, value] of Object.entries(fields || {})) {
     const label = key.startsWith('property:') ? key.slice(9) : key;
     sourceValues.set(normalizeLabel(label), value);
   }
+  const aliases = categoryAdapterFor(product.category);
   const differences = [];
   const unmatched = [];
   for (const [spec, savedValue] of Object.entries(product.specs || {})) {
-    const sourceValue = sourceValues.get(normalizeLabel(spec));
-    if (sourceValue == null) { unmatched.push(spec); continue; }
+    const normalized = normalizeLabel(spec);
+    const candidates = [normalized, ...(aliases[normalized] || []).map(normalizeLabel)];
+    const matchedKey = candidates.find(candidate => sourceValues.has(candidate));
+    if (!matchedKey) { unmatched.push(spec); continue; }
+    const sourceValue = sourceValues.get(matchedKey);
     if (normalizeValue(savedValue) !== normalizeValue(sourceValue)) {
-      differences.push({ field: spec, savedValue: String(savedValue), manufacturerValue: String(sourceValue) });
+      differences.push({ field: spec, sourceField: matchedKey, savedValue: String(savedValue), manufacturerValue: String(sourceValue) });
     }
   }
   return { differences, unmatched, matched: Object.keys(product.specs || {}).length - unmatched.length };
