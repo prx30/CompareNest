@@ -28,7 +28,9 @@
         "publisher": "Sony",
         "type": "manufacturer-product-or-support-page",
         "url": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
-        "fallbackUrls": ["https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications"],
+        "fallbackUrls": [
+          "https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications"
+        ],
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
         "note": "6 of 7 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
@@ -216,16 +218,19 @@
       },
       "price": null,
       "customerRating": null,
-      "manufacturerUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
-      "sourceLabel": "Beats official specifications",
+      "manufacturerUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "sourceLabel": "Apple Support battery data and Beats product specifications",
       "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000",
       "source": {
-        "publisher": "Beats",
+        "publisher": "Apple Support",
         "type": "manufacturer-product-or-support-page",
         "url": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "5 of 6 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
+        "note": "Battery-life claims use Apple Support's product-specific playback table. Other product claims use the Beats product page. Unchecked fields remain unverified.",
+        "fallbackUrls": [
+          "https://www.beatsbydre.com/headphones/studio-pro-wireless"
+        ]
       },
       "specVerification": {
         "Battery life (ANC on)": {
@@ -242,25 +247,25 @@
         },
         "Weight": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
           "checkedAt": "2026-12-20",
           "note": "Beats lists 260 g."
         },
         "Noise cancellation": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
           "checkedAt": "2026-12-20",
           "note": "Beats describes Studio Pro as featuring Active Noise Cancelling."
         },
         "Wired connection": {
           "status": "verified",
-          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
           "checkedAt": "2026-12-20",
           "note": "Beats lists a 3.5 mm analog input and USB-C audio."
         },
         "Bluetooth": {
           "status": "not-verified",
-          "sourceUrl": "https://support.apple.com/guide/beats/devc8a939c17/26/web/26",
+          "sourceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
