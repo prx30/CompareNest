@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -254,6 +254,14 @@ test('extracts values only from explicitly labelled manufacturer specification t
   assert.equal(fields['property:battery life'], 'Up to 30 hours');
   assert.equal(fields['property:marketing headline'], undefined);
   assert.deepEqual(extractSpecificationTableFields('<table><tr><td>Weight</td><td>200 g</td></tr></table>'), {});
+});
+
+test('extracts labelled Sennheiser specification div rows', () => {
+  const html = '<section class="section-wrapper specifications-section"><div class="specifications-content-wrap"><div class="table-row"><div class="table-cell">Battery time</div><div class="table-cell">Up to 60 hrs music playtime via Bluetooth and with ANC</div></div><div class="table-row"><div class="table-cell">Transducer principle</div><div class="table-cell">42mm diameter</div></div><div class="table-row"><div class="table-cell">Bluetooth Version</div><div class="table-cell">Bluetooth 5.2</div></div></div></section>';
+  const fields = extractSennheiserSpecificationFields(html);
+  assert.equal(fields['property:battery time'], 'Up to 60 hrs music playtime via Bluetooth and with ANC');
+  assert.equal(fields['property:transducer principle'], '42mm diameter');
+  assert.equal(fields['property:bluetooth version'], 'Bluetooth 5.2');
 });
 
 test('extracts Beats ANC-on and ANC-off playback values from the matching Apple Support row', () => {
