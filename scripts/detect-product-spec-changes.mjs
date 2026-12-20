@@ -76,16 +76,32 @@ export function extractStructuredProductFields(html) {
   return fields;
 }
 
+function inferCatalogueCategory(file, documentCategory, productCategory) {
+  if (productCategory || documentCategory) return productCategory || documentCategory;
+  const segments = file.replace(/\\\\/g, '/').split('/').filter(Boolean);
+  const known = new Map([
+    ['electronics', 'Electronics'], ['headphones', 'Headphones'], ['audio', 'Electronics'],
+    ['home-kitchen', 'Home & Kitchen'], ['home', 'Home & Kitchen'], ['kitchen', 'Home & Kitchen'],
+    ['beauty', 'Beauty'], ['skincare', 'Beauty'], ['makeup', 'Beauty'], ['personal-care', 'Beauty'],
+    ['fitness', 'Fitness'], ['sports-fitness', 'Fitness'], ['wearables', 'Fitness']
+  ]);
+  for (const segment of segments.slice(0, -1).reverse()) {
+    const category = known.get(segment.toLowerCase());
+    if (category) return category;
+  }
+  return path.basename(file, '.json');
+}
+
 export function collectCatalogueProducts(documents) {
   const products = [];
   for (const { file, document } of documents) {
     const list = Array.isArray(document?.products) ? document.products : [];
     for (const product of list) {
       if (!product || typeof product !== 'object' || !product.id) continue;
-      products.push({ ...product, category: product.category || document.category || path.basename(file, '.json'), catalogueFile: file });
+      products.push({ ...product, category: inferCatalogueCategory(file, document?.category, product.category), catalogueFile: file });
     }
     if (document?.id && (document.specs || document.attributes || document.features)) {
-      products.push({ ...document, category: document.category || path.basename(file, '.json'), catalogueFile: file });
+      products.push({ ...document, category: inferCatalogueCategory(file, document?.category, document.category), catalogueFile: file });
     }
   }
   const unique = new Map();
