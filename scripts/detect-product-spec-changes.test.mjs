@@ -205,6 +205,15 @@ test('extracts labelled specification list entries from a Product Specifications
   assert.equal(fields['property:material'], 'BPA-free copolyester');
 });
 
+test('does not report SKU, GTIN, colour or display-name variants as specification changes', () => {
+  const result = compareSourceSnapshots(
+    { fields: { name: 'MOMENTUM 4 Wireless - Copper', brand: 'Sennheiser', sku: '800108', gtin13: '4260752332569', color: 'Copper', 'property:noise cancellation': 'Yes' } },
+    { fields: { name: 'MOMENTUM 4 Wireless - Copper', brand: 'Sennheiser', sku: '800108', gtin12: '810091274316', color: 'Copper', 'property:active noise cancellation': 'Hybrid Adaptive ANC' } }
+  );
+  assert.deepEqual(result.changes, []);
+  assert.deepEqual(result.newFields, [{ category: undefined, product: undefined, field: 'property:active noise cancellation', newValue: 'Hybrid Adaptive ANC', sourceUrl: undefined, reviewNote: 'Newly extracted field is not in the saved baseline. Review before extending the baseline; this may be improved parser coverage rather than a product change.' }]);
+});
+
 test('ignores harmless case and trademark changes in source snapshots and codec labels', () => {
   const snapshots = compareSourceSnapshots(
     { fields: { name: 'Momentum 4 Wireless - Copper', 'property:codecs': 'SBC, AAC, aptX™, aptX adaptive™' } },
