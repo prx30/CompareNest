@@ -18,8 +18,11 @@ function inspect(value, file, trail = 'root') {
 
   const looksLikeProduct = Boolean(value.id && (value.brand || value.manufacturer || value.name) &&
     (value.specs || value.attributes || value.features));
-  if (looksLikeProduct && value.specs && typeof value.specs === 'object' && !Array.isArray(value.specs)) {
+  if (looksLikeProduct) {
     productCount++;
+    if (!value.specs || typeof value.specs !== 'object' || Array.isArray(value.specs)) {
+      errors.push(file + ' ' + trail + ': product must use a specs object so every claim can be tracked (' + (value.name || value.id) + ').');
+    } else {
     const label = value.name || value.id;
     const sourceUrl = value.source?.url || value.manufacturerUrl || value.sourceUrl;
     if (!sourceUrl || !/^https:\/\//.test(sourceUrl)) errors.push(file + ' ' + trail + ': missing valid primary source URL (' + label + ').');
@@ -62,6 +65,12 @@ function inspect(value, file, trail = 'root') {
 
     if (value.price != null && !value.priceSource && !value.retailerOffer?.source) errors.push(file + ' ' + trail + ': price has no source metadata (' + label + ').');
     if (value.customerRating != null && !value.ratingSource && !value.customerRatingSource) errors.push(file + ' ' + trail + ': rating has no source metadata (' + label + ').');
+    if (evidence && value.source?.verificationStatus) {
+      const allVerified = Object.keys(value.specs).length > 0 && Object.keys(value.specs).every(key => evidence[key]?.status === 'verified');
+      const expected = allVerified ? 'verified' : 'partially-verified';
+      if (value.source.verificationStatus !== expected) errors.push(file + ' ' + trail + ': product verificationStatus must be ' + expected + ' (' + label + ').');
+    }
+    }
   }
 
   if (value.title && value.slug && value.category && Array.isArray(value.sources)) {
