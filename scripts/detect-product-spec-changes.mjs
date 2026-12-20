@@ -96,7 +96,7 @@ function normalizeLabel(value) {
 }
 
 function normalizeValue(value) {
-  return String(value ?? '').toLowerCase().replace(/\\s+/g, ' ').trim();
+  return String(value ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 export function compareCatalogueSpecs(product, fields) {
