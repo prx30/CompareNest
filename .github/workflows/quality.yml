@@ -18,6 +18,8 @@ jobs:
         run: node --test scripts/product-intake.test.mjs
       - name: Test retailer offer normalization and publication guards
         run: node --test scripts/retailer-offers.test.mjs
+      - name: Test Canopy Amazon price connector
+        run: node --test scripts/canopy-price-sync.test.mjs
       - run: node scripts/site-check.mjs
       - name: Test specification change detector
         run: node --test scripts/detect-product-spec-changes.test.mjs
