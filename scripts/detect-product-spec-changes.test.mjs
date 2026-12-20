@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -94,6 +94,26 @@ test('extracts tables headed by battery-life specification labels', () => {
   const html = '<h2>Battery Life Information</h2><table id="e1"><tr><th>Mode</th><th>Battery Life</th></tr><tr><td>Smartwatch mode</td><td>Up to 13 days</td></tr></table>';
   const fields = extractSpecificationTableFields(html);
   assert.equal(fields['property:smartwatch mode'], 'Up to 13 days');
+});
+
+test('extracts Sony-labelled specification list items and manufacturer section facts', () => {
+  const sony = '<ul><li class="spec-section-item"><h3 class="spec-section-item-header">BATTERY LIFE</h3><p class="spec-section-item-body">Max. 30 hrs (NC ON), Max. 40 hrs (NC OFF)</p></li><li class="spec-section-item"><h3>WEIGHT</h3><p>Approx. 254 g</p></li></ul>';
+  const sonyFields = extractManufacturerSectionFields(sony);
+  assert.equal(sonyFields['property:battery life'], 'Max. 30 hrs (NC ON), Max. 40 hrs (NC OFF)');
+  assert.equal(sonyFields['property:weight'], 'Approx. 254 g');
+
+  const beauty = '<h2>Key Ingredients</h2><p>Aqua / Water, Glycerin, Cetearyl Alcohol, Ceramide NP, Ceramide AP, Sodium Hyaluronate, Cholesterol, Tocopherol</p><h2>How to Use</h2><p>Massage gently.</p>';
+  const beautyFields = extractManufacturerSectionFields(beauty);
+  assert.match(beautyFields['property:ingredients'], /Ceramide NP/);
+  assert.equal(beautyFields['property:ingredients'].split(',').length, 8);
+});
+
+test('extracts labelled specification list entries from a Product Specifications section', () => {
+  const html = '<h2>Product Specifications</h2><ul><li>Capacity: 64 ounces</li><li>Product Weight: 10 lb 9-ounce</li><li>Material: BPA-free copolyester</li></ul><h2>Warranty</h2><p>Seven years.</p>';
+  const fields = extractManufacturerSectionFields(html);
+  assert.equal(fields['property:capacity'], '64 ounces');
+  assert.equal(fields['property:product weight'], '10 lb 9-ounce');
+  assert.equal(fields['property:material'], 'BPA-free copolyester');
 });
 
 test('extracts values only from explicitly labelled manufacturer specification tables', () => {
