@@ -55,7 +55,7 @@ test('uses conservative aliases for electronics, home, beauty and fitness catego
     { category: 'Headphones', specs: { Bluetooth: '5.3', Weight: '250 g' }, fields: { 'property:bluetooth version': '5.3', 'property:product weight': '250 g' } },
     { category: 'Home & Kitchen', specs: { Capacity: '1.5 L', Wattage: '1000 W' }, fields: { 'property:volume': '1.5 L', 'property:rated power': '1000 W' } },
     { category: 'Beauty', specs: { Ingredients: 'Water, Glycerin', Volume: '50 ml' }, fields: { 'property:inci ingredients': 'Water, Glycerin', 'property:net contents': '50 ml' } },
-    { category: 'Fitness', specs: { Battery life: '7 days', 'Water resistance': '5 ATM' }, fields: { 'property:runtime': '7 days', 'property:water resistance rating': '5 ATM' } }
+    { category: 'Fitness', specs: { 'Battery life': '7 days', 'Water resistance': '5 ATM' }, fields: { 'property:runtime': '7 days', 'property:water resistance rating': '5 ATM' } }
   ];
   for (const item of cases) {
     const result = compareCatalogueSpecs(item, item.fields);
