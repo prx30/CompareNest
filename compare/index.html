@@ -83,6 +83,8 @@
     if(isMarketData)note.textContent=key==='Price'?'Retailer price feeds not connected':'Sourced customer ratings not connected';
     else if(!hasSpec)note.textContent='Not published by this product record';
     else {const state=product.specVerification?.[key]?.status;note.textContent=state==='verified'?'Manufacturer source checked':state==='not-verified'?'Not verified — check source before relying':'Verification status not recorded';if(state!=='verified')note.classList.add('unverified');}
+    const originalValue=field.value,originalNote=note.textContent,originalUnverified=note.classList.contains('unverified');
+    field.addEventListener('input',()=>{const edited=field.value!==originalValue;note.textContent=edited?'Edited by user — no longer manufacturer-verified':originalNote;note.classList.toggle('unverified',edited||originalUnverified);});
     td.append(note);tr.append(td);
    });
    const td=document.createElement('td'),remove=document.createElement('button');td.className='remove-cell';remove.type='button';remove.className='remove-row';remove.textContent='×';remove.setAttribute('aria-label','Remove row');td.append(remove);tr.append(td);body.append(tr);
