@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "market": "US",
+  "currency": "USD",
+  "policy": {
+    "publishOnlyWithExplicitDisplayRights": true,
+    "requireExactProductMatch": true,
+    "requireSourceUrlAndTimestamp": true,
+    "expireAfterHours": 24,
+    "neverInferOrCopyRetailerPrices": true
+  },
+  "products": [
+    {
+      "productId": "sony-wh1000xm6",
+      "manufacturer": "Sony",
+      "productName": "WH-1000XM6",
+      "productUrl": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b",
+      "price": null,
+      "currency": "USD",
+      "priceType": null,
+      "fetchedAt": null,
+      "expiresAt": null,
+      "displayRights": false,
+      "status": "source-only",
+      "rightsReview": "pending",
+      "note": "Official direct-store product page identified. Price display rights have not been confirmed; show the source link only."
+    },
+    {
+      "productId": "bose-qc-ultra-2",
+      "manufacturer": "Bose",
+      "productName": "QuietComfort Ultra Headphones (2nd Gen)",
+      "productUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+      "price": null,
+      "currency": "USD",
+      "priceType": null,
+      "fetchedAt": null,
+      "expiresAt": null,
+      "displayRights": false,
+      "status": "source-only",
+      "rightsReview": "pending",
+      "note": "Official direct-store product page identified. Price display rights have not been confirmed; show the source link only."
+    },
+    {
+      "productId": "sennheiser-momentum-4",
+      "manufacturer": "Sennheiser",
+      "productName": "MOMENTUM 4 Wireless",
+      "productUrl": "https://us.sennheiser-hearing.com/products/momentum-4-wireless",
+      "price": null,
+      "currency": "USD",
+      "priceType": null,
+      "fetchedAt": null,
+      "expiresAt": null,
+      "displayRights": false,
+      "status": "source-only",
+      "rightsReview": "pending",
+      "note": "Official US direct-store product page identified. Price display rights have not been confirmed; show the source link only."
+    },
+    {
+      "productId": "beats-studio-pro",
+      "manufacturer": "Beats",
+      "productName": "Studio Pro",
+      "productUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "price": null,
+      "currency": "USD",
+      "priceType": null,
+      "fetchedAt": null,
+      "expiresAt": null,
+      "displayRights": false,
+      "status": "source-only",
+      "rightsReview": "pending",
+      "note": "Official direct-store product page identified. Price display rights have not been confirmed; show the source link only."
+    }
+  ]
+}
