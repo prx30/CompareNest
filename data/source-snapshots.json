@@ -168,6 +168,57 @@
         "property:storage": "64 GB"
       },
       "baselineStatus": "pending-human-review"
+    },
+    "eos-vanilla-cashmere-body-lotion": {
+      "id": "eos-vanilla-cashmere-body-lotion",
+      "name": "Shea Better Vanilla Cashmere Body Lotion",
+      "category": "Beauty",
+      "catalogueFile": "data/beauty.json",
+      "sourceUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+      "checkedAt": "2026-12-20T09:04:07.908Z",
+      "adapter": "schema.org+beauty-manufacturer-product-details",
+      "fields": {
+        "name": "Vanilla Cashmere Body Lotion",
+        "sku": "2040502-ECH",
+        "gtin": "840044707011",
+        "category": "Body Lotion",
+        "brand": "evolutionofsmooth",
+        "property:moisture claim": "24-hour moisture"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "medicube-zero-pore-pad-2": {
+      "id": "medicube-zero-pore-pad-2",
+      "name": "Zero Pore Pad 2.0 (70 pads)",
+      "category": "Beauty",
+      "catalogueFile": "data/beauty.json",
+      "sourceUrl": "https://medicube.us/products/zero-pore-pad-1",
+      "checkedAt": "2026-12-20T09:04:08.048Z",
+      "adapter": "schema.org+beauty-manufacturer-product-details",
+      "fields": {
+        "name": "Zero Pore Pads",
+        "sku": "PMEUS10002A00",
+        "brand": "SHOPIFY_ME",
+        "property:format": "Dual-textured facial pads"
+      },
+      "baselineStatus": "pending-human-review"
+    },
+    "biodance-bio-collagen-real-deep-mask": {
+      "id": "biodance-bio-collagen-real-deep-mask",
+      "name": "Bio-Collagen Real Deep Mask (34 g)",
+      "category": "Beauty",
+      "catalogueFile": "data/beauty.json",
+      "sourceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+      "checkedAt": "2026-12-20T09:04:07.916Z",
+      "adapter": "schema.org+beauty-manufacturer-product-details",
+      "fields": {
+        "name": "Bio Collagen-Real Deep Mask",
+        "sku": "BIO-S000004059",
+        "brand": "Biodance_us",
+        "property:format": "Hydrogel mask",
+        "property:main ingredients": "Low-Molecular Weight Collagen Peptide, Galactomyces, Oligo Hyaluronic Acid, Niacinamide"
+      },
+      "baselineStatus": "pending-human-review"
     }
   }
 }
