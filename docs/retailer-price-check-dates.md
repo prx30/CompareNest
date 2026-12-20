@@ -11,13 +11,17 @@ CompareNest stores retailer offers separately from manufacturer product records.
 - Store timestamps as ISO 8601 UTC; render the timezone explicitly.
 - Keep each retailer's offer independent. A successful Amazon check cannot make an eBay or Walmart observation appear fresh.
 
-## Daily refresh design
+## Manual-first price listing (current direction)
 
-The site is prepared to consume normalized offers from `data/retailer-offers.json`. A daily scheduled fetcher can update each retailer/product pair only after an approved API/feed adapter, credentials, usage limits and public display rights are available. The schedule itself is not a price source. Until then, the offer file remains empty and the UI explicitly says no approved feed is connected.
+CompareNest is not a visitor-facing retailer search engine. Do not call OpenWeb Ninja or any other paid/quota-based product-search API when a shopper searches the site. The OpenWeb Ninja integration is dormant and must not be loaded by public pages. Preserve the API key and remaining quota; do not spend requests during normal browsing.
+
+The intended workflow is editorial/manual: the site owner checks a retailer's product page, records the exact product/variant, observed price, currency, direct product URL, retailer, check time and (when relevant) the ZIP code used, then submits the record for review. The approved record is stored in `data/retailer-offers.json`; the public UI displays each retailer's own check date. A failed recheck never advances the timestamp. Once expired, the last successful observation may remain visible only with an outdated warning.
+
+Manual entry is not automatic permission to republish a retailer's price or content. Before an offer is published, confirm that the retailer's terms or an applicable affiliate/data program permit the intended price display and comparison use. Keep `providerDisplayRights` false unless that permission has been established and documented. If permission is unclear, show a direct retailer link without copying its price.
 
 ## Current limitations
 
-No retailer API/feed is connected. No current Amazon, eBay, Walmart or other retailer prices are available. The daily automatic price-fetch job is therefore not enabled; enabling a schedule without an authorized provider would create false confidence rather than fresh prices. Cloudflare currently has no durable offer database binding, so this phase uses the existing checked-in JSON offer store as the static-site data source.
+There is no visitor-facing live search and no active automated price feed. `data/retailer-offers.json` remains the editorial source of truth. The current JSON file is checked into GitHub and served as a static data source; Cloudflare has no durable offer database binding. No current retailer price should be invented or entered from memory.
 
 
 ## Shopper ZIP-code context
