@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -153,6 +153,19 @@ test('extracts labelled specification list entries from a Product Specifications
   assert.equal(fields['property:capacity'], '64 ounces');
   assert.equal(fields['property:product weight'], '10 lb 9-ounce');
   assert.equal(fields['property:material'], 'BPA-free copolyester');
+});
+
+test('reports newly observed source fields separately without treating them as changes', () => {
+  const result = compareSourceSnapshots(
+    { fields: { name: 'Example', weight: '254 g', bluetooth: '5.3', color: 'Black' } },
+    { id: 'example', name: 'Example', category: 'Electronics', sourceUrl: 'https://manufacturer.example/product', fields: { name: 'Example', weight: '255 g', bluetooth: '5.3', driver: '40 mm' } }
+  );
+  assert.equal(result.changes.length, 2);
+  assert.equal(result.changes[0].field, 'weight');
+  assert.equal(result.changes[1].field, 'color');
+  assert.equal(result.newFields.length, 1);
+  assert.equal(result.newFields[0].field, 'driver');
+  assert.match(result.newFields[0].reviewNote, /Review before extending the baseline/);
 });
 
 test('falls back to a second official source URL when the primary source is blocked', async () => {
