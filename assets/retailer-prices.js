@@ -17,7 +17,7 @@
       /^[A-Z]{3}$/.test(String(offer.price.currency || '').toUpperCase()) &&
       /^https:\/\//i.test(String(offer.productUrl || ''));
   };
-  async function render() {
+  async function renderCards() {
     const cards = [...document.querySelectorAll('.cn-card, .headphone-card')];
     if (!cards.length) return;
     let offers = [];
@@ -55,6 +55,11 @@
       }
       card.append(section);
     }
+  }
+  let renderQueue = Promise.resolve();
+  function render() {
+    renderQueue = renderQueue.then(renderCards).catch(() => {});
+    return renderQueue;
   }
   const style = document.createElement('style');
   style.textContent = '.cn-retailer-prices{margin-top:12px;padding:12px;border:1px solid #dfe7ed;border-radius:8px;background:#f8fafc;color:#30485d;font-size:.74rem;line-height:1.5}.cn-retailer-prices>strong{display:block;margin-bottom:7px;color:#173b55}.cn-retailer-prices>p{margin:0 0 4px;color:#607487}.cn-retailer-prices>small{color:#71808e}.cn-retailer-price-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:9px 0;border-top:1px solid #e3eaf0}.cn-retailer-price-row span{display:grid;gap:2px}.cn-retailer-price-row span:nth-child(2){text-align:right}.cn-retailer-price-row small{font-size:.65rem;color:#71808e}.cn-retailer-price-row a{grid-column:1/-1;color:#1769aa;font-weight:750;text-decoration:none}';
