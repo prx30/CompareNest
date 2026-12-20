@@ -286,6 +286,26 @@
         "property:temperature retention": "Cold up to 24 hours; hot up to 6 hours"
       },
       "baselineStatus": "pending-human-review"
+    },
+    "garmin-forerunner-970": {
+      "id": "garmin-forerunner-970",
+      "name": "Forerunner 970",
+      "category": "Fitness",
+      "catalogueFile": "data/fitness.json",
+      "sourceUrl": "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
+      "checkedAt": "2026-12-20T09:06:57.792Z",
+      "adapter": "manufacturer-specification-table+garmin-forerunner-970-manual",
+      "fields": {
+        "property:mode": "Battery Life",
+        "property:gps only gnss mode": "Up to 26 hr.",
+        "property:auto select gnss mode": "Up to 23 hr.",
+        "property:all + multi-band gnss mode": "Up to 21 hr.",
+        "property:gps only gnss mode, with music playback": "Up to 14 hr.",
+        "property:auto select gnss mode, with music playback": "Up to 13 hr.",
+        "property:all + multi-band gnss mode, with music playback": "Up to 12 hr.",
+        "property:battery life": "Up to 15 days smartwatch mode; up to 26 hours GPS mode"
+      },
+      "baselineStatus": "pending-human-review"
     }
   }
 }
