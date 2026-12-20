@@ -78,7 +78,9 @@
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
-      }
+      },
+      "subcategory": "Wireless Headphones",
+      "subcategorySlug": "wireless-headphones"
     },
     {
       "id": "bose-qc-ultra-2",
@@ -136,7 +138,9 @@
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
-      }
+      },
+      "subcategory": "Wireless Headphones",
+      "subcategorySlug": "wireless-headphones"
     },
     {
       "id": "sennheiser-momentum-4",
@@ -201,7 +205,9 @@
           "checkedAt": "2026-12-20",
           "note": "Sennheiser specifies USB charging via a USB-C socket."
         }
-      }
+      },
+      "subcategory": "Wireless Headphones",
+      "subcategorySlug": "wireless-headphones"
     },
     {
       "id": "beats-studio-pro",
@@ -269,7 +275,9 @@
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
-      }
+      },
+      "subcategory": "Wireless Headphones",
+      "subcategorySlug": "wireless-headphones"
     }
   ],
   "verificationPolicy": {
