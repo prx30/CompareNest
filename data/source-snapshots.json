@@ -151,6 +151,23 @@
         "property:features": "Cup holder friendly"
       },
       "baselineStatus": "pending-human-review"
+    },
+    "apple-watch-ultra-3": {
+      "id": "apple-watch-ultra-3",
+      "name": "Watch Ultra 3",
+      "category": "Fitness",
+      "catalogueFile": "data/fitness.json",
+      "sourceUrl": "https://support.apple.com/en-us/125095",
+      "checkedAt": "2026-12-20T09:02:46.301Z",
+      "adapter": "apple-watch-tech-specs",
+      "fields": {
+        "property:case material": "Grade 5 titanium",
+        "property:case size": "49 mm",
+        "property:battery life": "Up to 42 hours normal use; up to 72 hours Low Power Mode",
+        "property:water resistance": "100 m",
+        "property:storage": "64 GB"
+      },
+      "baselineStatus": "pending-human-review"
     }
   }
 }
