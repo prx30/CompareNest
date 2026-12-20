@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -388,4 +388,13 @@ test('extracts the Schema.org Product.specification property as well as addition
   const fields = extractStructuredProductFields(html);
   assert.equal(fields['property:capacity'], '30 oz');
   assert.equal(fields['property:material'], 'Stainless steel');
+});
+
+test('extracts Owala capacity-specific dimensions and labelled product features', () => {
+  const html = '<h2>Product Features</h2><ul><li>Triple-layer insulated</li><li>Leak-proof lid</li><li>Dishwasher-safe lid and hand-washable cup</li><li>Cup holder friendly</li></ul><h2>Product Details</h2><h3>Dimensions</h3><ul><li>12oz: 5.91(H) x 3.4(D)</li><li>20oz: 8.13(H) x 3.4(D)</li></ul>';
+  const fields = extractOwalaSpecificationFields(html, { specs: { Capacity: '20 oz' } });
+  assert.equal(fields['property:dimensions'], '8.13(H) x 3.4(D)');
+  assert.equal(fields['property:lid'], 'Leak-proof lid');
+  assert.equal(fields['property:care'], 'Dishwasher-safe lid and hand-washable cup');
+  assert.equal(fields['property:features'], 'Cup holder friendly');
 });
