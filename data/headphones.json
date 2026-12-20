@@ -80,7 +80,13 @@
         }
       },
       "subcategory": "Wireless Headphones",
-      "subcategorySlug": "wireless-headphones"
+      "subcategorySlug": "wireless-headphones",
+      "category": "Headphones",
+      "imagePermission": {
+        "status": "pending-review",
+        "evidenceUrl": null,
+        "note": "A source URL or attribution is not proof of reuse permission."
+      }
     },
     {
       "id": "bose-qc-ultra-2",
@@ -140,7 +146,13 @@
         }
       },
       "subcategory": "Wireless Headphones",
-      "subcategorySlug": "wireless-headphones"
+      "subcategorySlug": "wireless-headphones",
+      "category": "Headphones",
+      "imagePermission": {
+        "status": "pending-review",
+        "evidenceUrl": null,
+        "note": "A source URL or attribution is not proof of reuse permission."
+      }
     },
     {
       "id": "sennheiser-momentum-4",
@@ -207,7 +219,13 @@
         }
       },
       "subcategory": "Wireless Headphones",
-      "subcategorySlug": "wireless-headphones"
+      "subcategorySlug": "wireless-headphones",
+      "category": "Headphones",
+      "imagePermission": {
+        "status": "pending-review",
+        "evidenceUrl": null,
+        "note": "A source URL or attribution is not proof of reuse permission."
+      }
     },
     {
       "id": "beats-studio-pro",
@@ -277,7 +295,13 @@
         }
       },
       "subcategory": "Wireless Headphones",
-      "subcategorySlug": "wireless-headphones"
+      "subcategorySlug": "wireless-headphones",
+      "category": "Headphones",
+      "imagePermission": {
+        "status": "pending-review",
+        "evidenceUrl": null,
+        "note": "A source URL or attribution is not proof of reuse permission."
+      }
     }
   ],
   "verificationPolicy": {

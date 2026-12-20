@@ -1,5 +1,401 @@
 {
-  "updatedAt": null,
-  "items": [],
+  "updatedAt": "2026-12-20T09:29:18.359Z",
+  "items": [
+    {
+      "productId": "dyson-airwrap-id-straight-wavy",
+      "productName": "Airwrap i.d. Multi-Styler and Dryer (Straight+Wavy)",
+      "brand": "Dyson",
+      "category": "Beauty",
+      "subcategory": "Hair Stylers",
+      "manufacturerPage": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+      "existingImage": {
+        "url": "https://down-id.img.susercontent.com/file/id-11134207-81ztg-mfc2p4iodwy0ad",
+        "sourcePage": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [],
+      "fetchStatus": "unavailable: HTTP 403",
+      "checkedAt": "2026-12-20T09:29:13.674Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "biodance-bio-collagen-real-deep-mask",
+      "productName": "Bio-Collagen Real Deep Mask (34 g)",
+      "brand": "Biodance",
+      "category": "Beauty",
+      "subcategory": "Face Masks",
+      "manufacturerPage": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+      "existingImage": {
+        "url": "https://images-static.nykaa.com/media/catalog/product/c/4/c44dc92BIOAE00000009p_12.jpg",
+        "sourcePage": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://biodance.com/cdn/shop/files/2510_4_388c8df8-fc8d-45eb-af91-a9d884fad801.jpg?v=1761116311&width=1920",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "http://biodance.com/cdn/shop/files/2510_4_388c8df8-fc8d-45eb-af91-a9d884fad801.jpg?v=1761116311",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:13.581Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "eos-vanilla-cashmere-body-lotion",
+      "productName": "Shea Better Vanilla Cashmere Body Lotion",
+      "brand": "eos",
+      "category": "Beauty",
+      "subcategory": "Body Lotions",
+      "manufacturerPage": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+      "existingImage": {
+        "url": "https://media.ultainc.com/i/ulta/2601395?h=500&w=500",
+        "sourcePage": "https://www.ulta.com/p/shea-better-24hr-moisture-body-lotion-pimprod2035036?sku=2601395",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://evolutionofsmooth.com/cdn/shop/files/EOS_BLFlipCap_PDP_VC_AllureBadge_2026_1000x1161_ed15a97a-0ada-46e9-b5ed-1bb9393b521e.jpg?v=1780655327&width=1920",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "http://evolutionofsmooth.com/cdn/shop/files/EOS_BLFlipCap_PDP_VC_AllureBadge_2026_1000x1161_ed15a97a-0ada-46e9-b5ed-1bb9393b521e.jpg?v=1780655327",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:12.920Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "medicube-zero-pore-pad-2",
+      "productName": "Zero Pore Pad 2.0 (70 pads)",
+      "brand": "medicube",
+      "category": "Beauty",
+      "subcategory": "Exfoliating Toner Pads",
+      "manufacturerPage": "https://medicube.us/products/zero-pore-pad-1",
+      "existingImage": {
+        "url": "https://cdn11.bigcommerce.com/s-273t5audlz/images/stencil/1280x1280/products/7026/7485/MEDICUBE_2024_ZERO_PORE_PAD_2.0_70_PCS_155_G__30933.1773905711.png?c=1",
+        "sourcePage": "https://medicube.us/products/zero-pore-pad-1",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://medicube.us/cdn/shop/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8_1335x.jpg?v=1734678669",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://medicube.us/cdn/shop/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8.jpg?v=1734678669&width=1920",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "http://medicube.us/cdn/shop/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8.jpg?v=1734678669",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:13.397Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "google-fitbit-air",
+      "productName": "Fitbit Air",
+      "brand": "Google",
+      "category": "Fitness",
+      "subcategory": "Screenless Fitness Trackers",
+      "manufacturerPage": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+      "existingImage": {
+        "url": "https://www.01net.com/app/uploads/2026/05/Design-sans-titre-3-1-1360x907.jpg",
+        "sourcePage": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:16.546Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "garmin-forerunner-970",
+      "productName": "Forerunner 970",
+      "brand": "Garmin",
+      "category": "Fitness",
+      "subcategory": "GPS Smartwatches",
+      "manufacturerPage": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+      "existingImage": {
+        "url": "https://www.meimaris.com/images/detailed/23/010-02969-00_1.jpg",
+        "sourcePage": "https://www.garmin.com/en-US/p/886725",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://s34181.pcdn.co/en-US/newsroom/wp-content/uploads/2025/05/Forerunner-570970-hero-image-1480x975.jpg",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:16.891Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "apple-watch-ultra-3",
+      "productName": "Watch Ultra 3",
+      "brand": "Apple",
+      "category": "Fitness",
+      "subcategory": "GPS Smartwatches",
+      "manufacturerPage": "https://support.apple.com/en-in/125095",
+      "existingImage": {
+        "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MG9K4ref_VW_34FR%2Bwatch-case-49-titanium-black-ultra3_VW_34FR%2Bwatch-face-49-alpine-ultra3_VW_34FR_GEO_US?.v=Z0VDUjM1WHl2WkprT2lXU0lRQWRHM2pDV2hhem5qNnpDenFtKzI1OXdzWjRaeVR4RW9XWXhWVHRHeXZEa3AwcDZpTzZlS09Bd0x4ZHpLanhpRFM3bEhJeTlvZUg2NDJab29oaTJoOXRFQXFrN2hMODArNDBKaEpIbGhiMk9pVXhiMGNjdzZmeHloYWdnMkE2TWp3Yjd0QklvcVdBUUxGZWFmZVdmUjUwQ0lUelNhcHpDQzNBbDNPVVgwUDlHeEpzMWs3YlppMnB3dVZOcTdaMkpaOGQvdw&fmt=png-alpha&hei=2000&wid=2000",
+        "sourcePage": "https://www.apple.com/shop/buy-watch/apple-watch-ultra/49mm-cellular-black-titanium-light-blue-alpine-loop",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:16.586Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "whoop-5",
+      "productName": "WHOOP 5.0",
+      "brand": "WHOOP",
+      "category": "Fitness",
+      "subcategory": "Screenless Fitness Trackers",
+      "manufacturerPage": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/",
+      "existingImage": {
+        "url": "https://m.media-amazon.com/images/I/61ryxDMqRUL._UXTMWIDTH_UYTMHEIGHT_.jpg",
+        "sourcePage": "https://www.whoop.com/us/en/thelocker/whoop-5-0/",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [],
+      "fetchStatus": "unavailable: HTTP 403",
+      "checkedAt": "2026-12-20T09:29:16.992Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "sennheiser-momentum-4",
+      "productName": "MOMENTUM 4 Wireless",
+      "brand": "Sennheiser",
+      "category": "Headphones",
+      "subcategory": "Wireless Headphones",
+      "manufacturerPage": "https://us.sennheiser-hearing.com/products/momentum-4-wireless",
+      "existingImage": {
+        "url": "https://in.sennheiser-hearing.com/cdn/shop/files/momentum4wirelessvariantimage.webp?v=1765179175",
+        "sourcePage": "https://us.sennheiser-hearing.com/products/momentum-4-wireless",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://us.sennheiser-hearing.com/cdn/shop/files/MOMENTUM_4_Black.jpg?v=1759511980&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://us.sennheiser-hearing.com/cdn/shop/files/MOMENTUM_4_Brown.jpg?v=1767743479&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://us.sennheiser-hearing.com/cdn/shop/files/MOMENTUM_4_Wireless_Graphite.jpg?v=1767743479&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://us.sennheiser-hearing.com/cdn/shop/files/MOMENTUM_4_Teal.jpg?v=1767998075&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://us.sennheiser-hearing.com/cdn/shop/files/Sennheiser_MOMENTUM_4_Wireless_White.jpg?v=1767743479&width=1200",
+          "method": "schema.org Product image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:18.124Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "bose-qc-ultra-2",
+      "productName": "QuietComfort Ultra Headphones (2nd Gen)",
+      "brand": "Bose",
+      "category": "Headphones",
+      "subcategory": "Wireless Headphones",
+      "manufacturerPage": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+      "existingImage": {
+        "url": "https://cdn.lesnumeriques.com/optim/product/77/77013/b67351c6-qc-ultra-headphones-2e-generation__1200_1200__overflow.jpg",
+        "sourcePage": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://assets.bosecreative.com/transform/739c40d2-12f4-41bb-932e-4c47a39eaeb4/FY27_QCUHIILE27-OlvGrn_CREA-1174_PDP_EcomGal1_Silo_1500x1120?format=avif&amp;quality=95&amp;io=width:816,height:667,transform:fit",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:17.774Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "beats-studio-pro",
+      "productName": "Studio Pro",
+      "brand": "Beats",
+      "category": "Headphones",
+      "subcategory": "Wireless Headphones",
+      "manufacturerPage": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "existingImage": {
+        "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000",
+        "sourcePage": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://www.beatsbydre.com/content/dam/beats/web/product/headphones/studiopro-wireless/global/serp/studiopro-pdp-global-serp-black.jpg",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://www.beatsbydre.com/content/dam/beats/web/product/headphones/studiopro-wireless/global/og/studiopro-global-ogimage.jpg",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:18.359Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "sony-wh1000xm6",
+      "productName": "WH-1000XM6",
+      "brand": "Sony",
+      "category": "Headphones",
+      "subcategory": "Wireless Headphones",
+      "manufacturerPage": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+      "existingImage": {
+        "url": "https://t-mobile.scene7.com/is/image/Tmusprod/610214688767-frontimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off",
+        "sourcePage": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [],
+      "fetchStatus": "unavailable: HTTP 403",
+      "checkedAt": "2026-12-20T09:29:17.113Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "owala-freesip-24oz",
+      "productName": "FreeSip Stainless Steel (24 oz)",
+      "brand": "Owala",
+      "category": "Home & Kitchen",
+      "subcategory": "Water Bottles",
+      "manufacturerPage": "https://owalalife.com/products/freesip",
+      "existingImage": {
+        "url": "https://down-my.img.susercontent.com/file/sg-11134275-8258z-mrgswe5p8phj1e",
+        "sourcePage": "https://owalalife.com/products/freesip",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0439/2537/3087/files/Owala-brand-logo400x400.png?v=1760045540",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:14.895Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "stanley-quencher-h2o-30oz",
+      "productName": "Quencher H2.0 FlowState Tumbler (30 oz)",
+      "brand": "Stanley",
+      "category": "Home & Kitchen",
+      "subcategory": "Insulated Tumblers",
+      "manufacturerPage": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+      "existingImage": {
+        "url": "https://au.stanley1913.com/cdn/shop/files/Web_PNG_Square-The_Quencher_H2.O_FlowState_Tumbler_30OZ_-_Peach_Whip_Gloss_-_Front.png?v=1772572549&width=600",
+        "sourcePage": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-The_Quencher_H2.0_Flowstate_Tumbler-30_oz_0.89_L-Black_Geode-Front.png?v=1792692776&width=800",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-The_Quencher_H2.0_Flowstate_Tumbler-30_oz_0.89_L-Beetroot_Shimmer-Front_7c74c76a-9bba-4c81-b2e3-7e62bbc722b3.png?v=1794928932&width=800",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-The_Quencher_H2.0_Flowstate_Tumbler-30_oz_0.89_L-Salt_Shimmer-Front_7c3b95cc-ddce-4fd8-b081-afe5340240bc.png?v=1794929000&width=800",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-The_Quencher_H2.0_FlowState_Tumbler_30OZ_-_Dawn_Spiral_-_Front.png?v=1770739956&width=800",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://www.stanley1913.com/cdn/shop/files/Web_PNG_Square-TheQuencherH2.0FlowStateTumbler30OZ-Daffodil-Front.png?v=1769103132&width=800",
+          "method": "schema.org Product image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:14.201Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "owala-smoothsip-slider-20oz",
+      "productName": "SmoothSip Slider (20 oz)",
+      "brand": "Owala",
+      "category": "Home & Kitchen",
+      "subcategory": "Travel Coffee Mugs",
+      "manufacturerPage": "https://owalalife.com/products/smoothsip-slider",
+      "existingImage": {
+        "url": "https://owalalife.jp/cdn/shop/files/smoothship-20oz-sugar-high-5.png?v=1770171672&width=1080",
+        "sourcePage": "https://owalalife.com/products/smoothsip-slider",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0439/2537/3087/files/Owala-brand-logo400x400.png?v=1760045540",
+          "method": "Open Graph image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:15.418Z",
+      "reviewRequired": true
+    },
+    {
+      "productId": "hydrojug-traveler-40oz",
+      "productName": "Traveler (40 oz)",
+      "brand": "HydroJug",
+      "category": "Home & Kitchen",
+      "subcategory": "Water Bottles",
+      "manufacturerPage": "https://www.thehydrojug.com/products/black-40oz-traveler",
+      "existingImage": {
+        "url": "https://www.thehydrojug.com/cdn/shop/files/TRVL-Sweetpea-WPI-1_1.png?v=1769465316&width=2048",
+        "sourcePage": "https://www.thehydrojug.com/products/sweet-pea-40oz-traveler",
+        "permissionStatus": "pending-review"
+      },
+      "imageCandidates": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0110/7827/1033/files/TRVL-Black-1WPI.png?v=1782838836&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0110/7827/1033/files/Amazon-ProductImages-TRVL-Black-9.png?v=1738613277&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0110/7827/1033/files/TRVL-Black-5WPI.png?v=1782838836&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0110/7827/1033/files/TRVL-Black-2WPI.png?v=1782838837&width=1200",
+          "method": "schema.org Product image"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0110/7827/1033/files/TRVL-Black-3WPI.png?v=1782838836&width=1200",
+          "method": "schema.org Product image"
+        }
+      ],
+      "fetchStatus": "checked",
+      "checkedAt": "2026-12-20T09:29:16.163Z",
+      "reviewRequired": true
+    }
+  ],
   "pipelineEnabledAt": "2026-12-20"
 }
