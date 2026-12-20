@@ -15,7 +15,8 @@
     "separateEvidence": "Manufacturer specifications, retailer offers, customer reviews, independent testing and editorial opinion must remain distinct.",
     "unknownValues": "Use unavailable or not verified rather than guessing.",
     "changeHandling": "Automated checks may flag reachable/unreachable pages or content changes; a human must review factual changes before marking claims verified.",
-    "mediaRights": "Record image/media source and usage permission; a publicly accessible image is not automatically reusable."
+    "mediaRights": "Record image/media source and usage permission; a publicly accessible image is not automatically reusable.",
+    "noBlanketVerification": "A product-level verified label must never be inferred from the existence of a manufacturer URL. Verification applies to each individual claim."
   },
   "statusLabels": [
     "source-linked",
@@ -31,5 +32,32 @@
     "editorialClaims": 90,
     "mediaRights": 365
   },
-  "automationLimit": "Scheduled jobs check source URL availability. They do not establish factual correctness, detect every page change, or create live retailer feeds."
+  "automationLimit": "Scheduled jobs check source URL availability. They do not establish factual correctness, detect every page change, or create live retailer feeds.",
+  "perSpecificationEvidence": {
+    "requiredForEveryProduct": true,
+    "requiredFields": [
+      "status",
+      "checkedAt",
+      "note"
+    ],
+    "statuses": [
+      "verified",
+      "not-verified",
+      "verification-overdue",
+      "source-unavailable"
+    ],
+    "verifiedRequires": [
+      "https sourceUrl",
+      "checkedAt",
+      "evidence note"
+    ],
+    "productStatusRule": "A product may be labelled fully verified only when every displayed specification has status verified. Otherwise show the verified count and retain unverified labels for all other claims.",
+    "coverage": [
+      "Electronics",
+      "Home & Kitchen",
+      "Beauty",
+      "Fitness",
+      "all future categories"
+    ]
+  }
 }
