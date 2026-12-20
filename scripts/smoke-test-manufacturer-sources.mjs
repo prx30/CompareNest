@@ -71,7 +71,9 @@ const lines = [
 for (let i = 0; i < sources.length; i++) {
   const source = sources[i];
   const result = results[i];
-  const status = result.error ? 'NEEDS ADAPTER / SOURCE CHECK' : 'EXTRACTED';
+  const identityFields = new Set(['name', 'brand', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14', 'color', 'category', 'manufacturer']);
+  const specificationFields = Object.keys(result.fields || {}).filter(key => !identityFields.has(key));
+  const status = result.error ? 'NEEDS ADAPTER / SOURCE CHECK' : specificationFields.length ? 'SPEC FIELDS EXTRACTED' : 'IDENTITY ONLY / NEEDS SPEC ADAPTER';
   const adapter = result.adapter || '—';
   const fields = Object.keys(result.fields || {});
   lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
