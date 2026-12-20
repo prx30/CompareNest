@@ -91,7 +91,7 @@ export function extractSpecificationTableFields(html) {
     const firstCells = rows[0]?.[1]?.match(/<(?:th|td)\b[^>]*>[\s\S]*?<\/(?:th|td)>/gi) || [];
     const headerText = firstCells.map(htmlText).join(' ').toLowerCase();
     const marked = /(?:class|id|aria-label)=["'][^"']*(?:specification|specs|technical|product-details)[^"']*["']/i.test(attrs);
-    const headed = /specification|technical details/.test(headerText) && /value|details|description/.test(headerText);
+    const headed = (/specification|technical details/.test(headerText) && /value|details|description/.test(headerText)) || (/mode/.test(headerText) && /battery life/.test(headerText));
     if (!marked && !headed) continue;
     for (const row of rows) {
       const cells = [...row[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(match => htmlText(match[2]));
