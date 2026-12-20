@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/detect-product-spec-changes.mjs'
       - 'data/**/*.json'
+      - '!data/source-snapshots.json'
       - 'content/queue/**/*.json'
       - '.github/workflows/product-spec-change-monitor.yml'
   schedule:
