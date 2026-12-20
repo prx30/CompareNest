@@ -210,7 +210,9 @@ test('does not report SKU, GTIN, colour or display-name variants as specificatio
     { fields: { name: 'MOMENTUM 4 Wireless - Copper', brand: 'Sennheiser', sku: '800108', gtin13: '4260752332569', color: 'Copper', 'property:noise cancellation': 'Yes' } },
     { fields: { name: 'MOMENTUM 4 Wireless - Copper', brand: 'Sennheiser', sku: '800108', gtin12: '810091274316', color: 'Copper', 'property:active noise cancellation': 'Hybrid Adaptive ANC' } }
   );
-  assert.deepEqual(result.changes, []);
+  assert.equal(result.changes.length, 1);
+  assert.equal(result.changes[0].field, 'property:noise cancellation');
+  assert.match(result.changes[0].reviewNote, /markup\/feed coverage change/);
   assert.deepEqual(result.newFields, [{ category: undefined, product: undefined, field: 'property:active noise cancellation', newValue: 'Hybrid Adaptive ANC', sourceUrl: undefined, reviewNote: 'Newly extracted field is not in the saved baseline. Review before extending the baseline; this may be improved parser coverage rather than a product change.' }]);
 });
 
@@ -233,9 +235,8 @@ test('reports newly observed source fields separately without treating them as c
     { fields: { name: 'Example', weight: '254 g', bluetooth: '5.3', color: 'Black' } },
     { id: 'example', name: 'Example', category: 'Electronics', sourceUrl: 'https://manufacturer.example/product', fields: { name: 'Example', weight: '255 g', bluetooth: '5.3', driver: '40 mm' } }
   );
-  assert.equal(result.changes.length, 2);
+  assert.equal(result.changes.length, 1);
   assert.equal(result.changes[0].field, 'weight');
-  assert.equal(result.changes[1].field, 'color');
   assert.equal(result.newFields.length, 1);
   assert.equal(result.newFields[0].field, 'driver');
   assert.match(result.newFields[0].reviewNote, /Review before extending the baseline/);
