@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="wVOum4OZz3QT5rgUZ-WtrNGsa4gZfenrqS99NGQKCfM">
-<meta name="description" content="CompareNest helps US shoppers compare products with practical buying guides, transparent criteria and verified offers.">
+<meta name="description" content="Discover, compare and evaluate products with clear buying advice from CompareNest.">
 <link rel="canonical" href="https://comparenest.pickbetter.workers.dev/">
 <link rel="stylesheet" href="/assets/site.css">
-<title>CompareNest — Find the right product for you</title>
+<title>CompareNest — Discover. Compare. Choose better.</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CompareNest","url":"https://comparenest.pickbetter.workers.dev/"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L42D2T3MBT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L42D2T3MBT');</script>
@@ -16,44 +16,80 @@
 <header class="site-header">
   <a class="brand" href="/" aria-label="CompareNest home">Compare<span>Nest</span><i>.</i></a>
   <nav aria-label="Main navigation">
-    <a href="#featured">Featured</a><a href="#categories">Categories</a><a href="#how-it-works">How it works</a><a href="/about.html">About</a>
+    <a href="#categories">Categories</a><a href="#discover">Discover</a><a href="#how-it-works">How we compare</a><a href="/about.html">About</a>
   </nav>
-  <a class="nav-cta" href="#featured">Explore guides <span>↗</span></a>
+  <a class="header-link" href="/disclosure.html">Our standards <span>↗</span></a>
 </header>
 <main>
 <section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-dot"></span> SMARTER PICKS START HERE</p>
-    <h1>Good choices.<br><em>Less guesswork.</em></h1>
-    <p class="hero-lede">Thoughtful product comparisons to help you find what fits your life, your needs and your budget.</p>
-    <div class="hero-actions"><a class="button" href="#featured">Explore comparisons <span>↗</span></a><a class="text-link" href="#categories">Browse categories</a></div>
-    <div class="hero-proof"><span>✳</span> Clear criteria&nbsp; · &nbsp;Honest research&nbsp; · &nbsp;Useful advice</div>
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="live-dot"></span> YOUR SHORTCUT TO A SMARTER BUY</p>
+    <h1>Too many choices.<br><em>One clearer decision.</em></h1>
+    <p class="hero-lede">Explore products, understand the differences and find what actually fits your needs — without the noise.</p>
+    <form class="search-box" role="search" onsubmit="return searchProducts(event)">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="product-search">Search products and categories</label>
+      <input id="product-search" type="search" placeholder="What are you looking for? Try headphones, beauty..." autocomplete="off">
+      <button type="submit">Search <span>↗</span></button>
+    </form>
+    <div class="popular-searches"><span>Popular:</span><a href="/category/electronics/">Headphones</a><a href="/category/home-kitchen/">Air fryers</a><a href="/category/beauty/">Skincare</a><a href="/category/fitness/">Fitness gear</a></div>
   </div>
-  <div class="hero-visual" aria-label="Sample product photography">
-    <div class="hero-image hero-image-main"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85" alt="Laptop and electronics on a desk"><span class="image-tag">TECH & EVERYDAY GEAR</span></div>
-    <div class="hero-image hero-image-small"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=85" alt="Makeup and beauty products"></div>
-    <div class="floating-note"><span class="note-icon">✦</span><div><b>Choose with confidence</b><small>Comparisons made clearer.</small></div></div>
-  </div>
-</section>
-<section class="featured section-wrap" id="featured">
-  <div class="section-heading"><div><p class="eyebrow">A FIRST LOOK</p><h2>Explore the possibilities</h2><p class="section-intro">A preview of the kinds of products and buying guides you'll find here.</p></div><span class="section-index">01 / DISCOVER</span></div>
-  <div class="feature-grid">
-    <article class="feature-card"><div class="feature-photo"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85" alt="Wireless headphones product photograph"><span class="sample-pill">SAMPLE IMAGE</span></div><div class="feature-info"><span class="card-category">ELECTRONICS</span><h3>Headphones & audio</h3><p>Explore what matters in your next audio upgrade.</p><span class="coming-label">Comparisons coming soon</span></div></article>
-    <article class="feature-card"><div class="feature-photo"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" alt="Beauty and makeup products"><span class="sample-pill">SAMPLE IMAGE</span></div><div class="feature-info"><span class="card-category">BEAUTY</span><h3>Beauty essentials</h3><p>Find the right tools and everyday favourites.</p><span class="coming-label">Comparisons coming soon</span></div></article>
-    <article class="feature-card"><div class="feature-photo"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" alt="Modern kitchen appliances"><span class="sample-pill">SAMPLE IMAGE</span></div><div class="feature-info"><span class="card-category">HOME & KITCHEN</span><h3>Everyday home upgrades</h3><p>Make practical choices for your space.</p><span class="coming-label">Comparisons coming soon</span></div></article>
+  <div class="hero-side">
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=85" alt="A selection of modern consumer electronics"><span class="photo-caption">MAKE YOUR NEXT BUY COUNT</span></div>
+    <div class="hero-stamp"><strong>Better<br>informed.</strong><span>Not just more options.</span></div>
   </div>
 </section>
-<section class="categories section-wrap" id="categories">
-  <div class="section-heading"><div><p class="eyebrow">FIND YOUR CATEGORY</p><h2>What are you shopping for?</h2><p class="section-intro">Start with a category and discover what to look for.</p></div><span class="section-index">02 / EXPLORE</span></div>
+<section class="trust-strip" aria-label="Our principles">
+  <div><span>01</span><b>Clear comparisons</b><small>See what separates the options</small></div>
+  <div><span>02</span><b>Useful reviews</b><small>Know the strengths and trade-offs</small></div>
+  <div><span>03</span><b>Transparent ratings</b><small>Understand how scores are earned</small></div>
+  <div><span>04</span><b>Smarter value</b><small>Look beyond the sticker price</small></div>
+</section>
+<section class="section-wrap" id="categories">
+  <div class="section-heading"><div><p class="eyebrow">EXPLORE BY CATEGORY</p><h2>What are you shopping for?</h2><p class="section-intro">Start with what you need. We’ll help you narrow down the options.</p></div><a class="section-link" href="#discover">See what’s coming <span>↗</span></a></div>
   <div class="category-grid">
-    <a class="category-tile" href="/category/electronics/"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80" alt=""><span class="category-overlay"><small>01</small><b>Electronics</b><i>Explore category ↗</i></span></a>
-    <a class="category-tile" href="/category/home-kitchen/"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80" alt=""><span class="category-overlay"><small>02</small><b>Home & Kitchen</b><i>Explore category ↗</i></span></a>
-    <a class="category-tile" href="/category/beauty/"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80" alt=""><span class="category-overlay"><small>03</small><b>Beauty</b><i>Explore category ↗</i></span></a>
-    <a class="category-tile" href="/category/fitness/"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" alt=""><span class="category-overlay"><small>04</small><b>Fitness</b><i>Explore category ↗</i></span></a>
+    <a class="category-card" href="/category/electronics/"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=760&q=82" alt="Electronics and devices"><span class="category-shade"></span><span class="category-copy"><small>01 / TECH</small><b>Electronics</b><i>Explore category ↗</i></span></a>
+    <a class="category-card" href="/category/home-kitchen/"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=760&q=82" alt="Modern kitchen"><span class="category-shade"></span><span class="category-copy"><small>02 / HOME</small><b>Home & Kitchen</b><i>Explore category ↗</i></span></a>
+    <a class="category-card" href="/category/beauty/"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=760&q=82" alt="Beauty products"><span class="category-shade"></span><span class="category-copy"><small>03 / BEAUTY</small><b>Beauty</b><i>Explore category ↗</i></span></a>
+    <a class="category-card" href="/category/fitness/"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=760&q=82" alt="Fitness equipment"><span class="category-shade"></span><span class="category-copy"><small>04 / WELLNESS</small><b>Fitness</b><i>Explore category ↗</i></span></a>
   </div>
 </section>
-<section class="method-section" id="how-it-works"><div class="method-inner"><div><p class="eyebrow">OUR APPROACH</p><h2>Less hype.<br><em>More helpful.</em></h2><p>Shopping research should make decisions easier, not noisier. Our goal is to explain the differences that actually matter.</p></div><div class="method-points"><div><span>01</span><div><b>Compare the details</b><p>Focus on features, trade-offs and practical differences.</p></div></div><div><span>02</span><div><b>Keep it transparent</b><p>Show sources and make limitations clear.</p></div></div><div><span>03</span><div><b>Put shoppers first</b><p>Useful guidance without made-up ratings or claims.</p></div></div></div></div></section>
-<section class="closing-cta"><p class="eyebrow">A BETTER WAY TO DECIDE</p><h2>Find what fits.<br><em>Feel good about it.</em></h2><a class="button button-light" href="#categories">Browse categories ↗</a></section>
+<section class="discover-section" id="discover">
+  <div class="section-wrap discover-inner">
+    <div class="section-heading"><div><p class="eyebrow">THE COMPARISON DESK</p><h2>See the product story,<br>not just the price.</h2><p class="section-intro">A preview of the product experience we’re building. Sample cards are illustrative, not live recommendations.</p></div><span class="demo-note">INTERFACE PREVIEW · SAMPLE CONTENT</span></div>
+    <div class="product-grid" id="product-grid">
+      <article class="product-card" data-search="headphones audio electronics wireless">
+        <div class="product-image"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=760&q=85" alt="Illustrative headphones image"><span class="sample-label">SAMPLE</span></div>
+        <div class="product-body"><small class="product-category">ELECTRONICS · AUDIO</small><h3>Wireless headphones</h3><p>A sample product category page with room for reviews, specs and retailer offers.</p><div class="product-meta"><span>Rating <b>Not rated</b></span><span>Price <b>Not available</b></span></div><a href="/compare/demo-headphones/" class="product-action">Preview comparison <span>↗</span></a></div>
+      </article>
+      <article class="product-card" data-search="air fryer kitchen home appliance cooking">
+        <div class="product-image"><img src="https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=760&q=85" alt="Illustrative kitchen appliance image"><span class="sample-label">SAMPLE</span></div>
+        <div class="product-body"><small class="product-category">HOME & KITCHEN</small><h3>Air fryers</h3><p>Compare capacity, cooking performance, ease of cleaning and running costs.</p><div class="product-meta"><span>Rating <b>Not rated</b></span><span>Price <b>Not available</b></span></div><a href="/category/home-kitchen/" class="product-action">Explore category <span>↗</span></a></div>
+      </article>
+      <article class="product-card" data-search="skincare beauty makeup serum">
+        <div class="product-image"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=760&q=85" alt="Illustrative skincare products image"><span class="sample-label">SAMPLE</span></div>
+        <div class="product-body"><small class="product-category">BEAUTY · SKINCARE</small><h3>Skincare essentials</h3><p>Understand ingredients, product types, suitability and value before buying.</p><div class="product-meta"><span>Rating <b>Not rated</b></span><span>Price <b>Not available</b></span></div><a href="/category/beauty/" class="product-action">Explore category <span>↗</span></a></div>
+      </article>
+    </div>
+    <p class="no-results" id="no-results" hidden>No matching sample categories yet. Try electronics, kitchen, beauty or fitness.</p>
+  </div>
+</section>
+<section class="rating-section" id="how-it-works">
+  <div class="rating-copy"><p class="eyebrow">OUR REVIEW PROMISE</p><h2>A score should<br><em>mean something.</em></h2><p>We’re building a transparent review framework that explains what was assessed, what evidence supports it and where the limits are.</p><a href="/about.html" class="text-link">How we work <span>↗</span></a></div>
+  <div class="rating-panel">
+    <div class="rating-panel-head"><div><small>COMPARENEST SCORE</small><h3>Our rating framework</h3></div><span class="score-placeholder">— / 10</span></div>
+    <div class="rating-row"><span>Performance & quality</span><b>Evidence required</b></div>
+    <div class="rating-row"><span>Features & usability</span><b>Evidence required</b></div>
+    <div class="rating-row"><span>Value for money</span><b>Evidence required</b></div>
+    <div class="rating-row"><span>Reliability & support</span><b>Evidence required</b></div>
+    <div class="rating-foot">No product score is published until its sources and evaluation are documented. Hands-on testing will be labelled separately.</div>
+  </div>
+</section>
+<section class="next-section"><div><p class="eyebrow">BUILT AROUND BETTER DECISIONS</p><h2>Find it. Understand it.<br><em>Choose with confidence.</em></h2><p>Product discovery, useful reviews and clear comparisons — coming together in one place.</p></div><a class="button" href="#categories">Explore categories <span>↗</span></a></section>
 </main>
-<footer class="site-footer"><a class="brand" href="/">Compare<span>Nest</span><i>.</i></a><p>Compare smarter. Choose confidently.</p><div class="footer-links"><a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a></div><small>© 2026 CompareNest. Product photos are illustrative placeholders.</small></footer>
+<footer class="site-footer"><a class="brand" href="/">Compare<span>Nest</span><i>.</i></a><p>Compare smarter. Choose confidently.</p><div class="footer-links"><a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a></div><small>© 2026 CompareNest. Sample imagery is illustrative. Product ratings and offers are not yet available.</small></footer>
+<script>
+function searchProducts(event){event.preventDefault();const input=document.getElementById('product-search');const query=input.value.trim().toLowerCase();const cards=[...document.querySelectorAll('.product-card')];let shown=0;cards.forEach(card=>{const match=!query||card.dataset.search.includes(query)||card.textContent.toLowerCase().includes(query);card.hidden=!match;if(match)shown++;});document.getElementById('no-results').hidden=shown!==0;document.getElementById('discover').scrollIntoView({behavior:'smooth'});return false;}
+document.getElementById('product-search').addEventListener('input',function(){if(!this.value.trim()){document.querySelectorAll('.product-card').forEach(card=>card.hidden=false);document.getElementById('no-results').hidden=true;}});
+</script>
 </body></html>
