@@ -24,8 +24,8 @@ const sources = [
   {
     id: 'smoke-fitness-garmin-forerunner-265',
     category: 'Fitness',
-    name: 'Garmin Forerunner 265 specifications',
-    url: 'https://www.garmin.com/en-US/compare/?compareProduct=886785'
+    name: 'Garmin Forerunner 265 battery specifications',
+    url: 'https://support.garmin.com/en-US/?faq=daNp4hnaAZ9Fg1XdFcZez5&productID=886785&tab=topics'
   }
 ];
 
