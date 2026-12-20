@@ -83,6 +83,23 @@ test('does not conflate conditional battery-life specifications', () => {
   assert.deepEqual(result.differences, []);
 });
 
+test('extracts only explicit Shopify product and variant fields', () => {
+  const fields = extractShopifyProductFields({
+    title: 'Kitchen Blender', vendor: 'Example Home', product_type: 'Blender',
+    variants: [{ available: true, sku: 'BL-200', barcode: '1234567890123', weight: 1800, weight_unit: 'g', options: ['Black'] }],
+    options: [{ name: 'Color' }], tags: ['1000 watts'], body_html: '<p>1000 watts</p>'
+  });
+  assert.equal(fields.name, 'Kitchen Blender');
+  assert.equal(fields.brand, 'Example Home');
+  assert.equal(fields.category, 'Blender');
+  assert.equal(fields.sku, 'BL-200');
+  assert.equal(fields.gtin, '1234567890123');
+  assert.equal(fields.weight, '1800 g');
+  assert.equal(fields['variant:color'], 'Black');
+  assert.equal(Object.keys(fields).some(key => key.includes('watt')), false);
+  assert.deepEqual(extractShopifyProductFields({ variants: [] }), {});
+});
+
 test('extracts schema.org Product microdata without guessing arbitrary page text', () => {
   const html = '<div itemscope itemtype="https://schema.org/Product"><span itemprop="name">Kitchen Blender</span><meta itemprop="model" content="BL-200"><span itemprop="weight">1.8 kg</span></div>';
   const fields = extractStructuredProductFields(html);
