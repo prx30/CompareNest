@@ -155,6 +155,32 @@ test('extracts labelled specification list entries from a Product Specifications
   assert.equal(fields['property:material'], 'BPA-free copolyester');
 });
 
+test('falls back to a second official source URL when the primary source is blocked', async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async url => {
+    calls.push(String(url));
+    if (String(url).includes('primary.example')) return new Response('', { status: 403 });
+    return new Response('<table class="technical-specifications"><tr><td>Weight</td><td>254 g</td></tr></table>', { status: 200 });
+  };
+  try {
+    const result = await fetchSnapshot({
+      id: 'fallback-test',
+      name: 'Fallback test product',
+      brand: 'Example',
+      category: 'Headphones',
+      source: { url: 'https://primary.example/product', fallbackUrls: ['https://fallback.example/specifications'] },
+      specs: { Weight: '254 g' }
+    });
+    assert.equal(result.error, undefined);
+    assert.equal(result.sourceUrl, 'https://fallback.example/specifications');
+    assert.equal(result.fields['property:weight'], '254 g');
+    assert.equal(calls.filter(url => url.includes('primary.example')).length, 3);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('retries a transient manufacturer HTTP 403 before accepting a successful response', async () => {
   let calls = 0;
   const response = await fetchManufacturerPage(
