@@ -434,6 +434,40 @@ export function compareCatalogueSpecs(product, fields) {
   return { differences, unmatched, matched: Object.keys(product.specs || {}).length - unmatched.length };
 }
 
+export function compareSourceSnapshots(previous, current) {
+  const changes = [];
+  const newFields = [];
+  for (const [field, newValue] of Object.entries(current.fields || {})) {
+    const oldValue = previous.fields?.[field];
+    if (oldValue == null) {
+      newFields.push({
+        category: current.category,
+        product: current.name,
+        field,
+        newValue,
+        sourceUrl: current.sourceUrl,
+        reviewNote: 'Newly extracted field is not in the saved baseline. Review before extending the baseline; this may be improved parser coverage rather than a product change.'
+      });
+    } else if (oldValue !== newValue) {
+      changes.push({ category: current.category, product: current.name, field, oldValue, newValue, sourceUrl: current.sourceUrl });
+    }
+  }
+  for (const [field, oldValue] of Object.entries(previous.fields || {})) {
+    if (!(field in (current.fields || {}))) {
+      changes.push({
+        category: current.category,
+        product: current.name,
+        field,
+        oldValue,
+        newValue: '[not present in current structured data]',
+        sourceUrl: current.sourceUrl,
+        reviewNote: 'May be a markup/feed coverage change, not a specification change.'
+      });
+    }
+  }
+  return { changes, newFields };
+}
+
 function sourceUrlFor(product) {
   return product.source?.url || product.manufacturerUrl || product.sourceUrl || product.source_urls?.[0] || null;
 }
@@ -576,6 +610,7 @@ async function main() {
   }
 
   const changes = [];
+  const newFields = [];
   const newProducts = [];
   const coveragePending = [];
   const specCoverageById = new Map(catalogueChecks.map(({ snapshot, result }) => [snapshot.id, result.matched]));
@@ -588,13 +623,9 @@ async function main() {
       continue;
     }
     if (current.error) continue;
-    for (const [field, newValue] of Object.entries(current.fields)) {
-      const oldValue = previous.fields?.[field];
-      if (oldValue != null && oldValue !== newValue) changes.push({ category: current.category, product: current.name, field, oldValue, newValue, sourceUrl: current.sourceUrl });
-    }
-    for (const [field, oldValue] of Object.entries(previous.fields || {})) {
-      if (!(field in current.fields)) changes.push({ category: current.category, product: current.name, field, oldValue, newValue: '[not present in current structured data]', sourceUrl: current.sourceUrl, reviewNote: 'May be a markup/feed coverage change, not a specification change.' });
-    }
+    const comparison = compareSourceSnapshots(previous, current);
+    changes.push(...comparison.changes);
+    newFields.push(...comparison.newFields);
   }
 
   const summary = [
@@ -607,6 +638,7 @@ async function main() {
     'Source/extraction issues: ' + failed.length,
     'Detected source adapters: ' + [...new Set(snapshots.filter(item => item.adapter).map(item => item.adapter))].join(', '),
     'Source snapshot differences: ' + changes.length,
+    'Newly observed structured fields awaiting review: ' + newFields.length,
     'Saved catalogue specs differing from manufacturer data: ' + catalogueDifferences.length,
     'Saved specs without a matching structured source field: ' + catalogueCoverageGaps.length, '',
     '## Saved catalogue vs current manufacturer source',
@@ -618,6 +650,8 @@ async function main() {
     '## Specifications without structured-source coverage',
     ...(catalogueCoverageGaps.length ? catalogueCoverageGaps.map(c => '- ' + c.category + ' / ' + c.product + ' / ' + c.field) : ['None']), '',
     ...markdownTable(changes), '',
+    '## Newly observed structured fields (not automatically added to baseline)',
+    ...(newFields.length ? newFields.map(item => '- ' + item.category + ' / ' + item.product + ' / ' + item.field + ': ' + item.newValue + ' — ' + item.reviewNote) : ['None']), '',
     '## New products requiring baseline review',
     ...(newProducts.filter(p => !coveragePending.includes(p)).length ? newProducts.filter(p => !coveragePending.includes(p)).map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + ')') : ['None']), '',
     '## Products not baselined because no saved specification matched',
