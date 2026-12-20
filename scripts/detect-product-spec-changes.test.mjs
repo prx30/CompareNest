@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -174,6 +174,21 @@ test('extracts values only from explicitly labelled manufacturer specification t
   assert.equal(fields['property:battery life'], 'Up to 30 hours');
   assert.equal(fields['property:marketing headline'], undefined);
   assert.deepEqual(extractSpecificationTableFields('<table><tr><td>Weight</td><td>200 g</td></tr></table>'), {});
+});
+
+test('extracts explicit specifications from ProductGroup JSON-LD descriptions', () => {
+  const fields = extractProductDescriptionFields('<h2>3. Technical Specifications</h2><p>42 mm dynamic transducers with a specified frequency range of 6 Hz–22 kHz. A built-in 700 mAh lithium-ion battery recharges through USB-C.</p><p>Up to 60-hour battery life and Adaptive ANC.</p>');
+  assert.equal(fields['property:driver size'], '42 mm');
+  assert.equal(fields['property:frequency response'], '6 Hz–22 kHz');
+  assert.equal(fields['property:battery capacity'], '700 mAh');
+  assert.equal(fields['property:charging'], 'USB-C');
+  assert.equal(fields['property:battery life'], 'Up to 60 hours');
+  assert.equal(fields['property:noise cancellation'], 'Yes');
+
+  const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProductGroup","name":"MOMENTUM 4","description":"<h2>3. Technical Specifications</h2><p>42 mm dynamic transducers and 700 mAh lithium-ion battery.</p><p>Up to 60-hour battery life.</p>"}</script>';
+  const structured = extractStructuredProductFields(html);
+  assert.equal(structured['property:driver size'], '42 mm');
+  assert.equal(structured['property:battery capacity'], '700 mAh');
 });
 
 test('extracts only explicit Shopify product and variant fields', () => {
