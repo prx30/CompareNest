@@ -382,3 +382,10 @@ test('extracts schema.org Product microdata without guessing arbitrary page text
   assert.equal(fields.weight, '1.8 kg');
   assert.deepEqual(extractStructuredProductFields('<div><span itemprop="name">Not a product</span></div>'), {});
 });
+
+test('extracts the Schema.org Product.specification property as well as additionalProperty', () => {
+  const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Tumbler","specification":[{"@type":"PropertyValue","name":"Capacity","value":"30 oz"},{"@type":"PropertyValue","propertyID":"Material","value":"Stainless steel"}]}</script>';
+  const fields = extractStructuredProductFields(html);
+  assert.equal(fields['property:capacity'], '30 oz');
+  assert.equal(fields['property:material'], 'Stainless steel');
+});
