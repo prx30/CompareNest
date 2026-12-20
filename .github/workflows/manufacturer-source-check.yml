@@ -1,4 +1,4 @@
-name: Manufacturer source link check
+name: Site-wide source link check
 on:
   schedule:
     - cron: '30 8 * * 1'
@@ -11,5 +11,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Check manufacturer source page availability
+      - name: Check source links across all categories and editorial content
         run: node scripts/check-manufacturer-sources.mjs
