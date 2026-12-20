@@ -100,6 +100,25 @@ test('extracts only explicit Shopify product and variant fields', () => {
   assert.deepEqual(extractShopifyProductFields({ variants: [] }), {});
 });
 
+test('extracts structured WooCommerce Store API product fields only', () => {
+  const fields = extractWooCommerceStoreProductFields({
+    name: 'Smart Blender', sku: 'SB-500', type: 'simple', weight: '2.4',
+    categories: [{ name: 'Kitchen Appliances' }],
+    dimensions: { length: '20', width: '15', height: '35' },
+    attributes: [{ name: 'Power', terms: [{ name: '500 W' }] }, { name: 'Capacity', terms: [{ name: '1.5 L' }] }],
+    description: 'Marketing copy that must not be parsed as specifications'
+  });
+  assert.equal(fields.name, 'Smart Blender');
+  assert.equal(fields.sku, 'SB-500');
+  assert.equal(fields.weight, '2.4');
+  assert.equal(fields.category, 'Kitchen Appliances');
+  assert.equal(fields['property:power'], '500 W');
+  assert.equal(fields['property:capacity'], '1.5 L');
+  assert.match(fields.dimensions, /length: 20/);
+  assert.equal(Object.keys(fields).some(key => key.includes('marketing')), false);
+  assert.deepEqual(extractWooCommerceStoreProductFields({ description: 'no product name' }), {});
+});
+
 test('extracts schema.org Product microdata without guessing arbitrary page text', () => {
   const html = '<div itemscope itemtype="https://schema.org/Product"><span itemprop="name">Kitchen Blender</span><meta itemprop="model" content="BL-200"><span itemprop="weight">1.8 kg</span></div>';
   const fields = extractStructuredProductFields(html);
