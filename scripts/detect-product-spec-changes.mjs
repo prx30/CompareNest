@@ -144,6 +144,25 @@ export function extractSennheiserSpecificationFields(html) {
   return fields;
 }
 
+export function extractOwalaSpecificationFields(html, product = {}) {
+  const fields = {};
+  const text = htmlText(html);
+  const capacity = String(product.specs?.Capacity || product.name || '').match(/(12|20|24|30|32|40)\\s*oz/i)?.[1];
+  const dimensionLines = [...text.matchAll(/(?:^|\\s)(12|20|24|30|32|40)\\s*oz\\s*:\\s*([0-9.]+\\s*\\([^)]*\\)\\s*x\\s*[0-9.]+\\s*\\([^)]*\\)(?:\\s*x\\s*[0-9.]+\\s*\\([^)]*\\))?)/gi)];
+  const dimension = dimensionLines.find(match => !capacity || match[1] === capacity);
+  if (dimension) fields['property:dimensions'] = dimension[2].replace(/\\s+/g, ' ').trim();
+  const features = [...html.matchAll(/<li\\b[^>]*>([\\s\\S]*?)<\\/li>/gi)].map(match => htmlText(match[1])).filter(Boolean);
+  const joined = features.join(' | ').toLowerCase();
+  if (/triple[- ]layer(?:ed)?(?:,?\\s+vacuum)?[- ]insulated/.test(joined)) fields['property:insulation'] = 'Triple-layered, vacuum-insulated';
+  if (/leak[- ]proof lid/.test(joined)) fields['property:lid'] = 'Leak-proof lid';
+  if (/dishwasher[- ]safe lid and hand[- ]washable cup/.test(joined)) fields['property:care'] = 'Dishwasher-safe lid and hand-washable cup';
+  if (/18\\/8 food[- ]grade stainless steel/.test(joined)) fields['property:material'] = '18/8 food-grade stainless steel';
+  if (/cup holder friendly/.test(joined)) fields['property:features'] = 'Cup holder friendly';
+  if (capacity && new RegExp('\\\\b' + capacity + '\\\\s*oz\\\\s+water bottle','i').test(text)) fields['property:capacity'] = capacity + ' oz';
+  if (/patented freesip spout/.test(joined)) fields['property:spout'] = 'Patented FreeSip spout';
+  return fields;
+}
+
 export function extractSpecificationTableFields(html) {
   const fields = {};
   for (const table of html.matchAll(/<table\b([^>]*)>([\s\S]*?)<\/table>/gi)) {
@@ -625,6 +644,9 @@ export async function fetchSnapshot(product) {
         const tableFields = extractSpecificationTableFields(html);
         for (const [key, value] of Object.entries(tableFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(tableFields).length) adapters.push('manufacturer-specification-table');
+        const owalaFields = extractOwalaSpecificationFields(html, product);
+        for (const [key, value] of Object.entries(owalaFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(owalaFields).length) adapters.push('owala-product-details');
         const sennheiserFields = extractSennheiserSpecificationFields(html);
         for (const [key, value] of Object.entries(sennheiserFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(sennheiserFields).length) adapters.push('sennheiser-specification-divs');
