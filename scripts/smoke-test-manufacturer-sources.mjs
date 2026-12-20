@@ -4,6 +4,24 @@ import { fetchSnapshot } from './detect-product-spec-changes.mjs';
 
 const sources = [
   {
+    id: 'smoke-headphones-sony-wh1000xm6',
+    category: 'Electronics',
+    name: 'Sony WH-1000XM6',
+    url: 'https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications'
+  },
+  {
+    id: 'smoke-headphones-bose-qc-ultra-2',
+    category: 'Electronics',
+    name: 'Bose QuietComfort Ultra Headphones (2nd Gen)',
+    url: 'https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US'
+  },
+  {
+    id: 'smoke-headphones-beats-studio-pro',
+    category: 'Electronics',
+    name: 'Beats Studio Pro',
+    url: 'https://www.beatsbydre.com/headphones/studio-pro-wireless'
+  },
+  {
     id: 'smoke-headphones-sennheiser-momentum-4',
     category: 'Electronics',
     name: 'Sennheiser MOMENTUM 4 Wireless',
