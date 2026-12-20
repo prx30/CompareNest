@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -38,4 +38,14 @@ test('rejects duplicate product ids across categories', () => {
     { file: 'data/a.json', document: { products: [{ id: 'same' }] } },
     { file: 'data/b.json', document: { products: [{ id: 'same' }] } }
   ]), /Duplicate product id/);
+});
+
+test('compares saved catalogue specifications with matching manufacturer fields', () => {
+  const result = compareCatalogueSpecs(
+    { specs: { Weight: '250 g', Bluetooth: '5.3', Battery: '30 hours' } },
+    { weight: '250 g', 'property:bluetooth': '5.4' }
+  );
+  assert.deepEqual(result.differences, [{ field: 'Bluetooth', savedValue: '5.3', manufacturerValue: '5.4' }]);
+  assert.deepEqual(result.unmatched, ['Battery']);
+  assert.equal(result.matched, 2);
 });
