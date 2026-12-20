@@ -451,51 +451,67 @@ export async function fetchManufacturerPage(url, signal, fetchImpl = fetch, retr
 
 export async function fetchSnapshot(product) {
   const url = sourceUrlFor(product);
+  const fallbackUrls = Array.isArray(product.source?.fallbackUrls) ? product.source.fallbackUrls : [];
+  const sourceUrls = [...new Set([url, ...fallbackUrls].filter(value => typeof value === 'string' && value.startsWith('https://')))];
   const base = { id: product.id, name: product.name || product.id, category: product.category, catalogueFile: product.catalogueFile, sourceUrl: url };
-  if (!url || !String(url).startsWith('https://')) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
+  if (!sourceUrls.length) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   let pageError = null;
   try {
     let fields = {};
     let adapter = null;
-    try {
-      const response = await fetchManufacturerPage(url, controller.signal);
-      const html = await response.text();
-      const adapters = [];
-      fields = extractStructuredProductFields(html);
-      if (Object.keys(fields).length) adapters.push('schema.org');
-      const sectionFields = extractManufacturerSectionFields(html);
-      if (Object.keys(sectionFields).length) {
+    for (const candidateUrl of sourceUrls) {
+      try {
+        const response = await fetchManufacturerPage(candidateUrl, controller.signal);
+        const html = await response.text();
+        const adapters = [];
+        const pageFields = extractStructuredProductFields(html);
+        for (const [key, value] of Object.entries(pageFields)) if (!(key in fields)) fields[key] = value;
+        if (Object.keys(pageFields).length) adapters.push('schema.org');
+        const sectionFields = extractManufacturerSectionFields(html);
         for (const [key, value] of Object.entries(sectionFields)) if (!(key in fields)) fields[key] = value;
-        adapters.push('manufacturer-labelled-sections');
-      }
-      const tableFields = extractSpecificationTableFields(html);
-      if (Object.keys(tableFields).length) {
+        if (Object.keys(sectionFields).length) adapters.push('manufacturer-labelled-sections');
+        const tableFields = extractSpecificationTableFields(html);
         for (const [key, value] of Object.entries(tableFields)) if (!(key in fields)) fields[key] = value;
-        adapters.push('manufacturer-specification-table');
-      }
-      const appleFields = extractAppleSupportBatteryFields(html, [product.brand, product.name].filter(Boolean).join(' '));
-      if (Object.keys(appleFields).length) {
+        if (Object.keys(tableFields).length) adapters.push('manufacturer-specification-table');
+        const appleFields = extractAppleSupportBatteryFields(html, [product.brand, product.name].filter(Boolean).join(' '));
         for (const [key, value] of Object.entries(appleFields)) if (!(key in fields)) fields[key] = value;
-        adapters.push('apple-support-battery-table');
+        if (Object.keys(appleFields).length) adapters.push('apple-support-battery-table');
+        if (Object.keys(fields).length) {
+          base.sourceUrl = candidateUrl;
+          adapter = [...new Set([...(adapter ? adapter.split('+') : []), ...adapters])].join('+') || adapter;
+          break;
+        }
+      } catch (error) { pageError = error; }
+    }
+
+    if (!Object.keys(fields).length) {
+      for (const candidateUrl of sourceUrls) {
+        try {
+          fields = await fetchShopifyProductJson(candidateUrl, controller.signal);
+          if (Object.keys(fields).length) {
+            base.sourceUrl = candidateUrl;
+            adapter = 'shopify-product-json';
+            break;
+          }
+        } catch (error) { if (new URL(candidateUrl).pathname.toLowerCase().includes('/products/')) pageError ||= error; }
       }
-      if (adapters.length) adapter = adapters.join('+');
-    } catch (error) { pageError = error; }
-    if (!Object.keys(fields).length) {
-      try {
-        fields = await fetchShopifyProductJson(url, controller.signal);
-        if (Object.keys(fields).length) adapter = 'shopify-product-json';
-      } catch (error) { if (new URL(url).pathname.toLowerCase().includes('/products/')) pageError ||= error; }
     }
     if (!Object.keys(fields).length) {
-      try {
-        fields = await fetchWooCommerceStoreProduct(url, controller.signal);
-        if (Object.keys(fields).length) adapter = 'woocommerce-store-api';
-      } catch (error) { if (new URL(url).pathname.toLowerCase().includes('/product/')) pageError ||= error; }
+      for (const candidateUrl of sourceUrls) {
+        try {
+          fields = await fetchWooCommerceStoreProduct(candidateUrl, controller.signal);
+          if (Object.keys(fields).length) {
+            base.sourceUrl = candidateUrl;
+            adapter = 'woocommerce-store-api';
+            break;
+          }
+        } catch (error) { if (new URL(candidateUrl).pathname.toLowerCase().includes('/product/')) pageError ||= error; }
+      }
     }
     if (!Object.keys(fields).length) {
-      const detail = pageError ? (pageError.name === 'AbortError' ? 'Timed out' : pageError.message) : 'No supported structured product data found (schema.org JSON-LD, microdata, labelled specification tables, Shopify product JSON or WooCommerce Store API)';
+      const detail = pageError ? (pageError.name === 'AbortError' ? 'Timed out' : pageError.message) : 'No supported structured product data found (schema.org JSON-LD, microdata, labelled specification sections/tables, Shopify product JSON or WooCommerce Store API)';
       throw new Error(detail);
     }
     return { ...base, checkedAt: new Date().toISOString(), adapter, fields };
