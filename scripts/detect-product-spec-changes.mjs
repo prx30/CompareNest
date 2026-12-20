@@ -218,15 +218,15 @@ export function extractProductDescriptionFields(description) {
 export function extractAppleWatchTechSpecFields(html) {
   const fields = {};
   const text = htmlText(html);
-  if (!/Apple Watch Ultra 3\\s*[-–]\\s*Tech Specs/i.test(text)) return fields;
+  if (!/Apple Watch Ultra 3\s*[-–]\s*Tech Specs/i.test(text)) return fields;
   if (/Titanium case, Grade 5/i.test(text)) fields['property:case material'] = 'Grade 5 titanium';
-  if (/Height:\\s*49\\s*mm/i.test(text)) fields['property:case size'] = '49 mm';
-  const normalBattery = text.match(/up to\\s+42\\s*hours? of normal use/i);
-  const lowPowerBattery = text.match(/up to\\s+72\\s*hours? in Low Power Mode/i);
+  if (/Height:\s*49\s*mm/i.test(text)) fields['property:case size'] = '49 mm';
+  const normalBattery = text.match(/up to\s+42\s*hours? of normal use/i);
+  const lowPowerBattery = text.match(/up to\s+72\s*hours? in Low Power Mode/i);
   if (normalBattery && lowPowerBattery) fields['property:battery life'] = 'Up to 42 hours normal use; up to 72 hours Low Power Mode';
-  if (/Water resistance 100\\s*m/i.test(text)) fields['property:water resistance'] = '100 m';
-  if (/Up to\\s+3,000\\s*nits peak brightness/i.test(text)) fields['property:display peak brightness'] = 'Up to 3,000 nits';
-  if (/64\\s*GB capacity/i.test(text)) fields['property:storage'] = '64 GB';
+  if (/Water resistance 100\s*m/i.test(text)) fields['property:water resistance'] = '100 m';
+  if (/Up to\s+3,000\s*nits peak brightness/i.test(text)) fields['property:display peak brightness'] = 'Up to 3,000 nits';
+  if (/64\s*GB capacity/i.test(text)) fields['property:storage'] = '64 GB';
   return fields;
 }
 
