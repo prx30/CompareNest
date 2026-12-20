@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -81,6 +81,15 @@ test('does not conflate conditional battery-life specifications', () => {
   );
   assert.deepEqual(result.unmatched, ['Battery life (ANC on)']);
   assert.deepEqual(result.differences, []);
+});
+
+test('extracts values only from explicitly labelled manufacturer specification tables', () => {
+  const html = '<table class="technical-specifications"><tr><th>Specification</th><th>Value</th></tr><tr><td>Bluetooth</td><td>5.4</td></tr><tr><td>Battery life</td><td>Up to 30 hours</td></tr></table><table><tr><td>Marketing headline</td><td>Best ever</td></tr></table>';
+  const fields = extractSpecificationTableFields(html);
+  assert.equal(fields['property:bluetooth'], '5.4');
+  assert.equal(fields['property:battery life'], 'Up to 30 hours');
+  assert.equal(fields['property:marketing headline'], undefined);
+  assert.deepEqual(extractSpecificationTableFields('<table><tr><td>Weight</td><td>200 g</td></tr></table>'), {});
 });
 
 test('extracts only explicit Shopify product and variant fields', () => {
