@@ -107,6 +107,40 @@ async function fetchShopifyProductJson(sourceUrl, signal) {
   return extractShopifyProductFields(await response.json());
 }
 
+// WooCommerce Store API exposes published product details without credentials.
+// Only structured product attributes are extracted; marketing descriptions are ignored.
+export function extractWooCommerceStoreProductFields(product) {
+  if (!product || typeof product !== 'object' || !product.name) return {};
+  const fields = { name: clean(product.name) };
+  if (product.sku) fields.sku = clean(product.sku);
+  if (product.type) fields['property:product type'] = clean(product.type);
+  if (Array.isArray(product.categories) && product.categories.length) fields.category = product.categories.map(item => clean(item.name)).filter(Boolean).join(', ');
+  if (product.weight) fields.weight = clean(product.weight);
+  if (product.dimensions && typeof product.dimensions === 'object') {
+    const dimensions = ['length', 'width', 'height'].filter(key => product.dimensions[key]).map(key => key + ': ' + clean(product.dimensions[key]));
+    if (dimensions.length) fields.dimensions = dimensions.join('; ');
+  }
+  for (const attribute of (Array.isArray(product.attributes) ? product.attributes : [])) {
+    const label = clean(attribute.name);
+    const values = Array.isArray(attribute.terms) ? attribute.terms.map(term => clean(term.name)).filter(Boolean) : Array.isArray(attribute.value) ? attribute.value.map(clean).filter(Boolean) : [];
+    if (label && values.length) fields['property:' + label.toLowerCase()] = values.join(', ');
+  }
+  return fields;
+}
+
+async function fetchWooCommerceStoreProduct(sourceUrl, signal) {
+  const url = new URL(sourceUrl);
+  const match = url.pathname.match(/\/product\/([^/]+)\/?$/i);
+  if (!match) return {};
+  const endpoint = new URL('/wp-json/wc/store/v1/products', url.origin);
+  endpoint.searchParams.set('slug', decodeURIComponent(match[1]));
+  const response = await fetch(endpoint, { redirect: 'follow', signal, headers: { accept: 'application/json', 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+  if (!response.ok) throw new Error('WooCommerce Store API HTTP ' + response.status);
+  const products = await response.json();
+  const product = Array.isArray(products) ? products[0] : products;
+  return extractWooCommerceStoreProductFields(product);
+}
+
 function inferCatalogueCategory(file, documentCategory, productCategory) {
   if (productCategory || documentCategory) return productCategory || documentCategory;
   const segments = file.replace(/\\\\/g, '/').split('/').filter(Boolean);
@@ -263,7 +297,15 @@ async function fetchSnapshot(product) {
         if (!/\/products\//i.test(new URL(url).pathname)) throw shopifyError;
       }
     }
-    if (!Object.keys(fields).length) throw new Error('No supported structured product data found (schema.org JSON-LD, microdata or Shopify product JSON); page may be dynamic or use an unsupported format');
+    if (!Object.keys(fields).length) {
+      try {
+        fields = await fetchWooCommerceStoreProduct(url, controller.signal);
+        if (Object.keys(fields).length) adapter = 'woocommerce-store-api';
+      } catch (wooError) {
+        if (!/\/product\//i.test(new URL(url).pathname)) throw wooError;
+      }
+    }
+    if (!Object.keys(fields).length) throw new Error('No supported structured product data found (schema.org JSON-LD, microdata, Shopify product JSON or WooCommerce Store API); page may be dynamic or use an unsupported format');
     return { ...base, checkedAt: new Date().toISOString(), adapter, fields };
   } catch (error) {
     return { ...base, checkedAt: new Date().toISOString(), error: error.name === 'AbortError' ? 'Timed out' : error.message, fields: {} };
