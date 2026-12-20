@@ -12,7 +12,7 @@
     const fetched = new Date(item.fetchedAt).valueOf();
     const expires = item.expiresAt ? new Date(item.expiresAt).valueOf() : fetched + MAX_AGE_MS;
     return item.status === 'approved' && item.displayRights === true &&
-      item.rightsReview === 'approved' && Number.isFinite(Number(item.price)) &&
+      item.rightsReview === 'approved' && item.price !== null && item.price !== undefined && item.price !== '' && Number.isFinite(Number(item.price)) &&
       Number(item.price) >= 0 && /^[A-Z]{3}$/.test(String(item.currency || '').toUpperCase()) &&
       Number.isFinite(fetched) && Number.isFinite(expires) && now <= expires &&
       /^https:\/\//i.test(String(item.productUrl || ''));
