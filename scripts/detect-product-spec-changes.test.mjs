@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields, extractGoogleFitbitAirSpecs, extractHomeKitchenManufacturerFields, extractGarminForerunner970Fields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -497,4 +497,10 @@ test('extracts HydroJug Traveler official specification fields', () => {
   assert.equal(fields['property:material'], '18/8 stainless steel');
   assert.equal(fields['property:insulation'], 'Triple-wall vacuum insulated');
   assert.equal(fields['property:temperature retention'], 'Cold up to 24 hours; hot up to 6 hours');
+});
+
+test('extracts Garmin Forerunner 970 battery life from its official owner manual', () => {
+  const html = '<h1>Forerunner 970 Watch</h1><h2>Battery Life Information</h2><p>GPS Only GNSS mode Up to 26 hr.</p><p>Smartwatch mode with activity tracking, phone notifications, and wrist-based heart rate Up to 15 d.</p>';
+  const fields = extractGarminForerunner970Fields(html, { id: 'garmin-forerunner-970' });
+  assert.equal(fields['property:battery life'], 'Up to 15 days smartwatch mode; up to 26 hours GPS mode');
 });
