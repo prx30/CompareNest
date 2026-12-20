@@ -7,7 +7,7 @@ const PRODUCT_FIELDS = ['name', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin
 
 function clean(value) {
   if (value == null) return '';
-  if (typeof value === 'string' || typeof value === 'number') return String(value).replace(/\\s+/g, ' ').trim();
+  if (typeof value === 'string' || typeof value === 'number') return String(value).replace(/\s+/g, ' ').trim();
   if (typeof value === 'object' && 'value' in value) {
     const unit = value.unitText || value.unitCode || '';
     return [clean(value.value), clean(unit)].filter(Boolean).join(' ');
@@ -40,7 +40,7 @@ function collectProductNodes(value, fields) {
 
 export function extractStructuredProductFields(html) {
   const fields = {};
-  const blocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   for (const match of blocks) {
     try { collectProductNodes(JSON.parse(match[1].trim()), fields); }
     catch { /* Invalid JSON-LD is ignored; never guess from page text. */ }
@@ -140,7 +140,7 @@ async function main() {
     const added = snapshots.filter(item => !item.error && !baseline.products[item.id]);
     for (const item of added) baseline.products[item.id] = item;
     await fs.mkdir(path.dirname(baselinePath), { recursive: true });
-    await fs.writeFile(baselinePath, JSON.stringify(baseline, null, 2) + '\\n');
+    await fs.writeFile(baselinePath, JSON.stringify(baseline, null, 2) + '\n');
     console.log('Baseline additions: ' + added.length + '; existing baselines preserved: ' + (Object.keys(baseline.products).length - added.length) + '; products discovered: ' + products.length + '; source issues: ' + failed.length);
     for (const item of failed) console.log('BASELINE NOT CREATED | ' + item.category + ' | ' + item.name + ' | ' + item.error + ' | ' + item.sourceUrl);
     if (!added.length && !Object.keys(baseline.products).length) process.exitCode = 1;
@@ -182,7 +182,7 @@ async function main() {
     ...(newProducts.length ? newProducts.map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + ')') : ['None']), '',
     '## Source coverage issues',
     ...(failed.length ? failed.map(p => '- ' + p.category + ' / ' + p.name + ': ' + p.error + ' (' + p.sourceUrl + ')') : ['None'])
-  ].join('\\n') + '\\n';
+  ].join('\n') + '\n';
 
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
