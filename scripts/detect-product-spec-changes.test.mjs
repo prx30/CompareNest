@@ -107,6 +107,8 @@ test('extracts only explicit Shopify product and variant fields', () => {
   assert.equal(fields['variant:color'], 'Black');
   assert.equal(Object.keys(fields).some(key => key.includes('watt')), false);
   assert.deepEqual(extractShopifyProductFields({ variants: [] }), {});
+  const multi = extractShopifyProductFields({ title: 'Multi variant item', variants: [{ sku: 'RED' }, { sku: 'BLUE' }] });
+  assert.deepEqual(multi, { name: 'Multi variant item' });
 });
 
 test('extracts structured WooCommerce Store API product fields only', () => {
