@@ -1,37 +1,7 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import worker from "./openwebninja-worker.mjs";
-
-test("health endpoint reports that visitor search is disabled", async () => {
-  const response = await worker.fetch(new Request("https://api.example/health"));
-  const body = await response.json();
-  assert.equal(response.status, 200);
-  assert.equal(body.enabled, false);
-  assert.equal(body.mode, "manual-price-listing");
-});
-
-test("search endpoint is disabled and cannot spend provider quota", async () => {
-  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones"));
-  const body = await response.json();
-  assert.equal(response.status, 410);
-  assert.match(body.error, /disabled/i);
-});
-
-test("search endpoint remains blocked regardless of whether a key is present", async () => {
-  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones"), {
-    OPENWEBNINJA_API_KEY_NEW: "test-secret"
-  });
-  assert.equal(response.status, 410);
-});
-
-test("search rejects non-US origins", async () => {
-  const response = await worker.fetch(new Request("https://api.example/api/search?query=headphones", {
-    headers: { Origin: "https://evil.example" }
-  }));
-  assert.equal(response.status, 403);
-});
-
-test("unknown paths are not exposed", async () => {
-  const response = await worker.fetch(new Request("https://api.example/admin"));
-  assert.equal(response.status, 404);
-});
+import test from "node:test";import assert from "node:assert/strict";import{exactProductMatch,parsePrice,validAmazonUrl}from"./openwebninja-worker.mjs";
+const sony={brand:"sony",models:["wh 1000xm6"]},bose={brand:"bose",models:["quietcomfort ultra headphones 2nd gen","quietcomfort ultra 2nd gen"]};
+test("exact Sony model only",()=>{assert.equal(exactProductMatch(sony,{product_title:"Sony WH-1000XM6 Wireless Headphones"}),true);assert.equal(exactProductMatch(sony,{product_title:"Sony WH-1000XM5 Wireless Headphones"}),false)});
+test("Bose second generation only",()=>{assert.equal(exactProductMatch(bose,{product_title:"Bose QuietComfort Ultra Headphones 2nd Gen"}),true);assert.equal(exactProductMatch(bose,{product_title:"Bose QuietComfort Ultra Headphones"}),false)});
+test("rejects renewed and accessory listings",()=>{assert.equal(exactProductMatch(sony,{product_title:"Sony WH-1000XM6 Renewed"}),false);assert.equal(exactProductMatch(sony,{product_title:"Case for Sony WH-1000XM6"}),false)});
+test("normalizes valid prices",()=>{assert.equal(parsePrice("$1,299.99"),1299.99);assert.equal(parsePrice("299.00"),299);assert.equal(parsePrice(undefined),null);assert.equal(parsePrice("-$5"),null)});
+test("requires Amazon URL and matching ASIN",()=>{assert.equal(validAmazonUrl("https://www.amazon.com/dp/B012345678","B012345678"),true);assert.equal(validAmazonUrl("https://example.com/dp/B012345678","B012345678"),false);assert.equal(validAmazonUrl("https://www.amazon.com/dp/B012345678","B099999999"),false)});
