@@ -100,6 +100,30 @@ test('normalizes harmless manufacturer wording differences without merging condi
   assert.equal(conflict.differences.length, 1);
 });
 
+test('matches Sennheiser specification labels and equivalent wording conservatively', () => {
+  const result = compareCatalogueSpecs(
+    { category: 'Headphones', specs: {
+      'Battery life (ANC on)': 'Up to 60 hours',
+      Bluetooth: '5.2',
+      'Driver size': '42 mm',
+      'Noise cancellation': 'Hybrid Adaptive ANC',
+      Codecs: 'SBC, AAC, aptX, aptX Adaptive',
+      Charging: 'USB-C'
+    } },
+    {
+      'property:battery time': 'Up to 60 hrs music playtime via Bluetooth and with ANC',
+      'property:connectivity': 'Bluetooth 5.2 compliant, class 1, 10 mW (max)',
+      'property:transducer principle': '42mm diameter',
+      'property:active noise cancellation': 'Hybrid Adaptive ANC',
+      'property:codecs': 'SBC, AAC, aptX, aptX adaptive',
+      'property:power supply': 'USB charging via USB-C socket'
+    }
+  );
+  assert.equal(result.matched, 6);
+  assert.deepEqual(result.unmatched, []);
+  assert.deepEqual(result.differences, []);
+});
+
 test('normalizes equivalent weight units without hiding real differences', () => {
   const equivalent = compareCatalogueSpecs(
     { category: 'Headphones', specs: { Weight: 'Approx. 254 g' } },
