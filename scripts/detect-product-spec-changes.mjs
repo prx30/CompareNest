@@ -480,7 +480,7 @@ export const CATEGORY_SPEC_ALIASES = {
     weight: ['net weight', 'product weight'],
     packsize: ['pack size', 'package size', 'number of pads', 'count'],
     format: ['product form', 'product format'],
-    wearTime: ['wear time', 'application time'],
+    weartime: ['wear time', 'application time'],
     spf: ['sun protection factor']
   },
   fitness: {
