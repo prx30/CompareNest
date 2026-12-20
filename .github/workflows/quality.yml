@@ -13,6 +13,7 @@ jobs:
         with:
           node-version: '20'
       - run: node scripts/validate-content.mjs
+      - run: node scripts/validate-product-data.mjs
       - run: node scripts/site-check.mjs
       - name: Check site essentials
         run: test -f index.html && test -f robots.txt && test -f sitemap.xml && test -f privacy.html && test -f disclosure.html
