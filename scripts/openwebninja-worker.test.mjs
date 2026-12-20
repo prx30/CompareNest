@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "./openwebninja-worker.mjs";
 
-const env = { OPENWEBNINJA_API_KEY: "test-secret" };
+const env = { OPENWEBNINJA_API_KEY_NEW: "test-secret" };
 
 test("health endpoint never reveals the API key", async () => {
   const response = await worker.fetch(new Request("https://api.example/health"), env);
