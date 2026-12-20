@@ -45,7 +45,31 @@ test('compares saved catalogue specifications with matching manufacturer fields'
     { specs: { Weight: '250 g', Bluetooth: '5.3', Battery: '30 hours' } },
     { weight: '250 g', 'property:bluetooth': '5.4' }
   );
-  assert.deepEqual(result.differences, [{ field: 'Bluetooth', savedValue: '5.3', manufacturerValue: '5.4' }]);
+  assert.deepEqual(result.differences, [{ field: 'Bluetooth', sourceField: 'bluetooth', savedValue: '5.3', manufacturerValue: '5.4' }]);
   assert.deepEqual(result.unmatched, ['Battery']);
   assert.equal(result.matched, 2);
+});
+
+test('uses conservative aliases for electronics, home, beauty and fitness categories', () => {
+  const cases = [
+    { category: 'Headphones', specs: { Bluetooth: '5.3', Weight: '250 g' }, fields: { 'property:bluetooth version': '5.3', 'property:product weight': '250 g' } },
+    { category: 'Home & Kitchen', specs: { Capacity: '1.5 L', Wattage: '1000 W' }, fields: { 'property:volume': '1.5 L', 'property:rated power': '1000 W' } },
+    { category: 'Beauty', specs: { Ingredients: 'Water, Glycerin', Volume: '50 ml' }, fields: { 'property:inci ingredients': 'Water, Glycerin', 'property:net contents': '50 ml' } },
+    { category: 'Fitness', specs: { Battery life: '7 days', 'Water resistance': '5 ATM' }, fields: { 'property:runtime': '7 days', 'property:water resistance rating': '5 ATM' } }
+  ];
+  for (const item of cases) {
+    const result = compareCatalogueSpecs(item, item.fields);
+    assert.equal(result.matched, Object.keys(item.specs).length, item.category);
+    assert.deepEqual(result.differences, [], item.category);
+    assert.deepEqual(result.unmatched, [], item.category);
+  }
+});
+
+test('does not conflate conditional battery-life specifications', () => {
+  const result = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { 'Battery life (ANC on)': '30 hours' } },
+    { 'property:battery life': '40 hours' }
+  );
+  assert.deepEqual(result.unmatched, ['Battery life (ANC on)']);
+  assert.deepEqual(result.differences, []);
 });
