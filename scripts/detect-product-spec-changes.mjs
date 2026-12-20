@@ -448,13 +448,16 @@ async function main() {
   if (initialize) {
     try { baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8')); } catch { /* First baseline. */ }
     baseline.formatVersion = 2;
-    baseline.note = 'Official-source structured product snapshots (schema.org JSON-LD/microdata, Shopify product JSON and WooCommerce Store API). Baseline entries are added only by explicit manual initialization; existing entries are not silently overwritten.';
+    baseline.note = 'Official-source structured product snapshots. Initial and later baseline entries require at least one matched saved specification; identity-only extracts are not baselined. Existing entries are never overwritten. All detected changes require human review; catalogue values and verification statuses are never auto-updated.';
     baseline.products ||= {};
-    const added = snapshots.filter(item => !item.error && !baseline.products[item.id]);
+    const specCoverageById = new Map(catalogueChecks.map(({ snapshot, result }) => [snapshot.id, result.matched]));
+    const added = snapshots.filter(item => !item.error && (specCoverageById.get(item.id) || 0) > 0 && !baseline.products[item.id]);
+    const skippedForCoverage = snapshots.filter(item => !item.error && (specCoverageById.get(item.id) || 0) === 0 && !baseline.products[item.id]);
     for (const item of added) baseline.products[item.id] = item;
     await fs.mkdir(path.dirname(baselinePath), { recursive: true });
     await fs.writeFile(baselinePath, JSON.stringify(baseline, null, 2) + '\n');
-    console.log('Baseline additions: ' + added.length + '; existing baselines preserved: ' + (Object.keys(baseline.products).length - added.length) + '; products discovered: ' + products.length + '; source issues: ' + failed.length);
+    console.log('Baseline additions with specification coverage: ' + added.length + '; skipped for no matched saved specs: ' + skippedForCoverage.length + '; existing baselines preserved: ' + (Object.keys(baseline.products).length - added.length) + '; products discovered: ' + products.length + '; source issues: ' + failed.length);
+    for (const item of skippedForCoverage) console.log('BASELINE NOT CREATED | ' + item.category + ' | ' + item.name + ' | No saved specification matched extracted structured fields | ' + item.sourceUrl);
     for (const item of failed) console.log('BASELINE NOT CREATED | ' + item.category + ' | ' + item.name + ' | ' + item.error + ' | ' + item.sourceUrl);
     if (!added.length && !Object.keys(baseline.products).length) process.exitCode = 1;
     return;
@@ -469,11 +472,14 @@ async function main() {
 
   const changes = [];
   const newProducts = [];
+  const coveragePending = [];
+  const specCoverageById = new Map(catalogueChecks.map(({ snapshot, result }) => [snapshot.id, result.matched]));
   for (const current of snapshots) {
     const previous = baseline.products?.[current.id];
     if (!previous) {
       newProducts.push(current);
-      if (!current.error) baseline.products[current.id] = { ...current, baselineStatus: 'pending-human-review' };
+      if (!current.error && (specCoverageById.get(current.id) || 0) > 0) baseline.products[current.id] = { ...current, baselineStatus: 'pending-human-review' };
+      else if (!current.error) coveragePending.push(current);
       continue;
     }
     if (current.error) continue;
@@ -491,7 +497,8 @@ async function main() {
     '> Candidate differences require human review. No product data or verification status is automatically changed.', '',
     'Products discovered: ' + products.length,
     'Products with baseline: ' + (snapshots.length - newProducts.length),
-    'New products awaiting baseline review: ' + newProducts.length,
+    'New products awaiting baseline review: ' + (newProducts.length - coveragePending.length),
+    'Products skipped from baseline due to no matched specification fields: ' + coveragePending.length,
     'Source/extraction issues: ' + failed.length,
     'Detected source adapters: ' + [...new Set(snapshots.filter(item => item.adapter).map(item => item.adapter))].join(', '),
     'Source snapshot differences: ' + changes.length,
@@ -507,7 +514,9 @@ async function main() {
     ...(catalogueCoverageGaps.length ? catalogueCoverageGaps.map(c => '- ' + c.category + ' / ' + c.product + ' / ' + c.field) : ['None']), '',
     ...markdownTable(changes), '',
     '## New products requiring baseline review',
-    ...(newProducts.length ? newProducts.map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + ')') : ['None']), '',
+    ...(newProducts.filter(p => !coveragePending.includes(p)).length ? newProducts.filter(p => !coveragePending.includes(p)).map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + ')') : ['None']), '',
+    '## Products not baselined because no saved specification matched',
+    ...(coveragePending.length ? coveragePending.map(p => '- ' + p.category + ' / ' + p.name + ' (' + p.id + '): source currently exposes identity fields but no matching saved specification') : ['None']), '',
     '## Source coverage issues',
     ...(failed.length ? failed.map(p => '- ' + p.category + ' / ' + p.name + ': ' + p.error + ' (' + p.sourceUrl + ')') : ['None'])
   ].join('\n') + '\n';
