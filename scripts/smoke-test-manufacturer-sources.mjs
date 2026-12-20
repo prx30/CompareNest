@@ -26,6 +26,12 @@ const sources = [
     category: 'Fitness',
     name: 'Garmin Forerunner 265 battery specifications',
     url: 'https://support.garmin.com/en-US/?faq=daNp4hnaAZ9Fg1XdFcZez5&productID=886785&tab=topics'
+  },
+  {
+    id: 'smoke-fitness-garmin-forerunner-265-manual',
+    category: 'Fitness',
+    name: 'Garmin Forerunner 265 official manual specifications',
+    url: 'https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-GB/GUID-4DC43516-617D-462D-A436-D840D5A9D5A6.html'
   }
 ];
 
