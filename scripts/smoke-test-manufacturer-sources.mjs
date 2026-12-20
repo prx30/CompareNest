@@ -74,7 +74,7 @@ for (let i = 0; i < sources.length; i++) {
       const excerpts = [];
       for (const term of terms) {
         const index = html.toLowerCase().indexOf(term.toLowerCase());
-        if (index >= 0) excerpts.push(term + ': ' + html.slice(Math.max(0, index - 100), Math.min(html.length, index + 420)).replace(/\\s+/g, ' '));
+        if (index >= 0) excerpts.push(term + ': ' + html.slice(Math.max(0, index - 100), Math.min(html.length, index + 420)).replace(/\s+/g, ' '));
         if (excerpts.length >= 5) break;
       }
       lines.push(`- Identity-only diagnostics: HTTP ${response.status}; HTML bytes ${html.length}.`, ...excerpts.map(value => '  - `' + value.slice(0, 520) + '`'));
