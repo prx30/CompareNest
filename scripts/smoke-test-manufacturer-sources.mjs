@@ -66,6 +66,22 @@ for (let i = 0; i < sources.length; i++) {
   const adapter = result.adapter || '—';
   const fields = Object.keys(result.fields || {});
   lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status}${coverageLabel} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
+  if (!result.error && specificationFields.length === 0 && source.catalogueProduct) {
+    try {
+      const response = await fetch(source.url, { headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+      const html = await response.text();
+      const terms = ['application/ld+json', 'Specifications', 'Technical Specifications', 'Battery life', 'Bluetooth', 'Weight', 'Driver', 'Codecs', 'Product details'];
+      const excerpts = [];
+      for (const term of terms) {
+        const index = html.toLowerCase().indexOf(term.toLowerCase());
+        if (index >= 0) excerpts.push(term + ': ' + html.slice(Math.max(0, index - 100), Math.min(html.length, index + 420)).replace(/\\s+/g, ' '));
+        if (excerpts.length >= 5) break;
+      }
+      lines.push(`- Identity-only diagnostics: HTTP ${response.status}; HTML bytes ${html.length}.`, ...excerpts.map(value => '  - `' + value.slice(0, 520) + '`'));
+    } catch (diagnosticError) {
+      lines.push('- Identity-only diagnostics unavailable: ' + diagnosticError.message);
+    }
+  }
   if (source.category === 'Beauty') {
     try {
       const response = await fetch(source.url, { headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
