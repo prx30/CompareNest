@@ -1,0 +1,44 @@
+name: Product intake enrichment
+on:
+  push:
+    branches: [main]
+    paths: ['data/*.json','scripts/product-intake.mjs','data/taxonomy.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: product-intake
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Classify products and discover official image candidates
+        run: node scripts/product-intake.mjs
+      - name: Validate enrichment
+        run: |
+          node scripts/validate-product-data.mjs
+          node --test scripts/product-intake.test.mjs
+      - name: Open review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/product-intake-enrichment
+          delete-branch: true
+          title: 'Review automatically enriched product catalogue'
+          commit-message: 'chore: enrich product intake metadata [skip product-intake]'
+          body: |
+            Automated product intake suggestions.
+
+            - Category and deterministic subcategory metadata are added.
+            - Official product pages are checked for schema.org, Open Graph and Twitter image candidates.
+            - Image candidates are metadata only; no image is copied or published.
+            - Image reuse remains pending until explicit permission evidence is reviewed.
+            - Unknown or ambiguous product types require taxonomy review.
+          labels: |
+            product-data
+            human-review-required
