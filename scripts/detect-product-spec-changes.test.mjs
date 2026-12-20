@@ -74,6 +74,21 @@ test('uses conservative aliases for electronics, home, beauty and fitness catego
   }
 });
 
+test('normalizes equivalent weight units without hiding real differences', () => {
+  const equivalent = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { Weight: 'Approx. 254 g' } },
+    { 'property:weight': 'Approx. 8.96 oz' }
+  );
+  assert.deepEqual(equivalent.differences, []);
+  assert.deepEqual(equivalent.unmatched, []);
+
+  const different = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { Weight: '254 g' } },
+    { 'property:weight': '300 g' }
+  );
+  assert.equal(different.differences.length, 1);
+});
+
 test('matches equivalent manufacturer labels for Bluetooth, noise cancellation and charging', () => {
   const result = compareCatalogueSpecs(
     { category: 'Headphones', specs: { Bluetooth: '5.3', 'Noise cancellation': 'Yes', Charging: 'USB-C' } },
