@@ -77,24 +77,24 @@ export function extractStructuredProductFields(html) {
 }
 
 function htmlText(value) {
-  return decodeHtml(String(value || '').replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' '))
-    .replace(/\\s+/g, ' ').trim();
+  return decodeHtml(String(value || '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ').trim();
 }
 
 // Only explicitly labelled technical/specification tables are parsed.
 export function extractSpecificationTableFields(html) {
   const fields = {};
-  for (const table of html.matchAll(/<table\\b([^>]*)>([\\s\\S]*?)<\\/table>/gi)) {
+  for (const table of html.matchAll(/<table\b([^>]*)>([\s\S]*?)<\/table>/gi)) {
     const attrs = table[1] || '';
-    const rows = [...table[2].matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)];
-    const firstCells = rows[0]?.[1]?.match(/<(?:th|td)\\b[^>]*>[\\s\\S]*?<\\/(?:th|td)>/gi) || [];
+    const rows = [...table[2].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
+    const firstCells = rows[0]?.[1]?.match(/<(?:th|td)\b[^>]*>[\s\S]*?<\/(?:th|td)>/gi) || [];
     const headerText = firstCells.map(htmlText).join(' ').toLowerCase();
     const marked = /(?:class|id|aria-label)=["'][^"']*(?:specification|specs|technical|product-details)[^"']*["']/i.test(attrs);
     const headed = /specification|technical details/.test(headerText) && /value|details|description/.test(headerText);
     if (!marked && !headed) continue;
     for (const row of rows) {
-      const cells = [...row[1].matchAll(/<(th|td)\\b[^>]*>([\\s\\S]*?)<\\/\\1>/gi)].map(match => htmlText(match[2]));
+      const cells = [...row[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(match => htmlText(match[2]));
       if (cells.length < 2) continue;
       const label = cells[0].replace(/:$/, '').trim();
       const value = cells.slice(1).filter(Boolean).join(' / ');
