@@ -28,6 +28,7 @@
         "publisher": "Sony",
         "type": "manufacturer-product-or-support-page",
         "url": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications",
+        "fallbackUrls": ["https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications"],
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
         "note": "6 of 7 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
