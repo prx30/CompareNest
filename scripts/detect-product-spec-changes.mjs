@@ -76,6 +76,37 @@ export function extractStructuredProductFields(html) {
   return fields;
 }
 
+// Shopify's public product JSON endpoint is a structured source format.
+// Description text and tags are intentionally not interpreted as specifications.
+export function extractShopifyProductFields(product) {
+  if (!product || typeof product !== 'object' || !product.title) return {};
+  const fields = { name: clean(product.title) };
+  if (product.vendor) fields.brand = clean(product.vendor);
+  if (product.product_type) fields.category = clean(product.product_type);
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const variant = variants.find(item => item && item.available !== false) || variants[0];
+  if (variant) {
+    if (variant.sku) fields.sku = clean(variant.sku);
+    if (variant.barcode) fields.gtin = clean(variant.barcode);
+    if (variant.weight != null && Number(variant.weight) > 0) fields.weight = [clean(variant.weight), clean(variant.weight_unit)].filter(Boolean).join(' ');
+    if (Array.isArray(variant.options)) variant.options.forEach((value, index) => {
+      const label = product.options?.[index]?.name || 'Option ' + (index + 1);
+      if (value) fields['variant:' + normalizeLabel(label)] = clean(value);
+    });
+  }
+  return fields;
+}
+
+async function fetchShopifyProductJson(sourceUrl, signal) {
+  const url = new URL(sourceUrl);
+  if (!/\/products\/[^/]+\/?$/i.test(url.pathname)) return {};
+  url.pathname = url.pathname.replace(/\/$/, '') + '.js';
+  url.search = '';
+  const response = await fetch(url, { redirect: 'follow', signal, headers: { accept: 'application/json', 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+  if (!response.ok) throw new Error('Shopify product JSON HTTP ' + response.status);
+  return extractShopifyProductFields(await response.json());
+}
+
 function inferCatalogueCategory(file, documentCategory, productCategory) {
   if (productCategory || documentCategory) return productCategory || documentCategory;
   const segments = file.replace(/\\\\/g, '/').split('/').filter(Boolean);
@@ -222,9 +253,18 @@ async function fetchSnapshot(product) {
     const response = await fetch(url, { redirect: 'follow', signal: controller.signal, headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const html = await response.text();
-    const fields = extractStructuredProductFields(html);
-    if (!Object.keys(fields).length) throw new Error('No supported Product JSON-LD fields found; page may be dynamic or use an unsupported format');
-    return { ...base, checkedAt: new Date().toISOString(), fields };
+    let fields = extractStructuredProductFields(html);
+    let adapter = Object.keys(fields).length ? 'schema.org' : null;
+    if (!Object.keys(fields).length) {
+      try {
+        fields = await fetchShopifyProductJson(url, controller.signal);
+        if (Object.keys(fields).length) adapter = 'shopify-product-json';
+      } catch (shopifyError) {
+        if (!/\/products\//i.test(new URL(url).pathname)) throw shopifyError;
+      }
+    }
+    if (!Object.keys(fields).length) throw new Error('No supported structured product data found (schema.org JSON-LD, microdata or Shopify product JSON); page may be dynamic or use an unsupported format');
+    return { ...base, checkedAt: new Date().toISOString(), adapter, fields };
   } catch (error) {
     return { ...base, checkedAt: new Date().toISOString(), error: error.name === 'AbortError' ? 'Timed out' : error.message, fields: {} };
   } finally { clearTimeout(timer); }
