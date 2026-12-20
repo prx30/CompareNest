@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { mergeSourceSnapshotDocuments } from './merge-source-snapshots.mjs';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage, extractProductDescriptionFields, extractAppleSupportBatteryFields , fetchSnapshot, compareSourceSnapshots, extractSennheiserSpecificationFields, extractOwalaSpecificationFields, extractAppleWatchTechSpecFields, extractBeautyManufacturerFields } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -439,4 +439,29 @@ test('extracts Apple Watch Ultra 3 specifications only from its official tech-sp
   assert.equal(fields['property:display peak brightness'], 'Up to 3,000 nits');
   assert.equal(fields['property:storage'], '64 GB');
   assert.deepEqual(extractAppleWatchTechSpecFields('<h1>Other product</h1><p>Water resistance 100m</p>'), {});
+});
+
+test('extracts EOS Beauty facts only when explicit manufacturer wording is present', () => {
+  const html = '<h1>Vanilla Cashmere Body Lotion</h1><p>A silky lotion delivers 24 hours of moisture.</p><h2>KEY INGREDIENTS</h2><p>Shea Butter + Shea Oil</p><p>Vitamin E</p><p>Glycerin</p><p>Free of: Parabens, Phthalates, Gluten, Drying Alcohols, Synthetic Dyes</p><p>100% Vegan & Cruelty-Free</p>';
+  const fields = extractBeautyManufacturerFields(html, { id: 'eos-vanilla', brand: 'eos', name: 'Vanilla Cashmere' });
+  assert.equal(fields['property:moisture claim'], '24-hour moisture');
+  assert.equal(fields['property:key ingredients'], 'Shea butter, shea oil, vitamin E and glycerin');
+  assert.equal(fields['property:free-from claims'], 'Parabens, Phthalates, Gluten, Drying Alcohols, Synthetic Dyes');
+  assert.equal(fields['property:formula claims'], '100% vegan and cruelty-free');
+});
+
+test('extracts Medicube pack, ingredients and pad format from explicit product details', () => {
+  const html = '<h1>Zero Pore Pads</h1><p>Zero Pore Pad for Exfoliation and Pore Care with AHA & BHA, 70 Pads (1 Pack)</p><p>Key ingredients Fruit Complex (AHA), 0.45% White Willow Bark (Natural BHA Source), Cypress Tree Leaf</p><p>Dual textured facial pads</p>';
+  const fields = extractBeautyManufacturerFields(html, { id: 'medicube-zero-pore-pad-2', brand: 'medicube', name: 'Zero Pore Pad 2.0' });
+  assert.equal(fields['property:pack size'], '70 pads');
+  assert.equal(fields['property:key ingredients'], 'Fruit Complex (AHA), 0.45% White Willow Bark (Natural BHA Source), Cypress Tree Leaf');
+  assert.equal(fields['property:format'], 'Dual-textured facial pads');
+});
+
+test('extracts Biodance format, main ingredients and wear time from explicit directions', () => {
+  const html = '<h1>Bio Collagen-Real Deep Mask</h1><p>Our hydrogel mask contains probiotics.</p><h2>Main ingredients</h2><ul><li>Low-Molecular Weight Collagen Peptide</li><li>Galactomyces</li><li>Oligo Hyaluronic Acid</li><li>Niacinamide</li></ul><h2>How to use</h2><p>Apply the mask at the end of your skincare routine and leave it on overnight.</p><p>Apply the mask and leave the mask on for 3-4 hours or until it becomes transparent.</p>';
+  const fields = extractBeautyManufacturerFields(html, { id: 'biodance-mask', brand: 'Biodance', name: 'Bio-Collagen Real Deep Mask' });
+  assert.equal(fields['property:format'], 'Hydrogel mask');
+  assert.equal(fields['property:main ingredients'], 'Low-Molecular Weight Collagen Peptide, Galactomyces, Oligo Hyaluronic Acid, Niacinamide');
+  assert.equal(fields['property:wear time'], 'Overnight or 3–4 hours during daytime');
 });
