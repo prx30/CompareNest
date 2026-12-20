@@ -144,6 +144,15 @@ export function extractSennheiserSpecificationFields(html) {
   return fields;
 }
 
+export function extractWhoop50PressReleaseFields(html, product = {}) {
+  const fields = {};
+  const text = htmlText(html);
+  const id = String(product.id || '').toLowerCase();
+  if (!id.includes('whoop-5') || !/WHOOP Unveils WHOOP[®\s]*5\.0/i.test(text)) return fields;
+  if (/14-day battery life/i.test(text)) fields['property:battery life'] = '14-day battery life';
+  return fields;
+}
+
 export function extractGarminForerunner970Fields(html, product = {}) {
   const fields = {};
   const text = htmlText(html);
@@ -773,6 +782,9 @@ export async function fetchSnapshot(product) {
         const garminFields = extractGarminForerunner970Fields(html, product);
         for (const [key, value] of Object.entries(garminFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(garminFields).length) adapters.push('garmin-forerunner-970-manual');
+        const whoopFields = extractWhoop50PressReleaseFields(html, product);
+        for (const [key, value] of Object.entries(whoopFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(whoopFields).length) adapters.push('whoop-5-press-release');
         const sennheiserFields = extractSennheiserSpecificationFields(html);
         for (const [key, value] of Object.entries(sennheiserFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(sennheiserFields).length) adapters.push('sennheiser-specification-divs');
