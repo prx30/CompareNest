@@ -54,8 +54,6 @@ export default {
     }
     if (url.pathname !== "/api/search") return json({ error: "Not found" }, 404, corsOrigin);
     if (!env.OPENWEBNINJA_API_KEY) return json({ error: "Price search is not configured yet." }, 503, corsOrigin);
-    if (!(await allowRequest(request))) return json({ error: "Rate limit reached. Try again in one minute." }, 429, corsOrigin);
-
     const query = (url.searchParams.get("query") || "").trim();
     if (query.length < 3 || query.length > 120) {
       return json({ error: "Enter a product search between 3 and 120 characters." }, 400, corsOrigin);
@@ -64,6 +62,7 @@ export default {
     if (!Number.isInteger(page) || page < 1 || page > 3) {
       return json({ error: "Only pages 1–3 are available in this trial integration." }, 400, corsOrigin);
     }
+    if (!(await allowRequest(request))) return json({ error: "Rate limit reached. Try again in one minute." }, 429, corsOrigin);
 
     const upstreamUrl = new URL(UPSTREAM);
     upstreamUrl.searchParams.set("query", query);
