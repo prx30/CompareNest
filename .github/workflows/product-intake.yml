@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pull-requests: write
 concurrency:
   group: product-intake
   cancel-in-progress: false
@@ -24,20 +23,14 @@ jobs:
         run: |
           node scripts/validate-product-data.mjs
           node --test scripts/product-intake.test.mjs
-      - name: Open review pull request
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: automation/product-intake-enrichment
-          delete-branch: true
-          title: 'Review automatically enriched product catalogue'
-          commit-message: 'chore: enrich product intake metadata [skip product-intake]'
-          body: |
-            Automated product intake suggestions.
-
-            - Category and deterministic subcategory metadata are added.
-            - Official product pages are checked for schema.org, Open Graph and Twitter image candidates.
-            - Image candidates are metadata only; no image is copied or published.
-            - Image reuse remains pending until explicit permission evidence is reviewed.
-            - Unknown or ambiguous product types require taxonomy review.
-          add-paths: |
-            data/*.json
+      - name: Commit generated taxonomy and image review metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "No catalogue enrichment changes to commit."
+          else
+            git commit -m "chore: enrich product taxonomy and image review metadata [skip product-intake]"
+            git push origin HEAD:main
+          fi
