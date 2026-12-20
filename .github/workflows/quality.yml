@@ -17,5 +17,7 @@ jobs:
       - run: node scripts/site-check.mjs
       - name: Test specification change detector
         run: node --test scripts/detect-product-spec-changes.test.mjs
+      - name: Check inline JavaScript syntax
+        run: node scripts/check-inline-scripts.mjs
       - name: Check site essentials
         run: test -f index.html && test -f robots.txt && test -f sitemap.xml && test -f privacy.html && test -f disclosure.html
