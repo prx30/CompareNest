@@ -96,6 +96,13 @@ test('extracts tables headed by battery-life specification labels', () => {
   assert.equal(fields['property:smartwatch mode'], 'Up to 13 days');
 });
 
+test('keeps nested ingredient subsections within their labelled parent section', () => {
+  const html = '<h2>Key Ingredients</h2><h3>Ceramides</h3><p>Helps restore the skin barrier.</p><h3>Ingredients</h3><p>Aqua / Water, Glycerin, Cetearyl Alcohol, Ceramide NP, Ceramide AP, Sodium Hyaluronate, Cholesterol, Tocopherol</p><h2>How to Use</h2><p>Massage gently.</p>';
+  const fields = extractManufacturerSectionFields(html);
+  assert.match(fields['property:ingredients'], /Sodium Hyaluronate/);
+  assert.equal(fields['property:ingredients'].split(',').length, 8);
+});
+
 test('extracts Sony-labelled specification list items and manufacturer section facts', () => {
   const sony = '<ul><li class="spec-section-item"><h3 class="spec-section-item-header">BATTERY LIFE</h3><p class="spec-section-item-body">Max. 30 hrs (NC ON), Max. 40 hrs (NC OFF)</p></li><li class="spec-section-item"><h3>WEIGHT</h3><p>Approx. 254 g</p></li></ul>';
   const sonyFields = extractManufacturerSectionFields(sony);
