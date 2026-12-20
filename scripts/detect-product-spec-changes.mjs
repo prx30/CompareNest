@@ -28,13 +28,16 @@ function addProductNode(node, fields) {
     const value = clean(item.value ?? item.valueReference);
     if (name && value) fields['property:' + name.toLowerCase()] = value;
   }
+  for (const [key, value] of Object.entries(extractProductDescriptionFields(node.description))) {
+    if (!(key in fields)) fields[key] = value;
+  }
 }
 
 function collectProductNodes(value, fields) {
   if (Array.isArray(value)) return value.forEach(item => collectProductNodes(item, fields));
   if (!value || typeof value !== 'object') return;
   const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
-  if (types.some(type => ['Product', 'IndividualProduct', 'ProductModel'].includes(type))) addProductNode(value, fields);
+  if (types.some(type => ['Product', 'IndividualProduct', 'ProductModel', 'ProductGroup'].includes(type))) addProductNode(value, fields);
   for (const [key, child] of Object.entries(value)) if (typeof child === 'object') collectProductNodes(child, fields);
 }
 
@@ -106,6 +109,29 @@ export function extractSpecificationTableFields(html) {
       fields['property:' + label.toLowerCase()] = value;
     }
   }
+  return fields;
+}
+
+// Some manufacturer Product/ProductGroup JSON-LD descriptions contain a
+// clearly labelled technical-specification section. Extract only explicit
+// numeric/unit patterns and named product features from that source field.
+export function extractProductDescriptionFields(description) {
+  if (typeof description !== 'string' || !description.trim()) return {};
+  const text = htmlText(description);
+  const fields = {};
+  const batteryHours = text.match(/up to\s+(\d+(?:\.\d+)?)\s*hours?\s+(?:of\s+)?battery life/i)
+    || text.match(/up to\s+(\d+(?:\.\d+)?)\s*-\s*hour battery life/i)
+    || text.match(/(\d+(?:\.\d+)?)\s*-\s*hour battery life/i);
+  if (batteryHours) fields['property:battery life'] = 'Up to ' + batteryHours[1] + ' hours';
+  const driver = text.match(/(\d+(?:\.\d+)?)\s*mm\s+(?:dynamic\s+|active\s+)?(?:drivers?|transducers?)/i);
+  if (driver) fields['property:driver size'] = driver[1] + ' mm';
+  const frequency = text.match(/frequency range(?:\s+of)?\s+([\d.]+\s*Hz\s*[–-]\s*[\d.]+\s*kHz)/i);
+  if (frequency) fields['property:frequency response'] = frequency[1].replace(/\s+/g, ' ').trim();
+  const capacity = text.match(/(\d+(?:\.\d+)?)\s*mAh\s+(?:lithium[- ]ion\s+)?battery/i);
+  if (capacity) fields['property:battery capacity'] = capacity[1] + ' mAh';
+  const charging = text.match(/recharges?\s+through\s+(USB-C|USB Type-C)/i);
+  if (charging) fields['property:charging'] = charging[1];
+  if (/active noise cancell?ation|adaptive ANC/i.test(text)) fields['property:noise cancellation'] = 'Yes';
   return fields;
 }
 
