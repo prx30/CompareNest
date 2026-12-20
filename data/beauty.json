@@ -185,7 +185,10 @@
         "url": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
         "verificationStatus": "verified",
         "lastEditorialReview": "2026-12-20",
-        "note": "Dyson lists weight, wattage, voltage, settings, airflow and cable length on its official US product page."
+        "note": "Dyson lists weight, wattage, voltage, settings, airflow and cable length on its official US product page.",
+        "fallbackUrls": [
+          "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-plum-copper"
+        ]
       },
       "specVerification": {
         "Weight": {
