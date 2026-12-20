@@ -1,0 +1,63 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fetchSnapshot } from './detect-product-spec-changes.mjs';
+
+const sources = [
+  {
+    id: 'smoke-headphones-sennheiser-momentum-4',
+    category: 'Electronics',
+    name: 'Sennheiser MOMENTUM 4 Wireless',
+    url: 'https://in.sennheiser-hearing.com/products/momentum-4-wireless'
+  },
+  {
+    id: 'smoke-home-vitamix-5200',
+    category: 'Home & Kitchen',
+    name: 'Vitamix 5200',
+    url: 'https://www.vitamix.com/us/en_us/products/5200-standard-getting-started'
+  },
+  {
+    id: 'smoke-beauty-cerave-hydrating-cleanser',
+    category: 'Beauty',
+    name: 'CeraVe Hydrating Facial Cleanser',
+    url: 'https://www.cerave.com/en-us/skincare/cleansers/hydrating-facial-cleanser'
+  },
+  {
+    id: 'smoke-fitness-garmin-forerunner-265',
+    category: 'Fitness',
+    name: 'Garmin Forerunner 265 specifications',
+    url: 'https://www.garmin.com/en-US/compare/?compareProduct=886785'
+  }
+];
+
+const results = await Promise.all(sources.map(source => fetchSnapshot({
+  id: source.id,
+  category: source.category,
+  name: source.name,
+  source: { url: source.url }
+})));
+
+const lines = [
+  '# Manufacturer source adapter smoke test',
+  '',
+  'Live, read-only checks of official manufacturer pages. This checks source accessibility and structured extraction only; it does not verify catalogue claims, change product data, or create a baseline.',
+  '',
+  '| Category | Source | Result | Adapter | Fields extracted |',
+  '|---|---|---|---|---|'
+];
+for (let i = 0; i < sources.length; i++) {
+  const source = sources[i];
+  const result = results[i];
+  const status = result.error ? 'NEEDS ADAPTER / SOURCE CHECK' : 'EXTRACTED';
+  const adapter = result.adapter || '—';
+  const fields = Object.keys(result.fields || {});
+  lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
+  if (result.error) lines.push('', `**${source.category} detail:** ${result.error}`);
+}
+lines.push('', '## Safety', '', '- No catalogue data was modified.', '- No verification status was changed.', '- No price, rating, review, or stock data was collected.', '- Unsupported sources remain flagged for adapter work; no values are guessed.', '');
+const report = lines.join('\n');
+await fs.mkdir('reports', { recursive: true });
+await fs.writeFile('reports/manufacturer-source-smoke-test.md', report + '\n');
+console.log(report);
+if (process.env.GITHUB_STEP_SUMMARY) {
+  await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, report + '\n');
+}
