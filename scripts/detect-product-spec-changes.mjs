@@ -157,6 +157,7 @@ export function extractOwalaSpecificationFields(html, product = {}) {
   if (/leak[- ]proof lid/.test(joined)) fields['property:lid'] = 'Leak-proof lid';
   if (/dishwasher[- ]safe lid and hand[- ]washable cup/.test(joined)) fields['property:care'] = 'Dishwasher-safe lid and hand-washable cup';
   if (/18\/8 food[- ]grade stainless steel/.test(joined)) fields['property:material'] = '18/8 food-grade stainless steel';
+  else if (/stainless steel insulated bottle/.test(joined)) fields['property:material'] = 'Stainless steel';
   if (/cup holder friendly/.test(joined)) fields['property:features'] = 'Cup holder friendly';
   if (capacity && new RegExp('\\b' + capacity + '\\s*oz\\s+water bottle', 'i').test(text)) fields['property:capacity'] = capacity + ' oz';
   if (/patented freesip spout/.test(joined)) fields['property:spout'] = 'Patented FreeSip spout';
