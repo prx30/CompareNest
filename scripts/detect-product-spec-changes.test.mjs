@@ -73,3 +73,12 @@ test('does not conflate conditional battery-life specifications', () => {
   assert.deepEqual(result.unmatched, ['Battery life (ANC on)']);
   assert.deepEqual(result.differences, []);
 });
+
+test('extracts schema.org Product microdata without guessing arbitrary page text', () => {
+  const html = '<div itemscope itemtype="https://schema.org/Product"><span itemprop="name">Kitchen Blender</span><meta itemprop="model" content="BL-200"><span itemprop="weight">1.8 kg</span></div>';
+  const fields = extractStructuredProductFields(html);
+  assert.equal(fields.name, 'Kitchen Blender');
+  assert.equal(fields.model, 'BL-200');
+  assert.equal(fields.weight, '1.8 kg');
+  assert.deepEqual(extractStructuredProductFields('<div><span itemprop="name">Not a product</span></div>'), {});
+});
