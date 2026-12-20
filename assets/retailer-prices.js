@@ -63,5 +63,13 @@
     document.querySelectorAll('.cn-retailer-prices').forEach(node => node.remove());
     render();
   });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true }); else render();
+  const start = () => {
+    render();
+    const target = document.querySelector('.catalogue-grid') || document.body;
+    if (target && 'MutationObserver' in window) {
+      const observer = new MutationObserver(() => render());
+      observer.observe(target, { childList: true, subtree: true });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();
