@@ -324,6 +324,25 @@ function normalizeValue(value) {
   return String(value ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+function normalizeComparableSpecValue(spec, value) {
+  const normalized = normalizeValue(value).replace(/\bapprox(?:imately)?\.?\s*/g, '');
+  if (normalizeLabel(spec) !== 'weight') return normalized;
+  const pounds = normalized.match(/(\d+(?:\.\d+)?)\s*lbs?(?:\s*[-,]?\s*(\d+(?:\.\d+)?)\s*(?:oz|ounces?))?/i);
+  if (pounds) {
+    const grams = (Number(pounds[1]) * 453.59237) + (Number(pounds[2] || 0) * 28.349523125);
+    return 'mass:' + grams.toFixed(1) + 'g';
+  }
+  const measurement = normalized.match(/(\d+(?:\.\d+)?)\s*(kg|g|oz|ounces?|lbs?)\b/i);
+  if (!measurement) return normalized;
+  const amount = Number(measurement[1]);
+  const unit = measurement[2].toLowerCase();
+  const grams = unit === 'kg' ? amount * 1000
+    : unit === 'g' ? amount
+    : unit === 'lb' || unit === 'lbs' ? amount * 453.59237
+    : amount * 28.349523125;
+  return 'mass:' + grams.toFixed(1) + 'g';
+}
+
 // Conservative category adapters: aliases are used only where labels have the
 // same meaning. Conditional variants (for example ANC-on vs ANC-off battery)
 // deliberately remain distinct to avoid false matches.
@@ -383,7 +402,7 @@ export function compareCatalogueSpecs(product, fields) {
     const matchedKey = candidates.find(candidate => sourceValues.has(candidate));
     if (!matchedKey) { unmatched.push(spec); continue; }
     const sourceValue = sourceValues.get(matchedKey);
-    if (normalizeValue(savedValue) !== normalizeValue(sourceValue)) {
+    if (normalizeComparableSpecValue(spec, savedValue) !== normalizeComparableSpecValue(spec, sourceValue)) {
       differences.push({ field: spec, sourceField: matchedKey, savedValue: String(savedValue), manufacturerValue: String(sourceValue) });
     }
   }
