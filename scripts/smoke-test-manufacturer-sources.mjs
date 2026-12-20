@@ -14,6 +14,18 @@ const catalogueSources = catalogue.products.map(product => ({
 
 const additionalSources = [
   {
+    id: 'smoke-sony-us-support-alt',
+    category: 'Electronics',
+    name: 'Sony WH-1000XM6 US support page alternate path',
+    url: 'https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm6/specifications'
+  },
+  {
+    id: 'smoke-sony-us-store',
+    category: 'Electronics',
+    name: 'Sony WH-1000XM6 US store product page',
+    url: 'https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b'
+  },
+  {
     id: 'smoke-home-vitamix-5200',
     category: 'Home & Kitchen',
     name: 'Vitamix 5200',
