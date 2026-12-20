@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields } from './detect-product-spec-changes.mjs';
+import { extractStructuredProductFields, collectCatalogueProducts, compareCatalogueSpecs, extractShopifyProductFields, extractWooCommerceStoreProductFields, extractSpecificationTableFields, extractManufacturerSectionFields, fetchManufacturerPage } from './detect-product-spec-changes.mjs';
 
 test('extracts Product JSON-LD fields and additional properties', () => {
   const html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Example Headphones","model":"X1","weight":{"@type":"QuantitativeValue","value":250,"unitCode":"GRM"},"additionalProperty":[{"@type":"PropertyValue","name":"Bluetooth","value":"5.4"}]}</script>';
@@ -138,6 +138,33 @@ test('extracts labelled specification list entries from a Product Specifications
   assert.equal(fields['property:capacity'], '64 ounces');
   assert.equal(fields['property:product weight'], '10 lb 9-ounce');
   assert.equal(fields['property:material'], 'BPA-free copolyester');
+});
+
+test('retries a transient manufacturer HTTP 403 before accepting a successful response', async () => {
+  let calls = 0;
+  const response = await fetchManufacturerPage(
+    'https://manufacturer.example/product',
+    new AbortController().signal,
+    async () => {
+      calls++;
+      return calls === 1 ? new Response('', { status: 403 }) : new Response('ok', { status: 200 });
+    },
+    0
+  );
+  assert.equal(response.status, 200);
+  assert.equal(calls, 2);
+});
+
+test('does not retry a permanent manufacturer HTTP 404', async () => {
+  let calls = 0;
+  await assert.rejects(
+    fetchManufacturerPage('https://manufacturer.example/missing', new AbortController().signal, async () => {
+      calls++;
+      return new Response('', { status: 404 });
+    }, 0),
+    /Manufacturer page HTTP 404/
+  );
+  assert.equal(calls, 1);
 });
 
 test('extracts values only from explicitly labelled manufacturer specification tables', () => {
