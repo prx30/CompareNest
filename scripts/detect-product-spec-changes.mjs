@@ -669,28 +669,23 @@ export async function fetchSnapshot(product) {
       } catch (error) { pageError = error; }
     }
 
-    if (!Object.keys(fields).length) {
-      for (const candidateUrl of sourceUrls) {
-        try {
-          fields = await fetchShopifyProductJson(candidateUrl, controller.signal);
-          if (Object.keys(fields).length) {
-            base.sourceUrl = candidateUrl;
-            adapter = 'shopify-product-json';
-            break;
-          }
-        } catch (error) { if (new URL(candidateUrl).pathname.toLowerCase().includes('/products/')) pageError ||= error; }
+    const hasSpecificationFields = () => Object.keys(fields).some(key => key.startsWith('property:'));
+    if (!hasSpecificationFields()) {
+      try {
+        const shopifyFields = await fetchShopifyProductJson(base.sourceUrl || url, controller.signal);
+        for (const [key, value] of Object.entries(shopifyFields)) if (!(key in fields)) fields[key] = value;
+        if (Object.keys(shopifyFields).some(key => key.startsWith('property:'))) adapter = [adapter, 'shopify-product-json'].filter(Boolean).join('+');
+      } catch (error) {
+        if (new URL(base.sourceUrl || url).pathname.toLowerCase().includes('/products/')) pageError ||= error;
       }
     }
-    if (!Object.keys(fields).length) {
-      for (const candidateUrl of sourceUrls) {
-        try {
-          fields = await fetchWooCommerceStoreProduct(candidateUrl, controller.signal);
-          if (Object.keys(fields).length) {
-            base.sourceUrl = candidateUrl;
-            adapter = 'woocommerce-store-api';
-            break;
-          }
-        } catch (error) { if (new URL(candidateUrl).pathname.toLowerCase().includes('/product/')) pageError ||= error; }
+    if (!hasSpecificationFields()) {
+      try {
+        const wooFields = await fetchWooCommerceStoreProduct(base.sourceUrl || url, controller.signal);
+        for (const [key, value] of Object.entries(wooFields)) if (!(key in fields)) fields[key] = value;
+        if (Object.keys(wooFields).some(key => key.startsWith('property:'))) adapter = [adapter, 'woocommerce-store-api'].filter(Boolean).join('+');
+      } catch (error) {
+        if (new URL(base.sourceUrl || url).pathname.toLowerCase().includes('/product/')) pageError ||= error;
       }
     }
     if (!Object.keys(fields).length) {
