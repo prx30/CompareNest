@@ -526,7 +526,9 @@ function normalizeSnapshotFieldValue(field, value) {
 export function compareSourceSnapshots(previous, current) {
   const changes = [];
   const newFields = [];
+  const identityFields = new Set(['name', 'brand', 'manufacturer', 'model', 'sku', 'gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14', 'color', 'category']);
   for (const [field, newValue] of Object.entries(current.fields || {})) {
+    if (identityFields.has(field)) continue;
     const oldValue = previous.fields?.[field];
     if (oldValue == null) {
       newFields.push({
@@ -542,7 +544,8 @@ export function compareSourceSnapshots(previous, current) {
     }
   }
   for (const [field, oldValue] of Object.entries(previous.fields || {})) {
-    if (!(field in (current.fields || {}))) {
+    if (identityFields.has(field)) continue;
+    if (!(field in (current.fields || {})) && !identityFields.has(field)) {
       changes.push({
         category: current.category,
         product: current.name,
