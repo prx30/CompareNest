@@ -14,6 +14,25 @@ const catalogueSources = catalogue.products.map(product => ({
 
 const additionalSources = [
   {
+    id: 'smoke-sennheiser-us-momentum-4',
+    category: 'Electronics',
+    name: 'Sennheiser US MOMENTUM 4 specifications',
+    url: 'https://us.sennheiser-hearing.com/products/momentum-4-wireless'
+  },
+  {
+    id: 'smoke-fitness-garmin-265-battery-manual',
+    category: 'Fitness',
+    name: 'Garmin Forerunner 265 battery life manual (US)',
+    url: 'https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/GUID-1BE364B2-ADAB-4A92-A444-5C13277B4A44.html'
+  },
+  {
+    id: 'smoke-fitness-garmin-265-product-compare',
+    category: 'Fitness',
+    name: 'Garmin Forerunner 265 official product comparison',
+    url: 'https://www.garmin.com/en-US/compare/?compareProduct=866230&compareProduct=886785'
+  },
+
+  {
     id: 'smoke-beats-studio-pro-apple-support',
     category: 'Electronics',
     name: 'Beats Studio Pro Apple Support battery table',
