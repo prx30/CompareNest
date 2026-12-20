@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       initialize_baseline:
-        description: 'Create the first structured-data baseline (review coverage before accepting it)'
+        description: 'Add missing products to the persistent structured-data baseline (existing snapshots are preserved)'
         required: false
         type: boolean
         default: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   detect:
     runs-on: ubuntu-latest
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run structured specification change scan
+      - name: Run site-wide specification scan
         env:
           INITIALIZE_BASELINE: ${{ inputs.initialize_baseline }}
         run: |
@@ -28,10 +28,22 @@ jobs:
           else
             node scripts/detect-product-spec-changes.mjs
           fi
-      - name: Upload scan output
+      - name: Persist explicitly initialized baseline
+        if: inputs.initialize_baseline == true
+        run: |
+          if [ -f data/source-snapshots.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/source-snapshots.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Initialize missing product specification baselines"
+              git push
+            fi
+          fi
+      - name: Upload scan report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: product-specification-scan
-          path: data/source-snapshots.json
+          path: reports/product-specification-scan.md
           if-no-files-found: ignore
