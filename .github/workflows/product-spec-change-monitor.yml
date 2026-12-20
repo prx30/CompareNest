@@ -50,7 +50,7 @@ jobs:
           fi
       - name: Upload scan report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: product-specification-scan
           path: reports/product-specification-scan.md
