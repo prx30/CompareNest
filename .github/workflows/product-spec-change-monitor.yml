@@ -38,17 +38,29 @@ jobs:
           else
             node scripts/detect-product-spec-changes.mjs
           fi
-      - name: Persist baseline updates
+      - name: Merge and persist pending-review baselines safely
         run: |
           if [ -f data/source-snapshots.json ]; then
+            cp data/source-snapshots.json /tmp/source-snapshots-generated.json
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/source-snapshots.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Update product specification monitoring baseline"
-              git pull --rebase origin main
-              git push
-            fi
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git reset --hard origin/main
+              node scripts/merge-source-snapshots.mjs /tmp/source-snapshots-generated.json data/source-snapshots.json
+              git add data/source-snapshots.json
+              if git diff --cached --quiet; then
+                echo "No new baseline entries to persist."
+                exit 0
+              fi
+              git commit -m "Add pending-review product specification baselines"
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Concurrent main-branch update detected; retrying merge ($attempt/3)."
+            done
+            echo "Could not persist source snapshots after three attempts."
+            exit 1
           fi
       - name: Upload scan report
         if: always()
