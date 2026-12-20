@@ -76,6 +76,35 @@ export function extractStructuredProductFields(html) {
   return fields;
 }
 
+function htmlText(value) {
+  return decodeHtml(String(value || '').replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' '))
+    .replace(/\\s+/g, ' ').trim();
+}
+
+// Only explicitly labelled technical/specification tables are parsed.
+export function extractSpecificationTableFields(html) {
+  const fields = {};
+  for (const table of html.matchAll(/<table\\b([^>]*)>([\\s\\S]*?)<\\/table>/gi)) {
+    const attrs = table[1] || '';
+    const rows = [...table[2].matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)];
+    const firstCells = rows[0]?.[1]?.match(/<(?:th|td)\\b[^>]*>[\\s\\S]*?<\\/(?:th|td)>/gi) || [];
+    const headerText = firstCells.map(htmlText).join(' ').toLowerCase();
+    const marked = /(?:class|id|aria-label)=["'][^"']*(?:specification|specs|technical|product-details)[^"']*["']/i.test(attrs);
+    const headed = /specification|technical details/.test(headerText) && /value|details|description/.test(headerText);
+    if (!marked && !headed) continue;
+    for (const row of rows) {
+      const cells = [...row[1].matchAll(/<(th|td)\\b[^>]*>([\\s\\S]*?)<\\/\\1>/gi)].map(match => htmlText(match[2]));
+      if (cells.length < 2) continue;
+      const label = cells[0].replace(/:$/, '').trim();
+      const value = cells.slice(1).filter(Boolean).join(' / ');
+      if (!label || !value || label.length > 80 || /^(specification|feature|property|details|value)$/i.test(label)) continue;
+      fields['property:' + label.toLowerCase()] = value;
+    }
+  }
+  return fields;
+}
+
 // Shopify's public product JSON endpoint is a structured source format.
 // Description text and tags are intentionally not interpreted as specifications.
 export function extractShopifyProductFields(product) {
@@ -280,32 +309,40 @@ function sourceUrlFor(product) {
 async function fetchSnapshot(product) {
   const url = sourceUrlFor(product);
   const base = { id: product.id, name: product.name || product.id, category: product.category, catalogueFile: product.catalogueFile, sourceUrl: url };
-  if (!url || !/^https:\/\//.test(url)) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
+  if (!url || !/^https:\\/\\//.test(url)) return { ...base, error: 'No valid HTTPS manufacturer source URL', fields: {} };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
+  let pageError = null;
   try {
-    const response = await fetch(url, { redirect: 'follow', signal: controller.signal, headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const html = await response.text();
-    let fields = extractStructuredProductFields(html);
-    let adapter = Object.keys(fields).length ? 'schema.org' : null;
+    let fields = {};
+    let adapter = null;
+    try {
+      const response = await fetch(url, { redirect: 'follow', signal: controller.signal, headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+      if (!response.ok) throw new Error('Manufacturer page HTTP ' + response.status);
+      const html = await response.text();
+      fields = extractStructuredProductFields(html);
+      if (Object.keys(fields).length) adapter = 'schema.org';
+      if (!Object.keys(fields).length) {
+        fields = extractSpecificationTableFields(html);
+        if (Object.keys(fields).length) adapter = 'manufacturer-specification-table';
+      }
+    } catch (error) { pageError = error; }
     if (!Object.keys(fields).length) {
       try {
         fields = await fetchShopifyProductJson(url, controller.signal);
         if (Object.keys(fields).length) adapter = 'shopify-product-json';
-      } catch (shopifyError) {
-        if (!/\/products\//i.test(new URL(url).pathname)) throw shopifyError;
-      }
+      } catch (error) { if (/\\/products\\//i.test(new URL(url).pathname)) pageError ||= error; }
     }
     if (!Object.keys(fields).length) {
       try {
         fields = await fetchWooCommerceStoreProduct(url, controller.signal);
         if (Object.keys(fields).length) adapter = 'woocommerce-store-api';
-      } catch (wooError) {
-        if (!/\/product\//i.test(new URL(url).pathname)) throw wooError;
-      }
+      } catch (error) { if (/\\/product\\//i.test(new URL(url).pathname)) pageError ||= error; }
     }
-    if (!Object.keys(fields).length) throw new Error('No supported structured product data found (schema.org JSON-LD, microdata, Shopify product JSON or WooCommerce Store API); page may be dynamic or use an unsupported format');
+    if (!Object.keys(fields).length) {
+      const detail = pageError ? (pageError.name === 'AbortError' ? 'Timed out' : pageError.message) : 'No supported structured product data found (schema.org JSON-LD, microdata, labelled specification tables, Shopify product JSON or WooCommerce Store API)';
+      throw new Error(detail);
+    }
     return { ...base, checkedAt: new Date().toISOString(), adapter, fields };
   } catch (error) {
     return { ...base, checkedAt: new Date().toISOString(), error: error.name === 'AbortError' ? 'Timed out' : error.message, fields: {} };
