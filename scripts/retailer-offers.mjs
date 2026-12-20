@@ -36,7 +36,7 @@ export function normalizeOffer(input) {
       fetchedAt: fetchedAt.toISOString(),
       expiresAt: input.expiresAt ? new Date(input.expiresAt).toISOString() : null,
       match: { method: input.match.method, confidence: matchConfidence, evidence: input.match.evidence || null },
-      status: input.status, attribution: input.attribution || null
+      status: input.status, providerDisplayRights: input.providerDisplayRights === true, attribution: input.attribution || null
     }
   };
 }
@@ -50,10 +50,8 @@ export function isOfferFresh(offer, now = new Date()) {
 
 export function canPublishOffer(offer, now = new Date()) {
   const result = normalizeOffer(offer);
-  return result.valid && offer.status === 'approved' &&
-    offer.match.confidence >= 0.98 &&
-    offer.match.method !== 'human-reviewed' ? false :
-    result.valid && offer.status === 'approved' &&
-    (offer.match.method === 'human-reviewed' || offer.match.confidence >= 0.98) &&
-    isOfferFresh(offer, now) && Boolean(offer.providerDisplayRights === true);
+  if (!result.valid) return false;
+  const matchApproved = offer.match.method === 'human-reviewed' || offer.match.confidence >= 0.98;
+  return offer.status === 'approved' && matchApproved &&
+    isOfferFresh(offer, now) && offer.providerDisplayRights === true;
 }
