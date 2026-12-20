@@ -75,7 +75,19 @@ for (let i = 0; i < sources.length; i++) {
   const adapter = result.adapter || '—';
   const fields = Object.keys(result.fields || {});
   lines.push(`| ${source.category} | [${source.name}](${source.url}) | ${status} | ${adapter} | ${fields.length ? fields.join(', ') : 'none'} |`);
-  if (result.error) lines.push('', `**${source.category} detail:** ${result.error}`);
+  if (result.error) {
+    lines.push('', `**${source.category} detail:** ${result.error}`);
+    try {
+      const response = await fetch(source.url, { headers: { 'user-agent': 'CompareNest-SpecChangeMonitor/1.0 (source monitoring)' } });
+      const html = await response.text();
+      const terms = [...html.matchAll(/specification|technical details|battery life|ingredients|weight/gi)].slice(0, 3);
+      const excerpts = terms.map(match => html.slice(Math.max(0, match.index - 180), Math.min(html.length, match.index + 360)).replace(/\\s+/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+      lines.push(`- Source diagnostics: HTTP ${response.status}; content type ${response.headers.get('content-type') || 'unknown'}; HTML bytes ${html.length}.`);
+      if (excerpts.length) lines.push('- Keyword excerpts:', ...excerpts.map(value => '  - `' + value.slice(0, 560) + '`'));
+    } catch (diagnosticError) {
+      lines.push('- Source diagnostics unavailable: ' + diagnosticError.message);
+    }
+  }
 }
 lines.push('', '## Safety', '', '- No catalogue data was modified.', '- No verification status was changed.', '- No price, rating, review, or stock data was collected.', '- Unsupported sources remain flagged for adapter work; no values are guessed.', '');
 const report = lines.join('\n');
