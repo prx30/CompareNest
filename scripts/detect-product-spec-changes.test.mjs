@@ -74,6 +74,32 @@ test('uses conservative aliases for electronics, home, beauty and fitness catego
   }
 });
 
+test('normalizes harmless manufacturer wording differences without merging conditional battery variants', () => {
+  const bluetooth = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { Bluetooth: '5.3' } },
+    { 'property:bluetooth': 'Bluetooth Specification Version 5.3 1' }
+  );
+  assert.deepEqual(bluetooth.differences, []);
+
+  const battery = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { 'Battery life': 'Up to 30 hours' } },
+    { 'property:battery life': '30 hours' }
+  );
+  assert.deepEqual(battery.differences, []);
+
+  const anc = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { 'Noise cancellation': 'Hybrid Adaptive ANC' } },
+    { 'property:noise cancellation': 'Yes' }
+  );
+  assert.deepEqual(anc.differences, []);
+
+  const conflict = compareCatalogueSpecs(
+    { category: 'Headphones', specs: { 'Noise cancellation': 'No' } },
+    { 'property:noise cancellation': 'Yes' }
+  );
+  assert.equal(conflict.differences.length, 1);
+});
+
 test('normalizes equivalent weight units without hiding real differences', () => {
   const equivalent = compareCatalogueSpecs(
     { category: 'Headphones', specs: { Weight: 'Approx. 254 g' } },
