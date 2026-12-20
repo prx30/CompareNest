@@ -215,6 +215,21 @@ export function extractProductDescriptionFields(description) {
 
 // Apple Support publishes Beats playback data in a product-specific table.
 // Match the exact product row and preserve ANC-on/off conditions separately.
+export function extractAppleWatchTechSpecFields(html) {
+  const fields = {};
+  const text = htmlText(html);
+  if (!/Apple Watch Ultra 3\\s*[-–]\\s*Tech Specs/i.test(text)) return fields;
+  if (/Titanium case, Grade 5/i.test(text)) fields['property:case material'] = 'Grade 5 titanium';
+  if (/Height:\\s*49\\s*mm/i.test(text)) fields['property:case size'] = '49 mm';
+  const normalBattery = text.match(/up to\\s+42\\s*hours? of normal use/i);
+  const lowPowerBattery = text.match(/up to\\s+72\\s*hours? in Low Power Mode/i);
+  if (normalBattery && lowPowerBattery) fields['property:battery life'] = 'Up to 42 hours normal use; up to 72 hours Low Power Mode';
+  if (/Water resistance 100\\s*m/i.test(text)) fields['property:water resistance'] = '100 m';
+  if (/Up to\\s+3,000\\s*nits peak brightness/i.test(text)) fields['property:display peak brightness'] = 'Up to 3,000 nits';
+  if (/64\\s*GB capacity/i.test(text)) fields['property:storage'] = '64 GB';
+  return fields;
+}
+
 export function extractAppleSupportBatteryFields(html, productName) {
   const fields = {};
   const wanted = String(productName || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -659,6 +674,9 @@ export async function fetchSnapshot(product) {
         const appleFields = extractAppleSupportBatteryFields(html, [product.brand, product.name].filter(Boolean).join(' '));
         for (const [key, value] of Object.entries(appleFields)) if (!(key in candidateFields)) candidateFields[key] = value;
         if (Object.keys(appleFields).length) adapters.push('apple-support-battery-table');
+        const appleWatchFields = extractAppleWatchTechSpecFields(html);
+        for (const [key, value] of Object.entries(appleWatchFields)) if (!(key in candidateFields)) candidateFields[key] = value;
+        if (Object.keys(appleWatchFields).length) adapters.push('apple-watch-tech-specs');
         // Prefer the single official page with the broadest structured coverage;
         // never merge regional variants from different pages into one snapshot.
         if (Object.keys(candidateFields).length > Object.keys(fields).length) {
