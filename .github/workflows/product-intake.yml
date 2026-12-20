@@ -32,5 +32,7 @@ jobs:
             echo "No catalogue enrichment changes to commit."
           else
             git commit -m "chore: enrich product taxonomy and image review metadata [skip product-intake]"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
