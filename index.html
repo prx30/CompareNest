@@ -93,4 +93,8 @@
 function searchProducts(event){event.preventDefault();const input=document.getElementById('product-search');const query=input.value.trim().toLowerCase();const cards=[...document.querySelectorAll('.product-card')];let shown=0;cards.forEach(card=>{const match=!query||card.dataset.search.includes(query)||card.textContent.toLowerCase().includes(query);card.hidden=!match;if(match)shown++;});document.getElementById('no-results').hidden=shown!==0;document.getElementById('discover').scrollIntoView({behavior:'smooth'});return false;}
 document.getElementById('product-search').addEventListener('input',function(){if(!this.value.trim()){document.querySelectorAll('.product-card').forEach(card=>card.hidden=false);document.getElementById('no-results').hidden=true;}});
 </script>
+<script>
+/* Remove an accidental standalone backslash-n text fragment if one is ever emitted by a template. */
+(function(){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const remove=[];while(walker.nextNode()){if(walker.currentNode.nodeValue.trim()==='\\n')remove.push(walker.currentNode);}remove.forEach(node=>node.remove());})();
+</script>
 </body></html>
