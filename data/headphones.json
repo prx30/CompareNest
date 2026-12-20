@@ -91,13 +91,13 @@
       },
       "price": null,
       "customerRating": null,
-      "manufacturerUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+      "manufacturerUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
       "sourceLabel": "Bose official specifications",
       "imageUrl": "https://cdn.lesnumeriques.com/optim/product/77/77013/b67351c6-qc-ultra-headphones-2e-generation__1200_1200__overflow.jpg",
       "source": {
         "publisher": "Bose",
         "type": "manufacturer-product-or-support-page",
-        "url": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+        "url": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
         "verificationStatus": "partially-verified",
         "lastEditorialReview": "2026-12-20",
         "note": "4 of 5 listed specifications checked against the official manufacturer source. Unchecked fields remain unverified."
@@ -105,31 +105,31 @@
       "specVerification": {
         "Battery life": {
           "status": "verified",
-          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "sourceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
           "checkedAt": "2026-12-20",
           "note": "Bose lists up to 30 hours (with Immersive Audio caveat)."
         },
         "Bluetooth": {
           "status": "verified",
-          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "sourceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
           "checkedAt": "2026-12-20",
           "note": "Bose lists Bluetooth 5.4."
         },
         "Wired connection": {
           "status": "verified",
-          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "sourceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
           "checkedAt": "2026-12-20",
           "note": "Bose lists the 3.5 mm to 2.5 mm audio cable in the box."
         },
         "Charging": {
           "status": "verified",
-          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "sourceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
           "checkedAt": "2026-12-20",
           "note": "Bose lists one USB Type-C input."
         },
         "Noise cancellation": {
           "status": "not-verified",
-          "sourceUrl": "https://support.bose.com/article/product-specifications-bose-quietcomfort-ultra-headphones-2nd-gen?language=en_US",
+          "sourceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
           "checkedAt": "2026-12-20",
           "note": "Not confirmed in the manufacturer source during this review; do not present as verified."
         }
