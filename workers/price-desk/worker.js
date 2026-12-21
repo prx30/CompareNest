@@ -1,5 +1,6 @@
 const SITE = "https://comparenest.pickbetter.workers.dev";
 const SOURCE = "https://raw.githubusercontent.com/prx30/CompareNest/main/tools/price-desk-app.html";
+const DATA_PATHS = new Set(["/data/headphones.json", "/data/beauty.json", "/data/fitness.json", "/data/home-kitchen.json"]);
 
 async function sameSecret(a, b) {
   const enc = new TextEncoder();
@@ -54,7 +55,7 @@ export default {
                  .replaceAll('href="/category/"', 'href="' + SITE + '/category/"');
       return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" } });
     }
-    if (/^\\/data\\/(headphones|beauty|fitness|home-kitchen)\\.json$/.test(url.pathname) || url.pathname === "/assets/site.css") {
+    if (DATA_PATHS.has(url.pathname) || url.pathname === "/assets/site.css") {
       const upstream = await fetch(SITE + url.pathname, { cf: { cacheTtl: 300 } });
       const headers = new Headers(upstream.headers);
       headers.set("Cache-Control", "private, no-store");
