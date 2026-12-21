@@ -134,7 +134,7 @@
       "productId": "google-fitbit-air",
       "manufacturer": "Google",
       "productName": "Fitbit Air",
-      "productUrl": "https://store.google.com/us/product/google_fitbit_air_specs?hl=en-US",
+      "productUrl": "https://store.google.com/us/product/google_fitbit_air?hl=en-US",
       "price": null,
       "currency": "USD",
       "priceType": null,
@@ -143,13 +143,13 @@
       "displayRights": false,
       "status": "source-only",
       "rightsReview": "pending",
-      "note": "Official manufacturer product source identified. Price display rights have not been confirmed; show the direct product link only."
+      "note": "Official US manufacturer store or product page identified. Price display rights have not been confirmed; show the direct product link only."
     },
     {
       "productId": "apple-watch-ultra-3",
       "manufacturer": "Apple",
       "productName": "Watch Ultra 3",
-      "productUrl": "https://support.apple.com/en-in/125095",
+      "productUrl": "https://www.apple.com/apple-watch-ultra-3/",
       "price": null,
       "currency": "USD",
       "priceType": null,
@@ -158,13 +158,13 @@
       "displayRights": false,
       "status": "source-only",
       "rightsReview": "pending",
-      "note": "Official manufacturer product source identified. Price display rights have not been confirmed; show the direct product link only."
+      "note": "Official US manufacturer store or product page identified. Price display rights have not been confirmed; show the direct product link only."
     },
     {
       "productId": "garmin-forerunner-970",
       "manufacturer": "Garmin",
       "productName": "Forerunner 970",
-      "productUrl": "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-the-forerunner-570-and-forerunner-970-its-newest-gps-running-and-triathlon-smartwatches-for-performance-driven-athletes/",
+      "productUrl": "https://www.garmin.com/en-US/p/1462801",
       "price": null,
       "currency": "USD",
       "priceType": null,
@@ -173,13 +173,13 @@
       "displayRights": false,
       "status": "source-only",
       "rightsReview": "pending",
-      "note": "Official manufacturer product source identified. Price display rights have not been confirmed; show the direct product link only."
+      "note": "Official US manufacturer store or product page identified. Price display rights have not been confirmed; show the direct product link only."
     },
     {
       "productId": "whoop-5",
       "manufacturer": "WHOOP",
       "productName": "WHOOP 5.0",
-      "productUrl": "https://www.whoop.com/us/en/press-center/whoop-unveils-5.0-MG/",
+      "productUrl": "https://www.whoop.com/us/en/membership/",
       "price": null,
       "currency": "USD",
       "priceType": null,
@@ -188,7 +188,7 @@
       "displayRights": false,
       "status": "source-only",
       "rightsReview": "pending",
-      "note": "Official manufacturer product source identified. Price display rights have not been confirmed; show the direct product link only."
+      "note": "Official US manufacturer store or product page identified. Price display rights have not been confirmed; show the direct product link only."
     },
     {
       "productId": "stanley-quencher-h2o-30oz",
