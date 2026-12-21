@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T09:16:27.054Z",
+  "updatedAt": "2026-12-21T09:22:10.983Z",
   "products": {
     "sony-wh1000xm6": {
       "productName": "WH-1000XM6",
@@ -65,6 +65,50 @@
           "src": "/assets/generated-products/sennheiser-momentum-4/image-2.jpg",
           "kind": "lifestyle-illustration",
           "alt": "AI-generated illustrative lifestyle scene showing an adult using a Wireless Headphones product"
+        }
+      ]
+    },
+    "beats-studio-pro": {
+      "productName": "Studio Pro",
+      "brand": "Beats",
+      "category": "Headphones",
+      "fingerprint": "headphones|beats-studio-pro|beats|studio pro|wireless headphones|",
+      "generatedAt": "2026-12-21T09:22:07.873Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/beats-studio-pro/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for Beats Studio Pro"
+        },
+        {
+          "src": "/assets/generated-products/beats-studio-pro/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Wireless Headphones product"
+        }
+      ]
+    },
+    "eos-vanilla-cashmere-body-lotion": {
+      "productName": "Shea Better Vanilla Cashmere Body Lotion",
+      "brand": "eos",
+      "category": "Beauty",
+      "fingerprint": "beauty|eos-vanilla-cashmere-body-lotion|eos|shea better vanilla cashmere body lotion|body lotions|",
+      "generatedAt": "2026-12-21T09:22:10.982Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/eos-vanilla-cashmere-body-lotion/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for eos Shea Better Vanilla Cashmere Body Lotion"
+        },
+        {
+          "src": "/assets/generated-products/eos-vanilla-cashmere-body-lotion/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Body Lotions product"
         }
       ]
     }
