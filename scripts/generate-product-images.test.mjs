@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPrompts, productFingerprint, MAX_PRODUCTS_PER_RUN, IMAGES_PER_PRODUCT, MODEL } from './generate-product-images.mjs';
 
-test('image generation is capped to one product and two images per run', () => {
-  assert.equal(MAX_PRODUCTS_PER_RUN, 1);
+test('image generation is capped to two products and two images per product per run', () => {
+  assert.equal(MAX_PRODUCTS_PER_RUN, 2);
   assert.equal(IMAGES_PER_PRODUCT, 2);
   assert.equal(MODEL, '@cf/black-forest-labs/flux-1-schnell');
 });
