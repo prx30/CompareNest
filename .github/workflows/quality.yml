@@ -16,6 +16,8 @@ jobs:
       - run: node scripts/validate-product-data.mjs
       - name: Test product intake enrichment
         run: node --test scripts/product-intake.test.mjs
+      - name: Test AI product image generation safeguards
+        run: node --test scripts/generate-product-images.test.mjs
       - name: Test retailer offer normalization and publication guards
         run: node --test scripts/retailer-offers.test.mjs
       - name: Test manufacturer price publication guards
