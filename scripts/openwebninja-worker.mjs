@@ -23,8 +23,9 @@ export async function refreshPrices(env){
  }catch{errors++}}
  const finished=new Date().toISOString();if(runId!==undefined)await env.PRICE_DB.prepare("UPDATE refresh_runs SET finished_at=?,products_checked=?,offers_updated=?,errors=? WHERE id=?").bind(finished,checked,updated,errors,runId).run();return{started,finished,checked,updated,errors}
 }
-async function offers(_env){return [] // D1 observations are not public until a separate rights and editorial approval record exists.
+export function publicOffers(_rows){return [] // Candidate observations stay private until a separate rights and editorial approval record exists.
 }
+async function offers(_env){return publicOffers([])}
 export default{
  async fetch(req,env){const origin=req.headers.get("Origin")||"";if(origin&&origin!==ORIGIN)return response({error:"Origin not allowed"},403);const o=origin||ORIGIN;if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":o,"access-control-allow-methods":"GET, OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400","vary":"Origin"}});if(req.method!=="GET")return response({error:"Method not allowed"},405,o);const p=new URL(req.url).pathname;if(p==="/health")return response({ok:true,provider:"OpenWeb Ninja",enabled:!!env.OPENWEBNINJA_API_KEY_NEW,mode:"weekly-scheduled-price-checks"},200,o);if(p==="/api/search")return response({error:"Visitor-facing product search is disabled. Prices are refreshed by the scheduled job."},410,o);if(p==="/api/offers"){try{return response({market:"US",currency:"USD",offers:await offers(env)},200,o)}catch{return response({error:"Price data unavailable",offers:[]},503,o)}}return response({error:"Not found"},404,o)},
  async scheduled(_event,env,ctx){ctx.waitUntil(refreshPrices(env))}
