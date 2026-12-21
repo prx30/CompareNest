@@ -15,13 +15,15 @@ CompareNest stores retailer offers separately from manufacturer product records.
 
 CompareNest is not a visitor-facing retailer search engine. Do not call OpenWeb Ninja or any other paid/quota-based product-search API when a shopper searches the site. The OpenWeb Ninja integration is dormant and must not be loaded by public pages. Preserve the API key and remaining quota; do not spend requests during normal browsing.
 
+The public product-detail pages render retailer offers from `data/retailer-offers.json`. The renderer requires `status: "approved"`, `providerDisplayRights: true`, an exact/high-confidence or human-reviewed match, a valid price/currency, a direct HTTPS product URL and a valid check timestamp. An expired approved record is labelled outdated and retains its original timestamp. Empty or unapproved records produce a clear no-offers message; they never produce placeholder prices.
+
 The intended workflow is editorial/manual: the site owner checks a retailer's product page, records the exact product/variant, observed price, currency, direct product URL, retailer, check time and (when relevant) the ZIP code used, then submits the record for review. The approved record is stored in `data/retailer-offers.json`; the public UI displays each retailer's own check date. A failed recheck never advances the timestamp. Once expired, the last successful observation may remain visible only with an outdated warning.
 
 Manual entry is not automatic permission to republish a retailer's price or content. Before an offer is published, confirm that the retailer's terms or an applicable affiliate/data program permit the intended price display and comparison use. Keep `providerDisplayRights` false unless that permission has been established and documented. If permission is unclear, show a direct retailer link without copying its price.
 
 ## Current limitations
 
-There is no visitor-facing live search and no active automated price feed. `data/retailer-offers.json` remains the editorial source of truth. The current JSON file is checked into GitHub and served as a static data source; Cloudflare has no durable offer database binding. No current retailer price should be invented or entered from memory.
+There is no visitor-facing live search. The scheduled provider collector may store candidate observations privately in D1, but the public `/api/offers` endpoint intentionally returns no offers until a separate explicit rights and editorial approval record exists. It does not mark provider matches as approved or claim display rights. There is no approved automated public price feed. `data/retailer-offers.json` remains the editorial source of truth. The current JSON file is checked into GitHub and served as a static data source; Cloudflare has no durable offer database binding. No current retailer price should be invented or entered from memory.
 
 
 ## Shopper ZIP-code context
