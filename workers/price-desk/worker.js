@@ -1,6 +1,6 @@
 const SITE = "https://comparenest.pickbetter.workers.dev";
 const SOURCE = "https://raw.githubusercontent.com/prx30/CompareNest/main/tools/price-desk-app.html";
-const DATA_PATHS = new Set(["/data/headphones.json", "/data/beauty.json", "/data/fitness.json", "/data/home-kitchen.json"]);
+const DATA_PATHS = new Set(["/data/headphones.json", "/data/beauty.json", "/data/fitness.json", "/data/home-kitchen.json", "/data/retailer-price-review-queue.json"]);
 
 async function sameSecret(a, b) {
   const enc = new TextEncoder();
