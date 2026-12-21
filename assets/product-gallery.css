@@ -80,3 +80,22 @@
   .cn-product-gallery-viewport{scroll-behavior:auto}
   .cn-gallery-dot{transition:none}
 }
+
+/* Seamless product-card image treatment: let the image blend into the card. */
+.headphone-card .cn-product-gallery{
+  margin:-16px -16px 0!important;width:calc(100% + 32px)!important;
+  border:0!important;border-radius:18px 18px 0 0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.headphone-card .cn-product-gallery-viewport{height:300px!important;background:transparent}
+.headphone-card .cn-gallery-slide{padding:0 2px 25px!important}
+.headphone-card .cn-gallery-slide img{padding:0!important}
+.headphone-card .cn-gallery-dots{bottom:7px}
+.headphone-card .cn-gallery-dot{box-shadow:none;background:#aab8c4}
+.headphone-card .cn-gallery-dot.is-active{background:#1769aa}
+.headphone-card .headphone-card-image{margin:-16px -16px 0!important;width:calc(100% + 32px)!important;border-radius:18px 18px 0 0!important;box-shadow:none!important}
+@media(max-width:650px){
+  .headphone-card .cn-product-gallery{margin:-14px -14px 0!important;width:calc(100% + 28px)!important}
+  .headphone-card .cn-product-gallery-viewport{height:270px!important}
+  .headphone-card .headphone-card-image{margin:-14px -14px 0!important;width:calc(100% + 28px)!important}
+}
