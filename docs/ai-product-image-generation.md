@@ -21,10 +21,10 @@ Cloudflare account ID is already configured in the workflow. The API token is no
 
 - Uses `@cf/black-forest-labs/flux-1-schnell`.
 - Makes no calls when the secret is missing or no product needs images.
-- Generates at most one product per workflow run, with two image requests per product.
+- Generates at most two products per workflow run, with two image requests per product. The gallery combines the catalogue image with these two generated views for up to three swipeable images.
 - Runs on a new/changed catalogue push and once daily to process any remaining queue.
 - Uses Cloudflare Workers AI account limits; this workflow does not enable a paid plan or add billing.
 - If Cloudflare rejects a request because the account's free allocation is unavailable or exhausted, the workflow fails and does not publish a partial gallery.
 - No OpenWeb Ninja calls and no R2 bucket are used.
 
-Generated PNG files are committed under `assets/generated-products/<product-id>/`; metadata is stored in `data/generated-image-manifest.json`. The website gallery reads this manifest and displays the disclaimer beside every gallery.
+Generated JPEG files are committed under `assets/generated-products/<product-id>/`; metadata is stored in `data/generated-image-manifest.json`. The website gallery reads this manifest and presents the catalogue image plus up to two generated images as a swipeable gallery. The manifest retains the illustrative-image disclaimer and provenance.
