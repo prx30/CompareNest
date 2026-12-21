@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T09:25:00.488Z",
+  "updatedAt": "2026-12-21T19:54:37.755Z",
   "products": {
     "sony-wh1000xm6": {
       "productName": "WH-1000XM6",
@@ -197,6 +197,50 @@
           "src": "/assets/generated-products/google-fitbit-air/image-2.jpg",
           "kind": "lifestyle-illustration",
           "alt": "AI-generated illustrative lifestyle scene showing an adult using a Screenless Fitness Trackers product"
+        }
+      ]
+    },
+    "apple-watch-ultra-3": {
+      "productName": "Watch Ultra 3",
+      "brand": "Apple",
+      "category": "Fitness",
+      "fingerprint": "fitness|apple-watch-ultra-3|apple|watch ultra 3|gps smartwatches|",
+      "generatedAt": "2026-12-21T19:54:24.253Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/apple-watch-ultra-3/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for Apple Watch Ultra 3"
+        },
+        {
+          "src": "/assets/generated-products/apple-watch-ultra-3/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a GPS Smartwatches product"
+        }
+      ]
+    },
+    "stanley-quencher-h2o-30oz": {
+      "productName": "Quencher H2.0 FlowState Tumbler (30 oz)",
+      "brand": "Stanley",
+      "category": "Home & Kitchen",
+      "fingerprint": "home & kitchen|stanley-quencher-h2o-30oz|stanley|quencher h2.0 flowstate tumbler (30 oz)|insulated tumblers|",
+      "generatedAt": "2026-12-21T19:54:37.755Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/stanley-quencher-h2o-30oz/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for Stanley Quencher H2.0 FlowState Tumbler (30 oz)"
+        },
+        {
+          "src": "/assets/generated-products/stanley-quencher-h2o-30oz/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Insulated Tumblers product"
         }
       ]
     }
