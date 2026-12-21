@@ -55,7 +55,7 @@
           dot.setAttribute('aria-label', 'Show image ' + (index + 1) + ' of ' + slides.length);
           dot.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
           dot.addEventListener('click', () => {
-            viewport.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+            viewport.scrollTo({ left: index * viewport.clientWidth, behavior: 'smooth' });
           });
           dots.append(dot);
           return dot;
