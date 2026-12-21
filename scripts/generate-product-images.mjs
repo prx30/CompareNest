@@ -43,8 +43,8 @@ export async function requestImage(prompt, fetchImpl = fetch) {
   const encoded = payload.result?.image;
   if (typeof encoded !== 'string' || !encoded.length) throw new Error('Workers AI returned no image data.');
   const bytes = Buffer.from(encoded, 'base64');
-  if (bytes.length < 8 || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') {
-    throw new Error('Workers AI response was not a valid PNG image.');
+  if (bytes.length < 3 || bytes.subarray(0, 3).toString('hex') !== 'ffd8ff') {
+    throw new Error('Workers AI response was not a valid JPEG image.');
   }
   return bytes;
 }
@@ -81,7 +81,7 @@ async function main() {
     for (let index = 0; index < IMAGES_PER_PRODUCT; index++) {
       console.log(`Generating image ${index + 1}/${IMAGES_PER_PRODUCT} for ${product.id}.`);
       const bytes = await requestImage(prompts[index]);
-      const filename = `image-${index + 1}.png`;
+      const filename = `image-${index + 1}.jpg`;
       fs.writeFileSync(path.join(folder, filename), bytes);
       images.push({
         src: `/assets/generated-products/${product.id.replace(/[^a-z0-9_-]/gi, '-')}/${filename}`,
