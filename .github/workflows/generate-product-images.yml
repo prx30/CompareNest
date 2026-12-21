@@ -7,6 +7,8 @@ on:
       - 'data/fitness.json'
       - 'data/headphones.json'
       - 'data/home-kitchen.json'
+      - 'scripts/generate-product-images.mjs'
+      - '.github/workflows/generate-product-images.yml'
   schedule:
     - cron: '30 10 * * *'
   workflow_dispatch:
