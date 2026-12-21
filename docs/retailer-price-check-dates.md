@@ -23,7 +23,7 @@ Manual entry is not automatic permission to republish a retailer's price or cont
 
 ## Current limitations
 
-There is no visitor-facing live search. The scheduled provider collector may store candidate observations privately in D1, but the public `/api/offers` endpoint intentionally returns no offers until a separate explicit rights and editorial approval record exists. It does not mark provider matches as approved or claim display rights. There is no approved automated public price feed. `data/retailer-offers.json` remains the editorial source of truth. The current JSON file is checked into GitHub and served as a static data source; Cloudflare has no durable offer database binding. No current retailer price should be invented or entered from memory.
+There is no visitor-facing live search. The former Amazon/OpenWeb Ninja scheduled collector is disabled by default. It will make no provider requests unless `ENABLE_AMAZON_PRICE_REFRESH=true` is explicitly configured; do not enable it for public price comparison without confirming source-specific rights. The public `/api/offers` endpoint intentionally returns no offers until a separate explicit rights and editorial approval record exists. It does not mark provider matches as approved or claim display rights. There is no approved automated public price feed. `data/retailer-offers.json` remains the editorial source of truth. The current JSON file is checked into GitHub and served as a static data source; Cloudflare has no durable offer database binding. No current retailer price should be invented or entered from memory.
 
 
 ## Shopper ZIP-code context
