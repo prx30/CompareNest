@@ -1,5 +1,28 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
-  "products": {}
+  "updatedAt": "2026-12-21T08:18:01.855Z",
+  "products": {
+    "sony-wh1000xm6": {
+      "productName": "WH-1000XM6",
+      "brand": "Sony",
+      "category": "Headphones",
+      "fingerprint": "headphones|sony-wh1000xm6|sony|wh-1000xm6|wireless headphones|",
+      "generatedAt": "2026-12-21T08:18:01.854Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/sony-wh1000xm6/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for Sony WH-1000XM6"
+        },
+        {
+          "src": "/assets/generated-products/sony-wh1000xm6/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Wireless Headphones product"
+        }
+      ]
+    }
+  }
 }
