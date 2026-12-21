@@ -39,3 +39,10 @@
 /* Homepage and catalogue polish */
 .product-image{overflow:hidden;background:linear-gradient(145deg,#f8fafc,#e7eef4)}.product-image img{padding:12px;box-sizing:border-box;object-fit:contain;object-position:center;transition:none}.product-card:hover .product-image img{transform:none}
 @media(prefers-reduced-motion:reduce){.product-image img,.category-card img{transition:none}}
+
+/* Product image frames: give tall products enough room and never crop their lower edges. */
+.product-image{height:clamp(250px,28vw,320px)!important;}
+.cn-card-image{height:clamp(300px,34vw,380px)!important;}
+.headphone-card-image{height:clamp(300px,38vw,380px)!important;}
+.headphone-card .cn-product-gallery-viewport{height:clamp(300px,38vw,380px)!important;}
+.cn-gallery-slide{padding:16px 18px 42px!important;}
