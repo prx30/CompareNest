@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const MODEL = '@cf/black-forest-labs/flux-1-schnell';
-export const MAX_PRODUCTS_PER_RUN = 1;
+export const MAX_PRODUCTS_PER_RUN = 2;
 export const IMAGES_PER_PRODUCT = 2;
 const root = process.cwd();
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || 'fe3a9d53d3054f9971d1b2814c94a5c7';
