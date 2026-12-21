@@ -1,1 +1,82 @@
-.cn-product-gallery{position:relative;width:100%;min-width:0;margin:0 0 12px;box-sizing:border-box;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#f8fafc,#edf3f7);border:1px solid #e1e9ef}.cn-product-gallery-viewport{display:flex;width:100%;height:250px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cn-product-gallery-viewport::-webkit-scrollbar{display:none}.cn-gallery-slide{flex:0 0 100%;width:100%;height:100%;min-width:0;margin:0;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;padding:16px 18px 34px;box-sizing:border-box}.cn-gallery-slide img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:transparent}.cn-gallery-dots{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:auto}.cn-gallery-dot{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:50%;background:#a9b8c5;box-shadow:0 1px 5px #10283f30;cursor:pointer;transition:width .18s,background .18s}.cn-gallery-dot.is-active{width:19px;border-radius:8px;background:#1769aa}.cn-gallery-dot:focus-visible{outline:2px solid #1769aa;outline-offset:3px}.cn-product-gallery .cn-image-credit{position:absolute;right:10px;bottom:8px;z-index:3;background:#ffffffeb;color:#36536a;padding:4px 7px;border-radius:4px;font-size:.56rem;font-weight:800;text-decoration:none}.cn-product-gallery-viewport:focus-visible{outline:2px solid #1769aa;outline-offset:-3px}.headphone-card .cn-product-gallery{width:calc(100% + 42px);margin:-21px -21px 0;border-radius:12px 12px 0 0;border-left:0;border-right:0;border-top:0}.headphone-card .cn-product-gallery-viewport{height:265px}.headphone-card .cn-gallery-slide{padding:16px 20px 38px}.headphone-card .cn-gallery-dot{width:7px;height:7px;min-width:7px}.headphone-card .cn-gallery-dot.is-active{width:19px}@media(max-width:650px){.cn-product-gallery-viewport{height:235px}.headphone-card .cn-product-gallery{width:calc(100% + 34px);margin:-17px -17px 0}.headphone-card .cn-product-gallery-viewport{height:235px}}@media(prefers-reduced-motion:reduce){.cn-product-gallery-viewport{scroll-behavior:auto}.cn-gallery-dot{transition:none}}
+/* CompareNest product imagery: soft, rounded frames with minimal internal spacing. */
+.cn-product-gallery{
+  position:relative;width:100%;min-width:0;margin:0 0 10px;box-sizing:border-box;
+  border:0;border-radius:18px;overflow:hidden;
+  background:linear-gradient(145deg,#f7fafc 0%,#edf3f7 100%);
+  box-shadow:inset 0 0 0 1px #dfe8ef;
+}
+.cn-product-gallery-viewport{
+  display:flex;width:100%;height:290px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.cn-product-gallery-viewport::-webkit-scrollbar{display:none}
+.cn-gallery-slide{
+  flex:0 0 100%;width:100%;height:100%;min-width:0;margin:0;
+  display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:8px 10px 30px;box-sizing:border-box;
+}
+.cn-gallery-slide img{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;object-position:center;background:transparent;
+}
+.cn-gallery-dots{
+  position:absolute;left:0;right:0;bottom:9px;z-index:2;display:flex;
+  justify-content:center;align-items:center;gap:7px;pointer-events:auto;
+}
+.cn-gallery-dot{
+  width:6px;height:6px;min-width:6px;padding:0;border:0;border-radius:50%;
+  background:#a9b8c5;box-shadow:0 1px 4px #10283f20;cursor:pointer;
+  transition:width .2s ease,background .2s ease,opacity .2s ease;
+}
+.cn-gallery-dot.is-active{width:17px;border-radius:8px;background:#1769aa}
+.cn-gallery-dot:focus-visible{outline:2px solid #1769aa;outline-offset:3px}
+.cn-product-gallery .cn-image-credit{
+  position:absolute;right:10px;bottom:8px;z-index:3;background:#ffffffeb;color:#36536a;
+  padding:4px 7px;border-radius:7px;font-size:.56rem;font-weight:800;text-decoration:none;
+}
+.cn-product-gallery-viewport:focus-visible{outline:2px solid #1769aa;outline-offset:-3px}
+
+/* Keep the gallery comfortably inset inside catalogue cards instead of edge-to-edge. */
+.headphone-card .cn-product-gallery{
+  width:100%;margin:0 0 4px;border:0;border-radius:18px;
+  box-shadow:inset 0 0 0 1px #dfe8ef;
+}
+.headphone-card .cn-product-gallery-viewport{height:300px}
+.headphone-card .cn-gallery-slide{padding:8px 10px 30px}
+.headphone-card .cn-gallery-dot{width:6px;height:6px;min-width:6px}
+.headphone-card .cn-gallery-dot.is-active{width:17px}
+
+/* Shared rounded image frames for homepage and category cards. */
+.product-card,.cn-card,.headphone-card{
+  border-radius:18px!important;overflow:hidden;
+  box-shadow:0 8px 24px #10283f0b;
+}
+.product-card .product-image,.cn-card .cn-card-image,.headphone-card .headphone-card-image{
+  margin:10px 10px 4px;border-radius:16px!important;overflow:hidden;
+  background:linear-gradient(145deg,#f7fafc,#eaf1f6)!important;
+  height:clamp(260px,32vw,340px)!important;
+}
+.product-card .product-image img,.cn-card .cn-card-image img,.headphone-card .headphone-card-image img{
+  padding:4px!important;object-fit:contain!important;object-position:center!important;
+}
+.headphone-card .headphone-card-image{height:300px!important;margin:0 0 4px}
+.headphone-card .cn-product-gallery-viewport{height:300px!important}
+.cn-card .cn-card-image{padding:8px!important}
+.product-card .product-body,.cn-card .cn-card-body{padding-top:16px}
+.headphone-card{padding:16px!important}
+.headphone-card .cn-product-gallery{margin:0 0 4px}
+.headphone-card .headphone-card-image{margin:0 0 4px}
+
+@media(max-width:650px){
+  .cn-product-gallery-viewport{height:260px}
+  .headphone-card .cn-product-gallery-viewport{height:270px!important}
+  .product-card .product-image,.cn-card .cn-card-image{height:270px!important}
+  .headphone-card .headphone-card-image{height:270px!important}
+  .headphone-card{padding:14px!important}
+  .cn-gallery-slide{padding:6px 8px 28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cn-product-gallery-viewport{scroll-behavior:auto}
+  .cn-gallery-dot{transition:none}
+}
