@@ -1,43 +1,58 @@
-(async function () {
+(function () {
   const selectors = '.cn-card[data-product-id],.headphone-card[data-product-id]';
   const cards = [...document.querySelectorAll(selectors)];
   if (!cards.length) return;
-  try {
-    const response = await fetch('/data/generated-image-manifest.json', { cache: 'no-store' });
-    if (!response.ok) return;
-    const manifest = await response.json();
-    for (const card of cards) {
-      const entry = manifest.products?.[card.dataset.productId];
-      if (!entry?.images?.length || card.querySelector('.cn-ai-gallery')) continue;
-      const gallery = document.createElement('div');
-      gallery.className = 'cn-ai-gallery';
-      const heading = document.createElement('p');
-      heading.className = 'cn-ai-gallery-title';
-      heading.textContent = 'AI-generated illustrations';
-      gallery.append(heading);
-      const images = document.createElement('div');
-      images.className = 'cn-ai-gallery-images';
-      for (const item of entry.images) {
-        const figure = document.createElement('figure');
-        const image = document.createElement('img');
-        image.src = item.src;
-        image.alt = item.alt || 'AI-generated illustrative product scene';
-        image.loading = 'lazy';
-        const caption = document.createElement('figcaption');
-        caption.textContent = item.kind === 'lifestyle-illustration' ? 'Lifestyle illustration' : 'Studio illustration';
-        figure.append(image, caption);
-        images.append(figure);
-      }
-      gallery.append(images);
-      const disclaimer = document.createElement('p');
-      disclaimer.className = 'cn-ai-gallery-disclaimer';
-      disclaimer.textContent = entry.disclaimer || 'AI-generated illustration; not an exact product photograph.';
-      gallery.append(disclaimer);
-      const anchor = card.querySelector('.cn-card-image,.headphone-card-image');
-      if (anchor) anchor.insertAdjacentElement('afterend', gallery);
-      else card.prepend(gallery);
-    }
-  } catch (error) {
-    console.warn('CompareNest generated image gallery unavailable:', error);
+
+  function makeSlide(src, alt, caption, className) {
+    const figure = document.createElement('figure');
+    figure.className = 'cn-gallery-slide' + (className ? ' ' + className : '');
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = alt || 'Product illustration';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const label = document.createElement('figcaption');
+    label.textContent = caption;
+    figure.append(image, label);
+    return figure;
   }
+
+  fetch('/data/generated-image-manifest.json', { cache: 'no-store' })
+    .then(response => response.ok ? response.json() : null)
+    .then(manifest => {
+      if (!manifest) return;
+      for (const card of cards) {
+        if (card.querySelector('.cn-product-gallery')) continue;
+        const entry = manifest.products?.[card.dataset.productId];
+        if (!entry?.images?.length) continue;
+
+        const originalFrame = card.querySelector('.cn-card-image,.headphone-card-image');
+        const originalImage = originalFrame?.querySelector('img');
+        if (!originalImage) continue;
+
+        const gallery = document.createElement('section');
+        gallery.className = 'cn-product-gallery';
+        gallery.setAttribute('aria-label', 'Product image gallery');
+
+        const track = document.createElement('div');
+        track.className = 'cn-product-gallery-track';
+        track.tabIndex = 0;
+        track.setAttribute('role', 'region');
+        track.setAttribute('aria-label', 'Swipe or scroll to view all three product images');
+
+        track.append(makeSlide(originalImage.currentSrc || originalImage.src, originalImage.alt, 'Product image', 'cn-gallery-original'));
+        entry.images.slice(0, 2).forEach((item, index) => {
+          track.append(makeSlide(item.src, item.alt || 'Illustrative view of this product', 'Illustrative view ' + (index + 1), 'cn-gallery-illustration'));
+        });
+
+        gallery.append(track);
+        const note = document.createElement('p');
+        note.className = 'cn-product-gallery-note';
+        note.textContent = 'Additional illustrative scenes are not exact product photographs.';
+        gallery.append(note);
+
+        originalFrame.replaceWith(gallery);
+      }
+    })
+    .catch(error => console.warn('CompareNest product gallery unavailable:', error));
 })();
