@@ -18,7 +18,39 @@
     }
     return figure;
   }
+  function setDetailLink(card) {
+    if (!card.classList.contains('cn-card') || card.dataset.detailLinkReady === 'true') return;
+    const id = card.dataset.productId;
+    if (!id) return;
+    const path = location.pathname.toLowerCase();
+    const category = path.includes('/category/beauty') ? 'beauty'
+      : path.includes('/category/fitness') ? 'fitness'
+      : path.includes('/category/home-kitchen') ? 'home-kitchen' : '';
+    if (!category) return;
+    const url = '/product/?category=' + encodeURIComponent(category) + '&id=' + encodeURIComponent(id);
+    card.dataset.detailUrl = url;
+    const heading = card.querySelector('.cn-card-top h2');
+    if (heading && !heading.querySelector('a')) {
+      const link = document.createElement('a');
+      link.className = 'cn-product-title-link';
+      link.href = url;
+      link.textContent = heading.textContent;
+      heading.replaceChildren(link);
+    }
+    const body = card.querySelector('.cn-card-body');
+    if (body && !body.querySelector('.cn-card-details-link')) {
+      const link = document.createElement('a');
+      link.className = 'cn-card-details-link';
+      link.href = url;
+      link.textContent = 'View details and specifications';
+      body.append(link);
+    }
+    const image = card.querySelector('.cn-card-image');
+    if (image && !image.matches('a')) image.dataset.detailUrl = url;
+    card.dataset.detailLinkReady = 'true';
+  }
   function enhance(card) {
+    setDetailLink(card);
     if (processed.has(card) || card.querySelector('.cn-product-gallery')) return;
     const id = card.dataset.productId;
     const entry = window.__cnImageManifest?.products?.[id];
@@ -61,6 +93,7 @@
     frame.replaceWith(gallery);processed.add(card);
   }
   function enhanceAll(root=document){
+    if (root.matches?.('.cn-card[data-product-id],.headphone-card[data-product-id]')) enhance(root);
     root.querySelectorAll?.('.cn-card[data-product-id],.headphone-card[data-product-id]').forEach(enhance);
   }
   fetch('/data/generated-image-manifest.json',{cache:'no-store'})
