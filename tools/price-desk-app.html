@@ -78,7 +78,17 @@ function render(){
   const left=document.createElement('div');left.textContent=row.retailer+' · '+row.productId;
   const sub=document.createElement('small');sub.textContent='Checked '+row.checkedAt+' · '+row.condition+' · '+row.availability;left.append(sub);
   const right=document.createElement('div');
-  const price=document.createElement('strong');price.textContent='
+  const price=document.createElement('strong');price.textContent=Number(row.price.amount).toFixed(2)+' USD';
+  const decision=document.createElement('small');
+  const current=row.reviewDecision||'not-reviewed';
+  decision.textContent=current==='details-checked'?'Details checked — rights still unverified':current==='needs-correction'?'Needs correction':'Not yet reviewed';
+  const actions=document.createElement('div');actions.className='desk-actions';
+  const checked=document.createElement('button');checked.type='button';checked.className='desk-button secondary';checked.textContent='Mark details checked';checked.disabled=current==='details-checked';
+  checked.addEventListener('click',()=>setDecision(row.id,'details-checked'));
+  const correction=document.createElement('button');correction.type='button';correction.className='desk-button secondary';correction.textContent='Needs correction';correction.disabled=current==='needs-correction';
+  correction.addEventListener('click',()=>setDecision(row.id,'needs-correction'));
+  actions.append(checked,correction);right.append(price,decision,actions);
+  item.append(left,right);$('observations').append(item);
  });
 }
 function setDecision(id,decision){
@@ -122,7 +132,7 @@ $('checkedAt').value=new Date().toISOString().slice(0,16);
 loadProducts();render();loadQueue();
 })();
 </script>
-</body></html>+Number(row.price.amount).toFixed(2)+' USD';
+</body></html>
   const decision=document.createElement('small');
   const current=row.reviewDecision||'not-reviewed';
   decision.textContent=current==='details-checked'?'Details checked — rights still unverified':current==='needs-correction'?'Needs correction':'Not yet reviewed';
