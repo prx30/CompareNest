@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import{exactProductMatch,parsePrice,validAmazonUrl,publicOffers}from"./openwebninja-worker.mjs";
+import test from "node:test";import assert from "node:assert/strict";import{exactProductMatch,parsePrice,validAmazonUrl,publicOffers,isAmazonRefreshEnabled}from"./openwebninja-worker.mjs";
 const sony={brand:"sony",models:["wh 1000xm6"]},bose={brand:"bose",models:["quietcomfort ultra headphones 2nd gen","quietcomfort ultra 2nd gen"]};
 test("exact Sony model only",()=>{assert.equal(exactProductMatch(sony,{product_title:"Sony WH-1000XM6 Wireless Headphones"}),true);assert.equal(exactProductMatch(sony,{product_title:"Sony WH-1000XM5 Wireless Headphones"}),false)});
 test("Bose second generation only",()=>{assert.equal(exactProductMatch(bose,{product_title:"Bose QuietComfort Ultra Headphones 2nd Gen"}),true);assert.equal(exactProductMatch(bose,{product_title:"Bose QuietComfort Ultra Headphones"}),false)});
@@ -6,3 +6,5 @@ test("rejects renewed and accessory listings",()=>{assert.equal(exactProductMatc
 test("normalizes valid prices",()=>{assert.equal(parsePrice("$1,299.99"),1299.99);assert.equal(parsePrice("299.00"),299);assert.equal(parsePrice(undefined),null);assert.equal(parsePrice("-$5"),null)});
 test("requires Amazon URL and matching ASIN",()=>{assert.equal(validAmazonUrl("https://www.amazon.com/dp/B012345678","B012345678"),true);assert.equal(validAmazonUrl("https://example.com/dp/B012345678","B012345678"),false);assert.equal(validAmazonUrl("https://www.amazon.com/dp/B012345678","B099999999"),false)});
 test("never publishes private provider observations without a rights approval record",()=>{assert.deepEqual(publicOffers([{productId:"sony-wh1000xm6",price:{amount:299,currency:"USD"},providerDisplayRights:true,status:"approved"}]),[])});
+
+test("scheduled Amazon polling stays disabled unless explicitly enabled",()=>{assert.equal(isAmazonRefreshEnabled({}),false);assert.equal(isAmazonRefreshEnabled({ENABLE_AMAZON_PRICE_REFRESH:"false"}),false);assert.equal(isAmazonRefreshEnabled({ENABLE_AMAZON_PRICE_REFRESH:"true"}),true)});
