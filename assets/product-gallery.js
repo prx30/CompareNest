@@ -1,12 +1,22 @@
 (function () {
   const processed = new WeakSet();
-  function makeSlide(src, alt, className) {
+  function makeSlide(src, alt, className, detailUrl) {
     const figure = document.createElement('figure');
     figure.className = 'cn-gallery-slide' + (className ? ' ' + className : '');
     const image = document.createElement('img');
     image.src = src; image.alt = alt || 'Product image';
     image.loading = 'lazy'; image.decoding = 'async';
-    figure.append(image); return figure;
+    if (detailUrl) {
+      const link = document.createElement('a');
+      link.className = 'cn-gallery-image-link';
+      link.href = detailUrl;
+      link.setAttribute('aria-label', 'Open product details');
+      link.append(image);
+      figure.append(link);
+    } else {
+      figure.append(image);
+    }
+    return figure;
   }
   function enhance(card) {
     if (processed.has(card) || card.querySelector('.cn-product-gallery')) return;
@@ -23,8 +33,9 @@
     viewport.className = 'cn-product-gallery-viewport';
     viewport.tabIndex = 0; viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-label', 'Swipe left or right to view product images');
-    const slides = [makeSlide(original.currentSrc || original.src, original.alt, 'cn-gallery-original'),
-      ...entry.images.slice(0, 2).map(item => makeSlide(item.src, item.alt || 'Product image', 'cn-gallery-illustration'))];
+    const detailUrl = card.dataset.detailUrl || (frame.matches('a[href]') ? frame.href : '');
+    const slides = [makeSlide(original.currentSrc || original.src, original.alt, 'cn-gallery-original', detailUrl),
+      ...entry.images.slice(0, 2).map(item => makeSlide(item.src, item.alt || 'Product image', 'cn-gallery-illustration', detailUrl))];
     slides.forEach(slide => viewport.append(slide)); gallery.append(viewport);
     const dots = document.createElement('div'); dots.className = 'cn-gallery-dots';
     dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'Choose product image');
