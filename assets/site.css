@@ -53,3 +53,11 @@
 .product-card .product-image img{padding:4px;object-fit:contain;object-position:center}
 .product-card .product-body{padding-top:16px}
 @media(max-width:650px){.product-card .product-image{height:270px!important}}
+
+
+/* Modern edge-to-edge product cards across every page using the shared site stylesheet. */
+.product-card{padding:0!important;border-radius:16px!important;overflow:hidden}
+.product-card .product-image{margin:0!important;width:100%;border:0;border-radius:16px 16px 0 0!important;background:#f4f7f9!important;box-shadow:none!important}
+.product-card .product-image img{padding:0!important;object-fit:contain!important;object-position:center!important}
+.product-card .product-body{padding:16px 18px 20px!important}
+@media(max-width:650px){.product-card .product-image{height:270px!important}}
