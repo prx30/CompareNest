@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const path = new URL('../data/retailer-price-review-queue.json', import.meta.url);
 const data = JSON.parse(fs.readFileSync(path, 'utf8'));
 const errors = [];
-const iso = value => typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$/.test(value) && Number.isFinite(Date.parse(value));
+const iso = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\\.\d+)?Z$/.test(value) && Number.isFinite(Date.parse(value));
 const https = value => { try { return new URL(value).protocol === 'https:'; } catch { return false; } };
 
 if (data.schemaVersion !== 1 || data.market !== 'US' || data.currency !== 'USD') errors.push('Queue must use schema v1, US market and USD.');
@@ -22,7 +22,7 @@ for (const [index, row] of (data.observations || []).entries()) {
   if (row.approved === true || row.published === true) errors.push(`${at}: review-queue records cannot be approved or published.`);
 }
 if (errors.length) {
-  console.error(errors.map(e => `- ${e}`).join('\\n'));
+  console.error(errors.map(e => `- ${e}`).join('\n'));
   process.exitCode = 1;
 } else {
   console.log(`Validated ${data.observations.length} manual retailer price observation(s); all remain unpublished pending review.`);
