@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPrompts, productFingerprint, MAX_PRODUCTS_PER_RUN, IMAGES_PER_PRODUCT, MODEL } from './generate-product-images.mjs';
+import { buildPrompts, productFingerprint, roundRobinCandidates, MAX_PRODUCTS_PER_RUN, IMAGES_PER_PRODUCT, MODEL } from './generate-product-images.mjs';
 
 test('image generation processes a safe batch across all category catalogues', () => {
   assert.equal(MAX_PRODUCTS_PER_RUN, 2);
@@ -24,4 +24,15 @@ test('product fingerprint changes when category or product identity changes', ()
   const p = { id: 'sample', brand: 'Brand', name: 'Model', subcategory: 'Headphones' };
   assert.equal(productFingerprint(p, 'Electronics'), productFingerprint({ ...p, brand: 'BRAND' }, 'electronics'));
   assert.notEqual(productFingerprint(p, 'Electronics'), productFingerprint(p, 'Beauty'));
+});
+
+test('image queue alternates categories so no category waits behind a full catalogue', () => {
+  const groups = [
+    [{ category: 'Headphones', id: 'h1' }],
+    [{ category: 'Beauty', id: 'b1' }, { category: 'Beauty', id: 'b2' }],
+    [{ category: 'Fitness', id: 'f1' }],
+    [{ category: 'Home & Kitchen', id: 'k1' }]
+  ];
+  const selected = roundRobinCandidates(groups, 4);
+  assert.deepEqual(selected.map(item => item.category), ['Headphones', 'Beauty', 'Fitness', 'Home & Kitchen']);
 });
