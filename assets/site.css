@@ -46,3 +46,10 @@
 .headphone-card-image{height:clamp(300px,38vw,380px)!important;}
 .headphone-card .cn-product-gallery-viewport{height:clamp(300px,38vw,380px)!important;}
 .cn-gallery-slide{padding:16px 18px 42px!important;}
+
+/* Softer homepage product cards and image wells. */
+.product-card{border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #10283f0b}
+.product-card .product-image{margin:10px 10px 4px;border-radius:16px;height:clamp(260px,32vw,340px)!important;background:linear-gradient(145deg,#f7fafc,#eaf1f6);overflow:hidden}
+.product-card .product-image img{padding:4px;object-fit:contain;object-position:center}
+.product-card .product-body{padding-top:16px}
+@media(max-width:650px){.product-card .product-image{height:270px!important}}
