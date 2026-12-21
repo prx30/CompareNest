@@ -2,7 +2,296 @@
   "schemaVersion": 1,
   "market": "US",
   "currency": "USD",
-  "observations": [],
+  "observations": [
+    {
+      "id": "manual-20261221-sony-wh1000xm6",
+      "productId": "sony-wh1000xm6",
+      "retailer": "Sony Electronics",
+      "price": {
+        "amount": 348,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b",
+      "evidenceUrl": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Black, model WH-1000XM6/B. Sale price $348.00; regular price shown $459.99. Add-to-cart shown. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-bose-qc-ultra-2",
+      "productId": "bose-qc-ultra-2",
+      "retailer": "Bose",
+      "price": {
+        "amount": 349,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+      "evidenceUrl": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "QuietComfort Ultra Headphones (2nd Gen), selected Olive Green on official US page. Current price $349.00; regular price $449.00. Add-to-cart shown. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-sennheiser-momentum-4",
+      "productId": "sennheiser-momentum-4",
+      "retailer": "Sennheiser US",
+      "price": {
+        "amount": 179.95,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://us.sennheiser-hearing.com/products/momentum-4-wireless?country=US&currency=USD&variant=52867580199283",
+      "evidenceUrl": "https://us.sennheiser-hearing.com/products/momentum-4-wireless?country=US&currency=USD&variant=52867580199283",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "MOMENTUM 4 Wireless, Teal variant on US store. Sale $179.95; regular price $299.95. Add-to-cart shown. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-beats-studio-pro",
+      "productId": "beats-studio-pro",
+      "retailer": "Beats",
+      "price": {
+        "amount": 159.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "evidenceUrl": "https://www.beatsbydre.com/headphones/studio-pro-wireless",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Studio Pro, Black selection on official US page. Sale $159.99; regular price $299.99. Add-to-bag shown. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-eos-vanilla-cashmere-body-lotion",
+      "productId": "eos-vanilla-cashmere-body-lotion",
+      "retailer": "eos",
+      "price": {
+        "amount": 10.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "out-of-stock",
+      "productUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+      "evidenceUrl": "https://evolutionofsmooth.com/products/vanilla-cashmere-body-lotion",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Vanilla Cashmere body lotion. Page shows $10.99 and Sold out. Size/volume not stated in the captured page text; confirm exact pack before comparison. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-medicube-zero-pore-pad-2",
+      "productId": "medicube-zero-pore-pad-2",
+      "retailer": "medicube US",
+      "price": {
+        "amount": 24,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "out-of-stock",
+      "productUrl": "https://medicube.us/products/zero-pore-pad-1",
+      "evidenceUrl": "https://medicube.us/products/zero-pore-pad-1",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Zero Pore Pad, 70 pads, single pack. Sale $24.00; regular price $31.00; page shows Sold out. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-biodance-bio-collagen-real-deep-mask",
+      "productId": "biodance-bio-collagen-real-deep-mask",
+      "retailer": "BIODANCE",
+      "price": {
+        "amount": 19,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "unknown",
+      "productUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+      "evidenceUrl": "https://biodance.com/products/biodance-bio-collagen-real-deep-mask",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Bio-Collagen Real Deep Mask, 4 masks per box, 34 g each. $19.00. Inventory text is mixed/ambiguous in page extraction, so availability left unknown. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-dyson-airwrap-id-straight-wavy",
+      "productId": "dyson-airwrap-id-straight-wavy",
+      "retailer": "Dyson US",
+      "price": {
+        "amount": 479.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+      "evidenceUrl": "https://www.dyson.com/hair-care/hair-stylers/airwrap-id/straight-wavy-prussian-blue-bright-copper",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Airwrap i.d. Straight+Wavy, Prussian Blue/Rich Copper. $479.99 sale; regular price $649.99. Page states In stock. Shipping/tax excluded; promo code not applied.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-google-fitbit-air",
+      "productId": "google-fitbit-air",
+      "retailer": "Google Store",
+      "price": {
+        "amount": 89.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "unknown",
+      "productUrl": "https://store.google.com/us/product/google_fitbit_air?hl=en-US",
+      "evidenceUrl": "https://store.google.com/us/product/google_fitbit_air?hl=en-US",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Google Fitbit Air starting price $89.99 (page also shows $99.99 and Save $10). This is a From-price across variants; exact band/edition not selected. Availability not explicitly confirmed. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-apple-watch-ultra-3",
+      "productId": "apple-watch-ultra-3",
+      "retailer": "Best Buy",
+      "price": {
+        "amount": 549,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://www.bestbuy.com/product/apple-watch-ultra-3-gps-cellular-49mm-titanium-case-with-black-ocean-band-black-2025/6572972",
+      "evidenceUrl": "https://www.bestbuy.com/product/apple-watch-ultra-3-gps-cellular-49mm-titanium-case-with-black-ocean-band-black-2025/6572972",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Apple Watch Ultra 3 GPS+Cellular, 49 mm titanium, Black Ocean Band, 2025 model. $549.00 sale vs $799.00 comparable value. Best Buy shows pickup/shipping and Add to Cart. Exact band variant recorded. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-garmin-forerunner-970",
+      "productId": "garmin-forerunner-970",
+      "retailer": "Best Buy",
+      "price": {
+        "amount": 649.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "unknown",
+      "productUrl": "https://www.bestbuy.com/product/garmin-forerunner-970-gps-smartwatch-47-mm-titanium-carbon-gray-dlc-titanium/6633098",
+      "evidenceUrl": "https://www.bestbuy.com/product/garmin-forerunner-970-gps-smartwatch-47-mm-titanium-carbon-gray-dlc-titanium/6633098",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Forerunner 970, 47 mm, Carbon Gray DLC Titanium, model 010-02969-00. $649.99 sale vs $749.99 comparable value. Add-to-cart shown; availability not independently established for a specific ZIP. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-whoop-5",
+      "productId": "whoop-5",
+      "retailer": "WHOOP",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "unknown",
+      "productUrl": "https://www.whoop.com/us/en/one/",
+      "evidenceUrl": "https://www.whoop.com/us/en/one/",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "WHOOP One annual membership $199/year. Membership includes WHOOP 5.0 device and app access; this is a recurring annual membership price, not a one-time hardware-only price. Availability/checkout eligibility not independently confirmed.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-stanley-quencher-h2o-30oz",
+      "productId": "stanley-quencher-h2o-30oz",
+      "retailer": "Stanley 1913",
+      "price": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "out-of-stock",
+      "productUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz?variant=53972722712936",
+      "evidenceUrl": "https://www.stanley1913.com/products/adventure-quencher-travel-tumbler-30-oz?variant=53972722712936",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Quencher H2.0 FlowState 30 oz, Black Geode variant. $50.00. Page shows Notify Me for this variant; treat as out of stock. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-owala-freesip-24oz",
+      "productId": "owala-freesip-24oz",
+      "retailer": "Owala",
+      "price": {
+        "amount": 29.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://owalalife.com/products/freesip?Color=Coastal+Mist&Material=Stainless+Steel&Size=24oz&selectionType=local",
+      "evidenceUrl": "https://owalalife.com/products/freesip?Color=Coastal+Mist&Material=Stainless+Steel&Size=24oz&selectionType=local",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "FreeSip stainless steel 24 oz, Coastal Mist variant. $29.99. Page shows Ships from the United States and Add to Cart. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-owala-smoothsip-slider-20oz",
+      "productId": "owala-smoothsip-slider-20oz",
+      "retailer": "Owala",
+      "price": {
+        "amount": 29.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+      "evidenceUrl": "https://owalalife.com/en-us/products/smoothsip-slider?Color=Desert+Smoke&Material=Stainless+Steel&Size=20oz&selectionType=local",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "SmoothSip Slider stainless steel 20 oz, Desert Smoke variant. $29.99. Add to Cart shown. Shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    },
+    {
+      "id": "manual-20261221-hydrojug-traveler-40oz",
+      "productId": "hydrojug-traveler-40oz",
+      "retailer": "HydroJug",
+      "price": {
+        "amount": 39.99,
+        "currency": "USD"
+      },
+      "condition": "new",
+      "availability": "in-stock",
+      "productUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+      "evidenceUrl": "https://www.thehydrojug.com/products/black-40oz-traveler",
+      "checkedAt": "2026-12-21T18:24:00Z",
+      "checkedBy": "CompareNest research",
+      "notes": "Traveler 40 oz, Black variant. $39.99. Add to Bag shown. Shipping is free at $54.99+; shipping/tax excluded.",
+      "status": "pending-review",
+      "providerDisplayRights": false
+    }
+  ],
   "policy": {
     "defaultStatus": "pending-review",
     "neverPublishDirectly": true,
