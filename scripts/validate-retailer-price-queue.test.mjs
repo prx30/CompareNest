@@ -5,10 +5,11 @@ import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('./validate-retailer-price-queue.mjs', import.meta.url), 'utf8');
 const queuePath = new URL('../data/retailer-price-review-queue.json', import.meta.url);
-test('manual price queue is valid and empty by default', () => {
+test('manual price queue uses the required schema and publication safeguards', () => {
   const data = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
   assert.equal(data.schemaVersion, 1);
-  assert.deepEqual(data.observations, []);
+  assert.ok(Array.isArray(data.observations));
+  assert.ok(data.observations.every(row => row.status === 'pending-review' && row.providerDisplayRights === false));
   assert.equal(data.policy.neverPublishDirectly, true);
 });
 test('validator enforces pending review and no display-right claims', () => {
