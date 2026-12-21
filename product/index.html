@@ -26,7 +26,7 @@
 .cn-detail-spec-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;padding:11px 0;border-top:1px solid #edf1f4;font-size:.8rem}
 .cn-detail-spec-row strong{color:#526b7d}
 .cn-detail-spec-row span{color:#20384d;overflow-wrap:anywhere}
-.cn-detail-spec-row small{display:block;color:#708393;font-size:.65rem;margin-top:4px}
+.cn-detail-spec-row small{display:block;color:#708393;font-size:.65rem;margin-top:4px}.cn-spec-source{display:inline-block;margin-top:5px;color:#1769aa;font-size:.65rem;font-weight:800;text-decoration:none}.cn-spec-source:hover{text-decoration:underline}
 .cn-detail-note{font-size:.68rem;color:#718292;line-height:1.55;margin-top:12px}
 @media(max-width:720px){.cn-detail{padding:16px 4vw 44px}.cn-detail-layout{grid-template-columns:1fr;gap:18px}.cn-detail-visual .cn-card-image,.cn-detail-visual .cn-product-gallery{height:clamp(260px,78vw,360px)}.cn-detail-copy h1{font-size:1.8rem}.cn-detail-specs{padding:14px}.cn-detail-spec-row{grid-template-columns:1fr;gap:4px}}
 </style>
@@ -62,7 +62,7 @@
   panel.append(panelTitle,panelText,button);
   const specs=document.createElement('section');specs.className='cn-detail-specs';
   const heading=document.createElement('h2');heading.textContent='Specifications';specs.append(heading);
-  Object.entries(p.specs||{}).forEach(([key,value])=>{const row=document.createElement('div');row.className='cn-detail-spec-row';const name=document.createElement('strong');name.textContent=key;const val=document.createElement('div');const text=document.createElement('span');text.textContent=value;const status=document.createElement('small');const evidence=p.specVerification?.[key];status.textContent=evidence?.status==='verified'?'✓ Verified against manufacturer source':'Not independently verified';val.append(text,status);row.append(name,val);specs.append(row);});
+  Object.entries(p.specs||{}).forEach(([key,value])=>{const row=document.createElement('div');row.className='cn-detail-spec-row';const name=document.createElement('strong');name.textContent=key;const val=document.createElement('div');const text=document.createElement('span');text.textContent=value;const status=document.createElement('small');const evidence=p.specVerification?.[key];const verified=evidence?.status==='verified';status.textContent=verified?'✓ Verified · '+(evidence.checkedAt||'date not recorded'):'Not independently verified';val.append(text,status);if(evidence?.sourceUrl&&/^https:\/\//i.test(evidence.sourceUrl)){const source=document.createElement('a');source.className='cn-spec-source';source.href=evidence.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';source.textContent='View manufacturer evidence ↗';val.append(source);}row.append(name,val);specs.append(row);});
   const note=document.createElement('p');note.className='cn-detail-note';note.textContent='Specifications are attributed to the linked manufacturer source. Verification is shown separately for each field. Last editorial review: '+(p.source?.lastEditorialReview||'not recorded')+'.';
   copy.append(brand,title,desc,panel,specs,note);const layout=document.createElement('div');layout.className='cn-detail-layout';layout.append(visual,copy);root.replaceChildren(layout);
  }catch(error){root.textContent=error.message==='Product not found'?'Product not found. Return to the catalogue.':'Product details are temporarily unavailable. Please return to the catalogue and try again.';}
