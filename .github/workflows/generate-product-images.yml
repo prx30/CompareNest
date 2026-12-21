@@ -8,6 +8,8 @@ on:
       - 'data/headphones.json'
       - 'data/home-kitchen.json'
       - 'scripts/generate-product-images.mjs'
+      - 'assets/product-gallery.js'
+      - 'assets/product-gallery.css'
       - '.github/workflows/generate-product-images.yml'
   schedule:
     - cron: '30 10 * * *'
