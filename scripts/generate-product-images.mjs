@@ -20,6 +20,22 @@ export function productFingerprint(product, category) {
     .map(value => String(value || '').trim().toLowerCase()).join('|');
 }
 
+export function roundRobinCandidates(groups, limit = MAX_PRODUCTS_PER_RUN) {
+  const queues = groups.map(group => [...group]);
+  const selected = [];
+  while (selected.length < limit) {
+    let added = false;
+    for (const queue of queues) {
+      if (!queue.length) continue;
+      selected.push(queue.shift());
+      added = true;
+      if (selected.length >= limit) break;
+    }
+    if (!added) break;
+  }
+  return selected;
+}
+
 export function buildPrompts(product, category) {
   const type = product.subcategory || product.productType || category || 'consumer product';
   const safeType = String(type).replace(/[\r\n]/g, ' ').slice(0, 100);
@@ -57,17 +73,21 @@ async function main() {
   const manifest = fs.existsSync(manifestPath)
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
     : { schemaVersion: 1, updatedAt: null, products: {} };
-  let candidates = [];
+  const candidateGroups = [];
   for (const file of catalogues) {
     if (!fs.existsSync(path.join(root, file))) continue;
     const data = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    const group = [];
     for (const product of data.products || []) {
       const fingerprint = productFingerprint(product, data.category || file);
       if (manifest.products[product.id]?.fingerprint === fingerprint) continue;
-      candidates.push({ product, category: data.category || file, fingerprint });
+      group.push({ product, category: data.category || file, fingerprint });
     }
+    candidateGroups.push(group);
   }
-  candidates = candidates.slice(0, MAX_PRODUCTS_PER_RUN);
+  // Interleave categories so new images appear across the whole site early,
+  // instead of exhausting one category before starting the next.
+  const candidates = roundRobinCandidates(candidateGroups, MAX_PRODUCTS_PER_RUN);
   if (!candidates.length) {
     console.log('No new or changed products need AI images. No API calls were made.');
     return;
