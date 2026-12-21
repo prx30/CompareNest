@@ -145,3 +145,16 @@
 .cn-card-details-link{display:inline-flex;align-self:flex-start;color:#1769aa;text-decoration:none;font-size:.72rem;font-weight:800;padding:7px 0}
 .cn-card-details-link:hover{text-decoration:underline}
 .cn-card .cn-card-select{margin:2px 0 0}
+
+.cn-category-compare-toggle{display:inline-flex;align-items:center;gap:9px;color:#526b7d;font-size:.72rem;font-weight:800;cursor:pointer}
+.cn-category-compare-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.cn-category-compare-toggle i{width:42px;height:24px;position:relative;border-radius:99px;background:#c4d0da;transition:background .2s;flex:none}
+.cn-category-compare-toggle i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #10283f35;transition:transform .2s}
+.cn-category-compare-toggle input:checked+i{background:#1769aa}
+.cn-category-compare-toggle input:checked+i:after{transform:translateX(18px)}
+.cn-category-compare-toggle input:focus-visible+i{outline:3px solid #91c8eb;outline-offset:3px}
+.cn-grid.is-compare-mode{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cn-grid.is-compare-mode .cn-card .cn-card-body .cn-specs{display:block!important}
+.cn-grid.is-compare-mode .cn-card .cn-card-body .cn-labels{display:flex!important}
+.cn-grid.is-compare-mode .cn-card .cn-card-select{display:flex}
+@media(max-width:680px){.cn-grid.is-compare-mode{grid-template-columns:1fr}}
