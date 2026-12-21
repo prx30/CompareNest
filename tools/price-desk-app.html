@@ -24,11 +24,11 @@
 <main class="price-desk">
 <a href="/" style="color:var(--blue);font-weight:750;text-decoration:none">← Back to CompareNest</a>
 <h1 style="margin:14px 0 0">Manual Price Desk</h1>
-<p class="desk-intro">Record prices you personally checked on retailer product pages. This private editor is password-protected; entries stay in this browser session until you download the review queue.</p>
+<p class="desk-intro">Record prices checked against retailer product pages. This private editor is password-protected; entries stay in this browser session until you download the review queue.</p>
 <div class="desk-notice"><strong>Protected editor:</strong> Sign-in is required before this page loads. Your entries stay in this browser session until you download the review queue. Nothing is published automatically.</div>
 <section class="desk-panel">
 <h2 style="margin-top:0">1. Load your review queue</h2>
-<p>Import the latest <code>retailer-price-review-queue.json</code> from the GitHub repository. If this is your first use, start with an empty queue.</p>
+<p>The latest saved review queue loads automatically. You can also import a JSON file manually if needed.</p>
 <input id="queueFile" type="file" accept="application/json,.json">
 <div class="desk-actions"><button class="desk-button secondary" id="emptyQueue" type="button">Start empty queue</button></div>
 <p id="queueStatus" aria-live="polite">No queue loaded yet.</p>
@@ -81,6 +81,10 @@ function render(){
   item.append(left,right);$('observations').append(item);
  });
 }
+async function loadQueue(){
+ try{const r=await fetch('/data/retailer-price-review-queue.json',{cache:'no-store'});if(!r.ok)throw Error('Repository queue could not be loaded ('+r.status+').');const incoming=await r.json();if(incoming.schemaVersion!==1||incoming.market!=='US'||!Array.isArray(incoming.observations))throw Error('Repository queue has an unsupported format.');queue=incoming;dirty=false;render();status('Automatically loaded '+queue.observations.length+' saved observation(s) from CompareNest.');}
+ catch(err){status('Could not auto-load the saved queue: '+err.message+' You can still import a JSON file manually.');}
+}
 async function loadProducts(){
  const select=$('product');let products=[];
  for(const file of files){try{const r=await fetch('/data/'+file+'.json');if(!r.ok)continue;const data=await r.json();for(const p of data.products||[])products.push({id:p.id,label:(data.category||file)+' — '+(p.brand||'')+' '+(p.name||p.model||p.id)})}catch{}}
@@ -108,7 +112,7 @@ $('downloadQueue').addEventListener('click',()=>{
  a.href=url;a.download='retailer-price-review-queue.json';a.click();URL.revokeObjectURL(url);status('Downloaded queue with '+queue.observations.length+' observation(s). Upload it to the repository to retain your changes.');
 });
 $('checkedAt').value=new Date().toISOString().slice(0,16);
-loadProducts();render();
+loadProducts();render();loadQueue();
 })();
 </script>
 </body></html>
