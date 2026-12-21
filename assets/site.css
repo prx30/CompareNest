@@ -37,5 +37,5 @@
 @media print{.site-header,.site-footer,.builder-controls,.builder-bottom,.builder-help{display:none!important}.builder{padding:0;max-width:none}.builder-notice{background:#fff}.builder-table-wrap{overflow:visible}.builder-table{min-width:0}.builder-table input{border:0;padding:0;min-width:0;color:#111}.builder-table th,.builder-table td{break-inside:avoid}}
 
 /* Homepage and catalogue polish */
-.product-image{overflow:hidden}.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}.product-card:hover .product-image img{transform:scale(1.07)}
+.product-image{overflow:hidden;background:linear-gradient(145deg,#f8fafc,#e7eef4)}.product-image img{padding:12px;box-sizing:border-box;object-fit:contain;object-position:center;transition:none}.product-card:hover .product-image img{transform:none}
 @media(prefers-reduced-motion:reduce){.product-image img,.category-card img{transition:none}}
