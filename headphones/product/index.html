@@ -28,24 +28,28 @@
 .spec-verified{font-size:.59rem;line-height:1.25;color:#668071;margin-top:2px}.spec-source{display:inline-block;margin-top:4px;color:#1769aa;font-size:.59rem;font-weight:800;text-decoration:none}.spec-source:hover{text-decoration:underline}
 .detail-footnote{margin:8px 0 0;color:#748494;font-size:.62rem;line-height:1.45}
 @media(max-width:700px){
- .detail-wrap{padding:12px 12px 24px}
- .detail-back{margin:2px 0 9px;font-size:.73rem}
- .detail-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:12px;align-items:start}
- .detail-visual{position:static}
- .detail-visual .headphone-card-image,.detail-visual .cn-product-gallery{height:205px!important;border-radius:12px!important}
- .detail-visual .cn-product-gallery-viewport{height:205px!important}
- .detail-copy h1{font-size:1.16rem;line-height:1.12;margin:4px 0 6px;letter-spacing:-.04em}
- .detail-description{font-size:.72rem;line-height:1.35;margin-bottom:7px}
- .detail-price{margin:7px 0}
- .detail-price a{padding:7px 9px;font-size:.64rem}
- .detail-specs{grid-column:1/-1;margin-top:10px;padding:10px 12px;column-gap:12px}
- .detail-specs h2{font-size:.9rem}
- .spec-row{padding:6px 0;gap:2px}
- .spec-row strong{font-size:.63rem}
- .spec-row span{font-size:.69rem}
- .spec-verified{font-size:.55rem}
- .detail-footnote{font-size:.58rem;margin-top:6px}
+ .detail-wrap{width:100%;max-width:760px;padding:12px 16px 32px}
+ .detail-back{margin:2px 0 10px;font-size:.76rem}
+ .detail-layout{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+ .detail-visual{position:static;min-width:0;width:100%}
+ .detail-visual .headphone-card{width:100%;margin:0}
+ .detail-visual .headphone-card-image,.detail-visual .cn-product-gallery{height:clamp(240px,68vw,340px)!important;max-height:340px;border-radius:14px!important}
+ .detail-visual .cn-product-gallery-viewport{height:100%!important}
+ .detail-copy{width:100%;min-width:0}
+ .detail-copy h1{font-size:clamp(1.65rem,6vw,2rem);line-height:1.08;margin:5px 0 9px;letter-spacing:-.045em;overflow-wrap:anywhere}
+ .detail-description{font-size:.86rem;line-height:1.55;margin-bottom:10px}
+ .detail-price{margin:10px 0 14px}
+ .detail-price a{padding:9px 13px;font-size:.72rem}
+ .detail-specs{grid-template-columns:minmax(0,1fr);margin-top:12px;padding:13px 15px;column-gap:0}
+ .detail-specs h2{font-size:.98rem}
+ .spec-row{padding:8px 0;gap:3px;font-size:.76rem}
+ .spec-row strong{font-size:.69rem}
+ .spec-row span{font-size:.77rem;overflow-wrap:anywhere}
+ .spec-verified{font-size:.62rem}
+ .spec-source{font-size:.63rem}
+ .detail-footnote{font-size:.64rem;line-height:1.5;margin-top:8px}
 }
+@media(max-width:380px){.detail-wrap{padding-left:12px;padding-right:12px}.detail-visual .headphone-card-image,.detail-visual .cn-product-gallery{height:230px!important}.detail-specs{padding:11px 12px}}
 @media(max-width:380px){
  .detail-layout{grid-template-columns:1fr;gap:10px}
  .detail-visual .headphone-card-image,.detail-visual .cn-product-gallery{height:190px!important}
