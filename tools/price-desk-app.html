@@ -77,7 +77,61 @@ function render(){
   const item=document.createElement('div');item.className='desk-item';
   const left=document.createElement('div');left.textContent=row.retailer+' · '+row.productId;
   const sub=document.createElement('small');sub.textContent='Checked '+row.checkedAt+' · '+row.condition+' · '+row.availability;left.append(sub);
-  const right=document.createElement('strong');right.textContent='$'+Number(row.price.amount).toFixed(2)+' USD';
+  const right=document.createElement('div');
+  const price=document.createElement('strong');price.textContent='
+ });
+}
+function setDecision(id,decision){
+ const row=queue.observations.find(item=>item.id===id);if(!row)return;
+ row.reviewDecision=decision;
+ row.reviewedAt=stamp();
+ dirty=true;render();
+ status('Review decision saved in this session. Download the updated queue to retain it.');
+}
+async function loadQueue(){
+ try{const r=await fetch('/data/retailer-price-review-queue.json',{cache:'no-store'});if(!r.ok)throw Error('Repository queue could not be loaded ('+r.status+').');const incoming=await r.json();if(incoming.schemaVersion!==1||incoming.market!=='US'||!Array.isArray(incoming.observations))throw Error('Repository queue has an unsupported format.');queue=incoming;dirty=false;render();status('Automatically loaded '+queue.observations.length+' saved observation(s) from CompareNest.');}
+ catch(err){status('Could not auto-load the saved queue: '+err.message+' You can still import a JSON file manually.');}
+}
+async function loadProducts(){
+ const select=$('product');let products=[];
+ for(const file of files){try{const r=await fetch('/data/'+file+'.json');if(!r.ok)continue;const data=await r.json();for(const p of data.products||[])products.push({id:p.id,label:(data.category||file)+' — '+(p.brand||'')+' '+(p.name||p.model||p.id)})}catch{}}
+ select.replaceChildren(new Option(products.length?'Choose a product…':'Could not load catalogue; reload page',''));
+ products.sort((a,b)=>a.label.localeCompare(b.label)).forEach(p=>select.add(new Option(p.label,p.id)));
+}
+$('queueFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const incoming=JSON.parse(await file.text());if(incoming.schemaVersion!==1||incoming.market!=='US'||!Array.isArray(incoming.observations))throw Error('This is not a supported CompareNest review queue.');
+ queue=incoming;dirty=false;render();status('Loaded '+queue.observations.length+' observation(s).');}
+ catch(err){status('Could not load queue: '+err.message)}
+});
+$('emptyQueue').addEventListener('click',()=>{queue={schemaVersion:1,market:'US',currency:'USD',observations:[],policy:{defaultStatus:'pending-review',neverPublishDirectly:true,requireSeparateRightsApproval:true,neverInventPriceOrAvailability:true}};dirty=true;render();status('Started a new empty queue.');});
+$('priceForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const productId=$('product').value,productUrl=$('productUrl').value.trim(),evidenceUrl=$('evidenceUrl').value.trim(),amount=Number($('amount').value),local=$('checkedAt').value;
+ if(!productId||!validHttps(productUrl)||!validHttps(evidenceUrl)||!Number.isFinite(amount)||amount<0||!local){$('formStatus').textContent='Check the product, non-negative price, actual check time and HTTPS links.';return}
+ const checkedAt=new Date(local).toISOString().replace(/\.\d{3}Z$/,'Z');
+ const id='manual-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ queue.observations.push({id,productId,retailer:$('retailer').value.trim(),price:{amount,currency:'USD'},condition:$('condition').value,availability:$('availability').value,productUrl,evidenceUrl,checkedAt,checkedBy:$('checkedBy').value.trim(),notes:$('notes').value.trim(),status:'pending-review',providerDisplayRights:false});
+ dirty=true;render();$('formStatus').textContent='Added as pending review. Nothing has been published.';$('priceForm').reset();$('checkedAt').value=new Date().toISOString().slice(0,16);
+});
+$('downloadQueue').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(queue,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='retailer-price-review-queue.json';a.click();URL.revokeObjectURL(url);status('Downloaded queue with '+queue.observations.length+' observation(s). Upload it to the repository to retain your changes.');
+});
+$('checkedAt').value=new Date().toISOString().slice(0,16);
+loadProducts();render();loadQueue();
+})();
+</script>
+</body></html>+Number(row.price.amount).toFixed(2)+' USD';
+  const decision=document.createElement('small');
+  const current=row.reviewDecision||'not-reviewed';
+  decision.textContent=current==='details-checked'?'Details checked — rights still unverified':current==='needs-correction'?'Needs correction':'Not yet reviewed';
+  const actions=document.createElement('div');actions.className='desk-actions';
+  const checked=document.createElement('button');checked.type='button';checked.className='desk-button secondary';checked.textContent='Mark details checked';checked.disabled=current==='details-checked';
+  checked.addEventListener('click',()=>setDecision(row.id,'details-checked'));
+  const correction=document.createElement('button');correction.type='button';correction.className='desk-button secondary';correction.textContent='Needs correction';correction.disabled=current==='needs-correction';
+  correction.addEventListener('click',()=>setDecision(row.id,'needs-correction'));
+  actions.append(checked,correction);right.append(price,decision,actions);
   item.append(left,right);$('observations').append(item);
  });
 }
