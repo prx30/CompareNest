@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Local-only manual retailer price entry tool for CompareNest editors.">
+<title>Price Desk | CompareNest</title>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.price-desk{max-width:920px;margin:0 auto;padding:28px 5vw 64px}.desk-intro{margin:10px 0 24px;color:var(--muted)}
+.desk-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.desk-field{display:flex;flex-direction:column;gap:6px}.desk-field.full{grid-column:1/-1}
+.desk-field label{font-weight:700;font-size:.88rem}.desk-field input,.desk-field select,.desk-field textarea{width:100%;min-height:44px;border:1px solid #cbd5df;border-radius:9px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+.desk-field textarea{min-height:82px;resize:vertical}.desk-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.desk-button{border:0;border-radius:9px;padding:12px 17px;background:var(--blue);color:#fff;font:inherit;font-weight:750;cursor:pointer}.desk-button.secondary{background:#eaf3f9;color:var(--blue-dark)}.desk-button:disabled{opacity:.45;cursor:not-allowed}
+.desk-notice{padding:12px 14px;border-radius:10px;background:#eef5fa;color:#25465f;margin:12px 0}.desk-warning{background:#fff5e8;color:#75420a}
+.desk-item{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:12px}.desk-item small{display:block;color:var(--muted)}
+@media(max-width:620px){.desk-grid{grid-template-columns:1fr}.desk-field.full{grid-column:auto}.desk-panel{padding:15px}.desk-item{display:block}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">Compare<span>Nest</span><i>.</i></a><nav><a href="/">Website</a><a href="/category/">Categories</a></nav></header>
+<main class="price-desk">
+<a href="/" style="color:var(--blue);font-weight:750;text-decoration:none">← Back to CompareNest</a>
+<h1 style="margin:14px 0 0">Manual Price Desk</h1>
+<p class="desk-intro">Record prices you personally checked on retailer product pages. This private editor is password-protected; entries stay in this browser session until you download the review queue.</p>
+<div class="desk-notice"><strong>Protected editor:</strong> Sign-in is required before this page loads. Your entries stay in this browser session until you download the review queue. Nothing is published automatically.</div>
+<section class="desk-panel">
+<h2 style="margin-top:0">1. Load your review queue</h2>
+<p>Import the latest <code>retailer-price-review-queue.json</code> from the GitHub repository. If this is your first use, start with an empty queue.</p>
+<input id="queueFile" type="file" accept="application/json,.json">
+<div class="desk-actions"><button class="desk-button secondary" id="emptyQueue" type="button">Start empty queue</button></div>
+<p id="queueStatus" aria-live="polite">No queue loaded yet.</p>
+</section>
+<section class="desk-panel">
+<h2 style="margin-top:0">2. Record a checked retailer price</h2>
+<form id="priceForm">
+<div class="desk-grid">
+<div class="desk-field full"><label for="product">CompareNest product</label><select id="product" required><option value="">Loading products…</option></select></div>
+<div class="desk-field"><label for="retailer">Retailer name</label><input id="retailer" required placeholder="e.g. Best Buy"></div>
+<div class="desk-field"><label for="amount">Observed price (USD)</label><input id="amount" required type="number" min="0" step="0.01" placeholder="199.99"></div>
+<div class="desk-field"><label for="condition">Condition</label><select id="condition"><option value="new">New</option><option value="used">Used</option><option value="refurbished">Refurbished</option><option value="unknown">Unknown</option></select></div>
+<div class="desk-field"><label for="availability">Availability</label><select id="availability"><option value="unknown">Not confirmed</option><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option></select></div>
+<div class="desk-field full"><label for="productUrl">Retailer product page URL</label><input id="productUrl" required type="url" placeholder="https://retailer.com/product"></div>
+<div class="desk-field full"><label for="evidenceUrl">Evidence URL (usually same product page)</label><input id="evidenceUrl" required type="url" placeholder="https://retailer.com/product"></div>
+<div class="desk-field"><label for="checkedBy">Checked by</label><input id="checkedBy" required placeholder="Editor initials"></div>
+<div class="desk-field"><label for="checkedAt">Actual check time (UTC)</label><input id="checkedAt" type="datetime-local" required></div>
+<div class="desk-field full"><label for="notes">Variant, shipping, coupon and other notes</label><textarea id="notes" required placeholder="Exact colour/model, bundle, region or ZIP, shipping and coupon conditions…"></textarea></div>
+</div>
+<div class="desk-actions"><button class="desk-button" type="submit">Add to pending review</button></div>
+</form>
+<p id="formStatus" aria-live="polite"></p>
+</section>
+<section class="desk-panel">
+<h2 style="margin-top:0">3. Pending observations <span id="count">(0)</span></h2>
+<div id="observations"><p>No observations added.</p></div>
+<div class="desk-actions"><button class="desk-button" id="downloadQueue" type="button" disabled>Download updated review queue</button></div>
+<p class="desk-notice">After downloading, upload the JSON to <code>data/retailer-price-review-queue.json</code> in GitHub. Entries remain pending. A separate rights and editorial review is required before any price can appear publicly.</p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const files=['headphones','beauty','fitness','home-kitchen'];
+let queue={schemaVersion:1,market:'US',currency:'USD',observations:[],policy:{defaultStatus:'pending-review',neverPublishDirectly:true,requireSeparateRightsApproval:true,neverInventPriceOrAvailability:true}};
+let dirty=false;
+const stamp=()=>new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
+const validHttps=value=>{try{return new URL(value).protocol==='https:'}catch{return false}};
+function status(message){$('queueStatus').textContent=message}
+function render(){
+ const rows=queue.observations||[];$('count').textContent='('+rows.length+')';$('downloadQueue').disabled=!dirty;
+ $('observations').replaceChildren();
+ if(!rows.length){$('observations').textContent='No observations added.';return}
+ rows.slice().reverse().forEach(row=>{
+  const item=document.createElement('div');item.className='desk-item';
+  const left=document.createElement('div');left.textContent=row.retailer+' · '+row.productId;
+  const sub=document.createElement('small');sub.textContent='Checked '+row.checkedAt+' · '+row.condition+' · '+row.availability;left.append(sub);
+  const right=document.createElement('strong');right.textContent='$'+Number(row.price.amount).toFixed(2)+' USD';
+  item.append(left,right);$('observations').append(item);
+ });
+}
+async function loadProducts(){
+ const select=$('product');let products=[];
+ for(const file of files){try{const r=await fetch('/data/'+file+'.json');if(!r.ok)continue;const data=await r.json();for(const p of data.products||[])products.push({id:p.id,label:(data.category||file)+' — '+(p.brand||'')+' '+(p.name||p.model||p.id)})}catch{}}
+ select.replaceChildren(new Option(products.length?'Choose a product…':'Could not load catalogue; reload page',''));
+ products.sort((a,b)=>a.label.localeCompare(b.label)).forEach(p=>select.add(new Option(p.label,p.id)));
+}
+$('queueFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const incoming=JSON.parse(await file.text());if(incoming.schemaVersion!==1||incoming.market!=='US'||!Array.isArray(incoming.observations))throw Error('This is not a supported CompareNest review queue.');
+ queue=incoming;dirty=false;render();status('Loaded '+queue.observations.length+' observation(s).');}
+ catch(err){status('Could not load queue: '+err.message)}
+});
+$('emptyQueue').addEventListener('click',()=>{queue={schemaVersion:1,market:'US',currency:'USD',observations:[],policy:{defaultStatus:'pending-review',neverPublishDirectly:true,requireSeparateRightsApproval:true,neverInventPriceOrAvailability:true}};dirty=true;render();status('Started a new empty queue.');});
+$('priceForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const productId=$('product').value,productUrl=$('productUrl').value.trim(),evidenceUrl=$('evidenceUrl').value.trim(),amount=Number($('amount').value),local=$('checkedAt').value;
+ if(!productId||!validHttps(productUrl)||!validHttps(evidenceUrl)||!Number.isFinite(amount)||amount<0||!local){$('formStatus').textContent='Check the product, non-negative price, actual check time and HTTPS links.';return}
+ const checkedAt=new Date(local).toISOString().replace(/\.\d{3}Z$/,'Z');
+ const id='manual-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ queue.observations.push({id,productId,retailer:$('retailer').value.trim(),price:{amount,currency:'USD'},condition:$('condition').value,availability:$('availability').value,productUrl,evidenceUrl,checkedAt,checkedBy:$('checkedBy').value.trim(),notes:$('notes').value.trim(),status:'pending-review',providerDisplayRights:false});
+ dirty=true;render();$('formStatus').textContent='Added as pending review. Nothing has been published.';$('priceForm').reset();$('checkedAt').value=new Date().toISOString().slice(0,16);
+});
+$('downloadQueue').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(queue,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='retailer-price-review-queue.json';a.click();URL.revokeObjectURL(url);status('Downloaded queue with '+queue.observations.length+' observation(s). Upload it to the repository to retain your changes.');
+});
+$('checkedAt').value=new Date().toISOString().slice(0,16);
+loadProducts();render();
+})();
+</script>
+</body></html>
