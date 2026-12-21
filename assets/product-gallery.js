@@ -96,6 +96,30 @@
     if (root.matches?.('.cn-card[data-product-id],.headphone-card[data-product-id]')) enhance(root);
     root.querySelectorAll?.('.cn-card[data-product-id],.headphone-card[data-product-id]').forEach(enhance);
   }
+  enhanceAll();
+  const compareToggle = document.getElementById('cn-compare-mode');
+  const compareGrid = document.getElementById('cn-grid');
+  const selectedCount = document.getElementById('cn-selected-count');
+  function selectedIds(){ return [...document.querySelectorAll('[data-compare-id]:checked')].map(input=>input.dataset.compareId); }
+  function syncCompareMode(){
+    if(!compareToggle||!compareGrid)return;
+    compareGrid.classList.toggle('is-compare-mode',compareToggle.checked);
+    if(selectedCount){const count=selectedIds().length;selectedCount.textContent=compareToggle.checked?(count+' selected · choose 2–4 products.'): 'Browse products, or switch on Compare to select models.';}
+  }
+  if(compareToggle){
+    compareToggle.addEventListener('change',()=>{
+      syncCompareMode();
+      const ids=selectedIds();
+      if(compareToggle.checked&&ids.length>=2&&ids.length<=4)location.href='/compare/?products='+encodeURIComponent(ids.join(','));
+    });
+    document.addEventListener('change',event=>{
+      if(!event.target.matches('[data-compare-id]'))return;
+      const ids=selectedIds();
+      if(compareToggle.checked&&ids.length>=2&&ids.length<=4)location.href='/compare/?products='+encodeURIComponent(ids.join(','));
+      else syncCompareMode();
+    });
+    syncCompareMode();
+  }
   fetch('/data/generated-image-manifest.json',{cache:'no-store'})
     .then(response=>response.ok?response.json():null)
     .then(manifest=>{
