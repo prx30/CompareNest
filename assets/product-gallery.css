@@ -99,3 +99,30 @@
   .headphone-card .cn-product-gallery-viewport{height:270px!important}
   .headphone-card .headphone-card-image{margin:-14px -14px 0!important;width:calc(100% + 28px)!important}
 }
+
+
+/* Edge-to-edge shopping cards: remove the inset image wells across the site. */
+.product-card,.cn-card,.headphone-card{padding:0!important;overflow:hidden}
+.product-card .product-image,.cn-card .cn-card-image,.headphone-card .headphone-card-image,
+.headphone-card .cn-product-gallery{
+  display:block;width:100%!important;margin:0!important;border:0!important;
+  border-radius:16px 16px 0 0!important;box-shadow:none!important;
+  background:#f4f7f9!important;overflow:hidden;
+}
+.product-card .product-image,.cn-card .cn-card-image{height:clamp(260px,32vw,340px)!important}
+.headphone-card .headphone-card-image,.headphone-card .cn-product-gallery,
+.headphone-card .cn-product-gallery-viewport{height:300px!important}
+.product-card .product-image img,.cn-card .cn-card-image img,
+.headphone-card .headphone-card-image img,.cn-gallery-slide img{
+  padding:0!important;object-fit:contain!important;object-position:center!important;
+}
+.cn-gallery-slide{padding:0 0 24px!important}
+.product-card .product-body,.cn-card .cn-card-body{padding:16px!important}
+.headphone-card>*:not(.headphone-card-image):not(.cn-product-gallery){margin-left:14px;margin-right:14px}
+.headphone-card .card-actions{margin-bottom:14px}
+.headphone-card .cn-product-gallery-dots{bottom:7px}
+@media(max-width:650px){
+  .product-card .product-image,.cn-card .cn-card-image{height:270px!important}
+  .headphone-card .headphone-card-image,.headphone-card .cn-product-gallery,
+  .headphone-card .cn-product-gallery-viewport{height:270px!important}
+}
