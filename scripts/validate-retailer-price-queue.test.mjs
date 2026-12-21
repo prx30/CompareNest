@@ -16,6 +16,8 @@ test('validator enforces pending review and no display-right claims', () => {
   assert.match(source, /row\.status !== 'pending-review'/);
   assert.match(source, /row\.providerDisplayRights !== false/);
   assert.match(source, /row\.approved === true \|\| row\.published === true/);
+  assert.match(source, /row\.reviewDecision !== undefined/);
+  assert.match(source, /row\.reviewedAt !== undefined/);
   assert.match(source, /row\.checkedAt/);
   assert.match(source, /row\.evidenceUrl/);
 });
