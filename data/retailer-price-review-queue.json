@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "market": "US",
+  "currency": "USD",
+  "observations": [],
+  "policy": {
+    "defaultStatus": "pending-review",
+    "neverPublishDirectly": true,
+    "requireSeparateRightsApproval": true,
+    "neverInventPriceOrAvailability": true
+  }
+}
