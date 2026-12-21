@@ -19,6 +19,8 @@ for (const [index, row] of (data.observations || []).entries()) {
   if (!['in-stock','out-of-stock','unknown'].includes(row.availability)) errors.push(`${at}: availability must be explicit.`);
   if (row.status !== 'pending-review') errors.push(`${at}: manual observations must remain pending-review.`);
   if (row.providerDisplayRights !== false) errors.push(`${at}: observations cannot claim display rights.`);
+  if (row.reviewDecision !== undefined && !['not-reviewed','details-checked','needs-correction'].includes(row.reviewDecision)) errors.push(`${at}: reviewDecision is not supported.`);
+  if (row.reviewedAt !== undefined && !iso(row.reviewedAt)) errors.push(`${at}: reviewedAt must be an ISO-8601 UTC timestamp.`);
   if (row.approved === true || row.published === true) errors.push(`${at}: review-queue records cannot be approved or published.`);
 }
 if (errors.length) {
