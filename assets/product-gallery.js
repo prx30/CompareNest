@@ -1,19 +1,16 @@
 (function () {
-  const selectors = '.cn-card[data-product-id],.headphone-card[data-product-id]';
-  const cards = [...document.querySelectorAll(selectors)];
+  const cards = [...document.querySelectorAll('.cn-card[data-product-id],.headphone-card[data-product-id]')];
   if (!cards.length) return;
 
-  function makeSlide(src, alt, caption, className) {
+  function makeSlide(src, alt, className) {
     const figure = document.createElement('figure');
     figure.className = 'cn-gallery-slide' + (className ? ' ' + className : '');
     const image = document.createElement('img');
     image.src = src;
-    image.alt = alt || 'Product illustration';
+    image.alt = alt || 'Product image';
     image.loading = 'lazy';
     image.decoding = 'async';
-    const label = document.createElement('figcaption');
-    label.textContent = caption;
-    figure.append(image, label);
+    figure.append(image);
     return figure;
   }
 
@@ -28,28 +25,60 @@
 
         const originalFrame = card.querySelector('.cn-card-image,.headphone-card-image');
         const originalImage = originalFrame?.querySelector('img');
-        if (!originalImage) continue;
+        if (!originalFrame || !originalImage) continue;
 
         const gallery = document.createElement('section');
         gallery.className = 'cn-product-gallery';
         gallery.setAttribute('aria-label', 'Product image gallery');
 
-        const track = document.createElement('div');
-        track.className = 'cn-product-gallery-track';
-        track.tabIndex = 0;
-        track.setAttribute('role', 'region');
-        track.setAttribute('aria-label', 'Swipe or scroll to view all three product images');
+        const viewport = document.createElement('div');
+        viewport.className = 'cn-product-gallery-viewport';
+        viewport.tabIndex = 0;
+        viewport.setAttribute('role', 'region');
+        viewport.setAttribute('aria-label', 'Swipe left or right to view product images');
 
-        track.append(makeSlide(originalImage.currentSrc || originalImage.src, originalImage.alt, 'Product image', 'cn-gallery-original'));
-        entry.images.slice(0, 2).forEach((item, index) => {
-          track.append(makeSlide(item.src, item.alt || 'Illustrative view of this product', 'Illustrative view ' + (index + 1), 'cn-gallery-illustration'));
+        const slides = [
+          makeSlide(originalImage.currentSrc || originalImage.src, originalImage.alt, 'cn-gallery-original'),
+          ...entry.images.slice(0, 2).map(item => makeSlide(item.src, item.alt || 'Illustrative product scene', 'cn-gallery-illustration'))
+        ];
+        slides.forEach(slide => viewport.append(slide));
+        gallery.append(viewport);
+
+        const dots = document.createElement('div');
+        dots.className = 'cn-gallery-dots';
+        dots.setAttribute('role', 'group');
+        dots.setAttribute('aria-label', 'Choose product image');
+        const dotButtons = slides.map((slide, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'cn-gallery-dot' + (index === 0 ? ' is-active' : '');
+          dot.setAttribute('aria-label', 'Show image ' + (index + 1) + ' of ' + slides.length);
+          dot.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+          dot.addEventListener('click', () => {
+            viewport.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+          });
+          dots.append(dot);
+          return dot;
         });
+        gallery.append(dots);
 
-        gallery.append(track);
-        const note = document.createElement('p');
-        note.className = 'cn-product-gallery-note';
-        note.textContent = 'Additional illustrative scenes are not exact product photographs.';
-        gallery.append(note);
+        const credit = originalFrame.querySelector('.cn-image-credit');
+        if (credit) gallery.append(credit);
+
+        let scheduled = false;
+        viewport.addEventListener('scroll', () => {
+          if (scheduled) return;
+          scheduled = true;
+          requestAnimationFrame(() => {
+            const activeIndex = Math.max(0, Math.min(slides.length - 1, Math.round(viewport.scrollLeft / viewport.clientWidth)));
+            dotButtons.forEach((dot, index) => {
+              const active = index === activeIndex;
+              dot.classList.toggle('is-active', active);
+              dot.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            scheduled = false;
+          });
+        }, { passive: true });
 
         originalFrame.replaceWith(gallery);
       }
