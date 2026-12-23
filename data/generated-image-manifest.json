@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T17:39:36.312Z",
+  "updatedAt": "2026-12-23T17:30:13.915Z",
   "products": {
     "sony-wh1000xm6": {
       "productName": "WH-1000XM6",
@@ -285,6 +285,50 @@
           "src": "/assets/generated-products/owala-freesip-24oz/image-2.jpg",
           "kind": "lifestyle-illustration",
           "alt": "AI-generated illustrative lifestyle scene showing an adult using a Water Bottles product"
+        }
+      ]
+    },
+    "whoop-5": {
+      "productName": "WHOOP 5.0",
+      "brand": "WHOOP",
+      "category": "Fitness",
+      "fingerprint": "fitness|whoop-5|whoop|whoop 5.0|screenless fitness trackers|",
+      "generatedAt": "2026-12-23T17:30:07.729Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/whoop-5/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for WHOOP WHOOP 5.0"
+        },
+        {
+          "src": "/assets/generated-products/whoop-5/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Screenless Fitness Trackers product"
+        }
+      ]
+    },
+    "owala-smoothsip-slider-20oz": {
+      "productName": "SmoothSip Slider (20 oz)",
+      "brand": "Owala",
+      "category": "Home & Kitchen",
+      "fingerprint": "home & kitchen|owala-smoothsip-slider-20oz|owala|smoothsip slider (20 oz)|travel coffee mugs|",
+      "generatedAt": "2026-12-23T17:30:13.915Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/owala-smoothsip-slider-20oz/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for Owala SmoothSip Slider (20 oz)"
+        },
+        {
+          "src": "/assets/generated-products/owala-smoothsip-slider-20oz/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Travel Coffee Mugs product"
         }
       ]
     }
