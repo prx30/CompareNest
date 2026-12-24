@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T17:30:13.915Z",
+  "updatedAt": "2026-12-24T17:24:57.974Z",
   "products": {
     "sony-wh1000xm6": {
       "productName": "WH-1000XM6",
@@ -329,6 +329,28 @@
           "src": "/assets/generated-products/owala-smoothsip-slider-20oz/image-2.jpg",
           "kind": "lifestyle-illustration",
           "alt": "AI-generated illustrative lifestyle scene showing an adult using a Travel Coffee Mugs product"
+        }
+      ]
+    },
+    "hydrojug-traveler-40oz": {
+      "productName": "Traveler (40 oz)",
+      "brand": "HydroJug",
+      "category": "Home & Kitchen",
+      "fingerprint": "home & kitchen|hydrojug-traveler-40oz|hydrojug|traveler (40 oz)|water bottles|",
+      "generatedAt": "2026-12-24T17:24:57.974Z",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "disclaimer": "AI-generated illustrative images. They are not exact product photographs and may not represent the actual product design.",
+      "images": [
+        {
+          "src": "/assets/generated-products/hydrojug-traveler-40oz/image-1.jpg",
+          "kind": "studio-illustration",
+          "alt": "AI-generated illustrative studio view for HydroJug Traveler (40 oz)"
+        },
+        {
+          "src": "/assets/generated-products/hydrojug-traveler-40oz/image-2.jpg",
+          "kind": "lifestyle-illustration",
+          "alt": "AI-generated illustrative lifestyle scene showing an adult using a Water Bottles product"
         }
       ]
     }
